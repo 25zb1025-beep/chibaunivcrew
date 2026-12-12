@@ -114,37 +114,6 @@
       "result": "優勝",
       "athlete": "羽賀直喜",
       "rank": "gold"
-    },
-    {
-      "year": 2025,
-      "competition": "理工系レガッタ",
-      "event": "男子シングルスカル・男子ダブルスカル",
-      "result": "優勝",
-      "rank": "gold"
-    },
-    {
-      "year": 2024,
-      "competition": "インカレ（第51回全日本大学ローイング選手権大会）",
-      "event": "男子シングルスカル",
-      "result": "6位入賞",
-      "athlete": "羽賀直喜",
-      "rank": "prize"
-    },
-    {
-      "year": 2024,
-      "competition": "東日本新人選手権",
-      "event": "女子シングルスカル",
-      "result": "決勝A 3位",
-      "athlete": "森原那英",
-      "rank": "bronze"
-    },
-    {
-      "year": 2022,
-      "competition": "東日本新人選手権",
-      "event": "男子シングルスカル",
-      "result": "全体3位",
-      "athlete": "羽賀直喜",
-      "rank": "bronze"
     }
   ],
   "seasonResults": [
@@ -168,7 +137,7 @@
               "crew": "渡部泰世／渡部雄斗／三浦優人／黒崎遼大",
               "result": "Final E 1着",
               "time": "6:49.42",
-              "highlight": true
+              "highlight": false
             },
             {
               "event": "男子ペア",
@@ -1330,23 +1299,6 @@
   ],
   "members": [
     {
-      "name": "黒崎 遼大",
-      "kana": "くろさき りょうた",
-      "role": "主将",
-      "officer": true,
-      "grade": "3年",
-      "faculty": "工学部",
-      "department": "工学部 総合工学科 共生応用化学コース",
-      "highSchool": "岡山県立岡山操山高等学校",
-      "sportsHistory": "空手（5歳〜中3）・ボート部（高校3年間）",
-      "bio": "5歳の頃から中3まで空手をしており、高校では3年間ボートをしていました。主将としてチームを引っ張り、精一杯頑張ります！",
-      "image": {
-        "src": "/images/members/kurosaki.jpg",
-        "alt": "黒崎 遼大",
-        "position": "50% 26%"
-      }
-    },
-    {
       "name": "川喜多 紘介",
       "kana": "かわきた こうすけ",
       "role": "副代表",
@@ -1589,6 +1541,23 @@
         "alt": "中村 健太郎",
         "position": "50% 42%"
       }
+    },
+    {
+      "name": "黒崎 遼大",
+      "kana": "くろさき りょうた",
+      "role": "主将",
+      "officer": true,
+      "grade": "3年",
+      "faculty": "工学部",
+      "department": "工学部 総合工学科 共生応用化学コース",
+      "highSchool": "岡山県立岡山操山高等学校",
+      "sportsHistory": "空手（5歳〜中3）・ボート部（高校3年間）",
+      "bio": "5歳の頃から中3まで空手をしており、高校では3年間ボートをしていました。主将としてチームを引っ張り、精一杯頑張ります！",
+      "image": {
+        "src": "/images/members/kurosaki.jpg",
+        "alt": "黒崎 遼大",
+        "position": "77% 22%"
+      }
     }
   ],
   "recruitPhotos": [
@@ -1700,7 +1669,7 @@
     "eight": {
       "title": "単独エイト復活プロジェクト",
       "years": 30,
-      "text": "現在、エイト艇は他大学からお借りしている状況です。約30年ぶりの単独エイト復活を目指し、自チームのエイト艇保有に向けたプロジェクトに挑戦しています。",
+      "text": "現在、エイト艇は他大学からお借りしている状況です。約30年ぶりの単独エイト復活を目指し、自チームのエイト艇保有に向けたプロジェクトに挑戦しています。（今年度終了済み）",
       "links": [
         {
           "label": "プロジェクト詳細ページ",
