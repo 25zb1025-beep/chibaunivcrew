@@ -328,24 +328,50 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                         </div>
                       </>
                     ) : (
-                      /* 横写真：画面いっぱいに鮮やかに表示＋緩やかな拡大アニメーション */
-                      <div
-                        className={cn(
-                          "relative h-full w-full will-change-transform",
-                          !reducedMotion && "transition-transform duration-[5500ms] ease-out",
-                          isCurrent && !reducedMotion ? "scale-[1.05]" : "scale-100",
-                        )}
-                      >
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          priority={idx === 0}
-                          sizes="(min-width: 1024px) 1024px, 100vw"
-                          quality={85}
-                          className="object-cover"
-                        />
-                      </div>
+                      <>
+                        {/* 縦長画面（スマホ縦）：横写真の左右が切れないようぼかし背景＋全体表示 */}
+                        <div className="hidden absolute inset-0 portrait:block">
+                          <Image
+                            src={photo.src}
+                            alt=""
+                            fill
+                            sizes="100vw"
+                            className="scale-110 object-cover opacity-45 blur-2xl"
+                          />
+                          <div className="absolute inset-0 px-2 pb-48 pt-14">
+                            <div className="relative h-full w-full">
+                              <Image
+                                src={photo.src}
+                                alt={photo.alt}
+                                fill
+                                priority={idx === 0}
+                                sizes="100vw"
+                                quality={85}
+                                className="object-contain drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* 横長画面（PC・スマホ横）：画面いっぱいに鮮やかに表示＋緩やかな拡大アニメーション */}
+                        <div
+                          className={cn(
+                            "relative hidden h-full w-full will-change-transform landscape:block",
+                            !reducedMotion && "transition-transform duration-[5500ms] ease-out",
+                            isCurrent && !reducedMotion ? "scale-[1.05]" : "scale-100",
+                          )}
+                        >
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            priority={idx === 0}
+                            sizes="(min-width: 1024px) 1024px, 100vw"
+                            quality={85}
+                            className="object-cover"
+                          />
+                        </div>
+                      </>
                     )}
                   </div>
                 );

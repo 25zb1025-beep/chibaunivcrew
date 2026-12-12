@@ -46,7 +46,7 @@ type ButtonProps = {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "ghost" | "white" | "outlineWhite";
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "hero";
   className?: string;
   externalLink?: boolean;
   icon?: ReactNode;
@@ -60,7 +60,11 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", c
     white: "bg-white text-enji shadow-lg hover:bg-paper",
     outlineWhite: "border border-white/60 text-white hover:bg-white hover:text-ink",
   }[variant];
-  const sizes = { md: "px-6 py-3 text-sm", lg: "px-8 py-4 text-base" }[size];
+  const sizes = {
+    md: "px-6 py-3 text-sm",
+    lg: "px-8 py-4 text-base",
+    hero: "whitespace-nowrap px-3.5 py-3 text-xs sm:px-8 sm:py-4 sm:text-base [@media(orientation:landscape)_and_(max-height:520px)]:px-5 [@media(orientation:landscape)_and_(max-height:520px)]:py-2.5 [@media(orientation:landscape)_and_(max-height:520px)]:text-sm",
+  }[size];
   const cls = cn(
     "group inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all duration-300 hover:-translate-y-0.5",
     styles,
