@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-enji: #7a2332;
+  --color-enji-dark: #5c1824;
+  --color-enji-light: #f6eaec;
+  --color-nezumi: #6b7280;
+  --color-nezumi-dark: #4b5563;
+  --color-ink: #1f2937;
+  --color-paper: #f8f9fa;
+  --color-gold: #c9a961;
+
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-display: "Oswald", "Noto Sans JP", sans-serif;
+  --font-impact: "Shippori Mincho B1", "Noto Serif JP", serif;
+
+  --animate-wave: wave 18s linear infinite;
+  --animate-wave-slow: wave 30s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes brushStrike {
+  0% {
+    opacity: 0;
+    transform: scale(1.16) translateY(-6px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.impact-title {
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-white text-ink font-sans antialiased;
+  font-feature-settings: "palt";
+  line-height: 1.8;
+}
+
+::selection {
+  background: var(--color-enji);
+  color: #fff;
+}
+
+/* スクロール表示アニメーション */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 写真プレースホルダーの斜線パターン */
+.placeholder-pattern {
+  background-color: #e5e7eb;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(122, 35, 50, 0.08), transparent 50%),
+    repeating-linear-gradient(135deg, rgba(75, 85, 99, 0.06) 0 2px, transparent 2px 14px);
+}
+
+/* 下層ページヘッダー：千葉大学漕艇部らしい明るく気品ある臙脂グラデーション */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 75% 80% at 84% 30%, rgba(201, 169, 97, 0.24), transparent 58%),
+    radial-gradient(ellipse 70% 70% at 14% 85%, rgba(168, 56, 76, 0.45), transparent 62%),
+    linear-gradient(135deg, #5e1b29 0%, #7a2332 48%, #9b3446 100%);
+}
+
+/* 記事本文 */
+.prose-article h2 {
+  @apply mt-12 mb-4 border-l-4 border-enji pl-4 font-serif text-xl font-bold md:text-2xl;
+}
+.prose-article p {
+  @apply my-5 leading-loose text-ink/90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,269 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ArrowRight, Mail, Menu, X } from "lucide-react";
+import { navItems, recruitNav, site } from "@/lib/data";
+import { cn, external } from "@/lib/utils";
+import CopyButton from "./CopyButton";
+import InstagramIcon from "./InstagramIcon";
+
+export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // ページ遷移でメニューを閉じる
+  useEffect(() => setOpen(false), [pathname]);
+
+  // メニュー表示中は背面スクロールを止める
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const solid = scrolled || open;
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const dividerColor = solid ? "bg-enji/85" : isHome ? "bg-[#d63b54] shadow-[0_1px_4px_rgba(0,0,0,0.45)]" : "bg-[#f0d89a]/85";
+
+  const compactBarItems = [
+    { href: "/about", label: "部について" },
+    { href: "/history", label: "歴史" },
+    { href: "/results", label: "戦績" },
+    { href: "/news", label: "お知らせ" },
+    { href: recruitNav.href, label: recruitNav.label, emphasis: true },
+  ];
+
+  const desktopBarItems = [
+    ...navItems.map((it) => ({ ...it, emphasis: false })),
+    { ...recruitNav, emphasis: true },
+  ];
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          open
+            ? "bg-white shadow-[0_1px_12px_rgba(0,0,0,0.06)]"
+            : solid
+              ? "bg-transparent [text-shadow:0_1px_12px_rgba(255,255,255,0.95),0_0_20px_rgba(255,255,255,0.85)]"
+              : "bg-transparent [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]",
+        )}
+      >
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20 md:px-8">
+          <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label={`${site.name} ホーム`}>
+            <Image src="/images/logo.png" alt="" width={48} height={48} className="h-9 w-9 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] sm:h-11 sm:w-11 md:h-12 md:w-12" priority />
+            <span className="flex flex-col leading-tight">
+              <span className={cn("whitespace-nowrap font-serif text-xs font-bold tracking-wide sm:text-sm md:text-base", solid ? "text-[#14213d]" : "text-white")}>
+                千葉大学体育会漕艇部
+              </span>
+              <span className={cn("whitespace-nowrap font-display text-[9px] tracking-[0.18em] sm:text-[10px] sm:tracking-[0.2em] md:text-[11px]", solid ? "text-[#14213d]/70" : "text-white/85")}>
+                CHIBA UNIV. ROWING CLUB
+              </span>
+            </span>
+          </Link>
+
+          {/* PC ナビ（背景透明・上下線なし・程よい太さの縦線区切り） */}
+          <nav className="hidden items-center lg:flex" aria-label="メインナビゲーション">
+            {desktopBarItems.map((item, idx) => {
+              const active = isActive(item.href);
+              return (
+                <div key={item.href} className="flex items-center">
+                  {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-sm font-bold tracking-wide transition-all active:translate-y-px",
+                      solid
+                        ? item.emphasis
+                          ? active
+                            ? "bg-enji/10 text-enji"
+                            : "text-enji hover:bg-enji/10"
+                          : active
+                            ? "bg-[#14213d]/10 text-enji"
+                            : "text-[#14213d] hover:bg-[#14213d]/[0.07] hover:text-enji"
+                        : item.emphasis
+                          ? active
+                            ? "bg-white/20 text-[#ffe6a8]"
+                            : "text-[#ffe6a8] hover:bg-white/15 hover:text-white"
+                          : active
+                            ? "bg-white/20 text-white"
+                            : "text-white hover:bg-white/15",
+                    )}
+                  >
+                    {item.label}
+                    {item.emphasis && <ArrowRight className="h-3.5 w-3.5" aria-hidden />}
+                  </Link>
+                </div>
+              );
+            })}
+          </nav>
+
+          {/* タブレット・中幅画面（540px〜1023px：背景透明・縦線区切り＋メニュー） */}
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+            <nav aria-label="主要ページメニュー" className="hidden items-center min-[540px]:flex">
+              {compactBarItems.map((btn, idx) => {
+                const active = isActive(btn.href);
+                return (
+                  <div key={btn.href} className="flex items-center">
+                    {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
+                    <Link
+                      href={btn.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "inline-flex items-center justify-center whitespace-nowrap rounded px-2.5 py-2 text-xs font-bold tracking-wide transition-all active:translate-y-px sm:px-3.5 sm:text-[13px]",
+                        solid
+                          ? btn.emphasis
+                            ? active
+                              ? "bg-enji/10 text-enji"
+                              : "text-enji hover:bg-enji/10"
+                            : active
+                              ? "bg-[#14213d]/10 text-enji"
+                              : "text-[#14213d] hover:bg-[#14213d]/[0.07] hover:text-enji"
+                          : btn.emphasis
+                            ? active
+                              ? "bg-white/20 text-[#ffe6a8]"
+                              : "text-[#ffe6a8] hover:bg-white/15 hover:text-white"
+                            : active
+                              ? "bg-white/20 text-white"
+                              : "text-white hover:bg-white/15",
+                      )}
+                    >
+                      {btn.label}
+                    </Link>
+                  </div>
+                );
+              })}
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "メニューを閉じる" : "メニューを開く"}
+              className={cn(
+                "grid h-9 w-9 shrink-0 place-items-center rounded-md transition-colors sm:h-10 sm:w-10",
+                solid ? "text-[#14213d] hover:bg-[#14213d]/[0.08]" : "text-white hover:bg-white/15",
+              )}
+            >
+              {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* 狭いスマホ幅（<540px）：写真の上に直接乗る5項目バー */}
+        {!open && (
+          <nav
+            aria-label="モバイル主要メニュー"
+            className="flex items-center justify-between px-1.5 pb-2 pt-0.5 min-[540px]:hidden"
+          >
+            {compactBarItems.map((btn, idx) => {
+              const active = isActive(btn.href);
+              return (
+                <div key={btn.href} className="flex flex-1 items-center">
+                  {idx > 0 && <span className={cn("h-3.5 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
+                  <Link
+                    href={btn.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex flex-1 items-center justify-center whitespace-nowrap rounded py-1.5 text-[11px] font-bold transition-colors",
+                      solid
+                        ? btn.emphasis
+                          ? active
+                            ? "bg-enji/10 text-enji"
+                            : "text-enji"
+                          : active
+                            ? "bg-[#14213d]/10 text-enji"
+                            : "text-[#14213d]"
+                        : btn.emphasis
+                          ? active
+                            ? "bg-white/20 text-[#ffe6a8]"
+                            : "text-[#ffe6a8]"
+                          : active
+                            ? "bg-white/20 text-white"
+                            : "text-white",
+                    )}
+                  >
+                    {btn.label}
+                  </Link>
+                </div>
+              );
+            })}
+          </nav>
+        )}
+      </header>
+
+      {/* モバイルメニュー */}
+      <div
+        id="mobile-menu"
+        className={cn(
+          "fixed inset-0 z-40 bg-white transition-all duration-300 lg:hidden",
+          open ? "visible opacity-100" : "invisible opacity-0",
+        )}
+      >
+        <nav className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="モバイルナビゲーション">
+          <ul className="divide-y divide-black/5 border-y border-black/5">
+            {[...navItems, recruitNav].map((item, i) => (
+              <li
+                key={item.href}
+                className={cn("transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0")}
+                style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
+              >
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "flex items-center justify-between py-4 text-lg font-bold",
+                    isActive(item.href) ? "text-enji" : "text-ink",
+                  )}
+                >
+                  {item.label}
+                  <ArrowRight className="h-5 w-5 text-nezumi" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 grid gap-3">
+            <a href={site.instagram.shinkan.url} {...external} className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-enji to-[#a8344a] p-4 text-white">
+              <InstagramIcon className="h-6 w-6" />
+              <span className="text-sm">
+                <span className="block text-xs opacity-80">新歓アカウント</span>
+                {site.instagram.shinkan.handle}
+              </span>
+            </a>
+            <a href={site.instagram.main.url} {...external} className="flex items-center gap-3 rounded-2xl border border-black/10 p-4 text-ink">
+              <InstagramIcon className="h-6 w-6" />
+              <span className="text-sm">
+                <span className="block text-xs text-nezumi">公式アカウント</span>
+                {site.instagram.main.handle}
+              </span>
+            </a>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 p-4 text-ink">
+              <span className="flex min-w-0 items-center gap-3">
+                <Mail className="h-5 w-5 shrink-0 text-enji" aria-hidden />
+                <span className="break-all text-sm">{site.email}</span>
+              </span>
+              <CopyButton text={site.email} label="コピー" className="!px-4 !py-2 !text-xs" />
+            </div>
+          </div>
+        </nav>
+      </div>
+    </>
+  );
+}
