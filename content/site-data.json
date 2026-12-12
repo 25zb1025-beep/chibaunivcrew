@@ -1154,12 +1154,12 @@
       "kind": "event",
       "photos": [
         {
-          "src": "/images/events/ichikawa-cup/09.jpg",
-          "alt": "市川杯の写真 1"
-        },
-        {
           "src": "/images/events/ichikawa-cup/06.jpg",
           "alt": "市川杯の写真 2"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/09.jpg",
+          "alt": "市川杯の写真 1"
         },
         {
           "src": "/images/events/ichikawa-cup/01.jpg",
