@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PublicChrome from "@/components/PublicChrome";
 import { site } from "@/lib/data";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -115,12 +116,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <a href="#main" className="sr-only z-[60] rounded bg-enji px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          本文へスキップ
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <PublicChrome header={<Header />} footer={<Footer />}>
+          {children}
+        </PublicChrome>
       </body>
     </html>
   );
