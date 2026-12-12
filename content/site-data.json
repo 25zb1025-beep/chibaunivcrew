@@ -1299,6 +1299,23 @@
   ],
   "members": [
     {
+      "name": "黒崎 遼大",
+      "kana": "くろさき りょうた",
+      "role": "主将",
+      "officer": true,
+      "grade": "3年",
+      "faculty": "工学部",
+      "department": "工学部 総合工学科 共生応用化学コース",
+      "highSchool": "岡山県立岡山操山高等学校",
+      "sportsHistory": "空手（5歳〜中3）・ボート部（高校3年間）",
+      "bio": "5歳の頃から中3まで空手をしており、高校では3年間ボートをしていました。主将としてチームを引っ張り、精一杯頑張ります！",
+      "image": {
+        "src": "/images/members/kurosaki.jpg",
+        "alt": "黒崎 遼大",
+        "position": "77% 22%"
+      }
+    },
+    {
       "name": "川喜多 紘介",
       "kana": "かわきた こうすけ",
       "role": "副代表",
@@ -1540,23 +1557,6 @@
         "src": "/images/members/nakamura.jpg",
         "alt": "中村 健太郎",
         "position": "50% 42%"
-      }
-    },
-    {
-      "name": "黒崎 遼大",
-      "kana": "くろさき りょうた",
-      "role": "主将",
-      "officer": true,
-      "grade": "3年",
-      "faculty": "工学部",
-      "department": "工学部 総合工学科 共生応用化学コース",
-      "highSchool": "岡山県立岡山操山高等学校",
-      "sportsHistory": "空手（5歳〜中3）・ボート部（高校3年間）",
-      "bio": "5歳の頃から中3まで空手をしており、高校では3年間ボートをしていました。主将としてチームを引っ張り、精一杯頑張ります！",
-      "image": {
-        "src": "/images/members/kurosaki.jpg",
-        "alt": "黒崎 遼大",
-        "position": "77% 22%"
       }
     }
   ],
