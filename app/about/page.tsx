@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CalendarDays, Flag, MapPin, Sparkles, Trophy, Users } from "lucide-react";
-import CrestSpirit from "@/components/CrestSpirit";
 import MembersSection from "@/components/MembersSection";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -87,19 +86,6 @@ export default function AboutPage() {
                 ))}
               </dl>
             </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* ===== 部章の言葉 ===== */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
-        <div className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(ellipse_at_bottom_left,rgba(122,35,50,0.7),transparent_55%)]" aria-hidden />
-        <Container className="relative max-w-5xl">
-          <Reveal>
-            <SectionHeading en="OUR SPIRIT" ja="部章に込められた3つの言葉" tone="dark" align="center" hideLine />
-          </Reveal>
-          <Reveal delay={100}>
-            <CrestSpirit mottos={clubProfile.mottos} />
           </Reveal>
         </Container>
       </section>

@@ -187,14 +187,6 @@ export default function HomePage() {
               1924年に創部した、千葉大学体育会の中でも長い歴史を持つボート部です。松戸艇庫を拠点に江戸川で練習を重ね、夏のインカレ（全日本大学ローイング選手権大会）を最大の目標に活動しています。
             </p>
             <p className="mt-4 leading-loose text-ink/85">ボートは多くの選手が大学から始める競技。初心者からでも、全国の舞台を目指せます。</p>
-            <ul className="mt-8 grid grid-cols-3 gap-3">
-              {clubProfile.mottos.map((m) => (
-                <li key={m.en} className="rounded-xl border border-black/5 bg-paper px-3 py-4 text-center">
-                  <p className="font-display text-xs tracking-widest text-enji md:text-sm">{m.en}</p>
-                  <p className="mt-1 font-serif text-lg font-bold">{m.ja}</p>
-                </li>
-              ))}
-            </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/about">部について</ButtonLink>
               <ButtonLink href="/history" variant="secondary">
