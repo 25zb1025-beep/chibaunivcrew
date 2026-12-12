@@ -100,20 +100,20 @@
   },
   "highlights": [
     {
+      "year": 2026,
+      "competition": "インカレ（全日本大学ローイング選手権大会）",
+      "event": "男子シングルスカル",
+      "result": "入賞",
+      "athlete": "",
+      "rank": "gold"
+    },
+    {
       "year": 2025,
       "competition": "インカレ（第52回全日本大学ローイング選手権大会）",
       "event": "男子シングルスカル",
       "result": "準優勝",
       "athlete": "羽賀直喜",
       "rank": "silver"
-    },
-    {
-      "year": 2025,
-      "competition": "東日本選手権",
-      "event": "男子シングルスカル",
-      "result": "優勝",
-      "athlete": "羽賀直喜",
-      "rank": "gold"
     }
   ],
   "seasonResults": [
@@ -1392,10 +1392,10 @@
       "sportsHistory": "野球部（小・中）・ボート部（高校）",
       "bio": "標準語未履修。小中では野球部、高校ではボート部に所属していました。初心を忘れず頑張ります！",
       "image": {
-        "src": "/images/members/kudo.jpg",
+        "src": "/images/members/photo-mxkp9xm2.jpg",
         "alt": "工藤 楓雅",
-        "position": "50% 58%",
-        "cardScale": 1.25
+        "position": "50% 59%",
+        "cardScale": 1.5
       }
     },
     {
@@ -1474,9 +1474,9 @@
       "hobbies": "平日の朝極限まで寝るためのお弁当の作り置き",
       "bio": "趣味は平日の朝極限まで寝るためのお弁当の作り置きです。ボート部でもいっぱいご飯作ります！",
       "image": {
-        "src": "/images/members/watanabe-yui.jpg",
+        "src": "/images/members/photo-mxkp8t01.jpg",
         "alt": "渡邊 結衣",
-        "position": "68% 82%"
+        "position": "36% 26%"
       }
     },
     {
