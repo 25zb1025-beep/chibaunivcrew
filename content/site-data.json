@@ -1385,9 +1385,10 @@
       "hobbies": "美味しい店を見つけること（好物：ハンバーグ）",
       "bio": "小中高で野球をやってきて、野球で鍛えた根性で頑張ります！楽しみながら切磋琢磨していきたいです！",
       "image": {
-        "src": "/images/members/miura.jpg",
+        "src": "/images/members/photo-mxl2r0rr.jpg",
         "alt": "三浦 優人",
-        "position": "50% 62%"
+        "position": "0% 62%",
+        "cardScale": 1.1
       }
     },
     {
