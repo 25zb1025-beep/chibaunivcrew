@@ -19,9 +19,9 @@ type Props = {
 
 const portraitFeatherMask = {
   maskImage:
-    "linear-gradient(to bottom, transparent 0%, black 14%, black 85%, transparent 100%)",
+    "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
   WebkitMaskImage:
-    "linear-gradient(to bottom, transparent 0%, black 14%, black 85%, transparent 100%)",
+    "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
 } as const;
 
 /**
@@ -66,7 +66,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                 isCurrent ? "opacity-100" : "opacity-0",
               )}
             >
-              {/* スマホ縦画面：同写真の環境ぼかし全面拡張 ＋ 全クルー切れなし100%幅の鮮明な本体 */}
+              {/* スマホ縦画面：同写真の明るい環境ぼかし全面拡張 ＋ 全クルー切れなし100%幅の鮮明な本体 */}
               <div className="hidden absolute inset-0 portrait:block">
                 <Image
                   src={slide.src}
@@ -74,9 +74,9 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                   fill
                   priority={idx === 0}
                   sizes="100vw"
-                  quality={60}
+                  quality={70}
                   style={{ objectPosition: slide.position ?? "center center" }}
-                  className="scale-115 object-cover brightness-[0.82] blur-xl"
+                  className="scale-110 object-cover blur-md"
                 />
                 <div className="absolute inset-0 flex items-center justify-center pb-[112px] pt-[76px] sm:pb-[148px] sm:pt-[86px]">
                   <img
@@ -112,9 +112,9 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
           );
         })}
 
-        {/* スマホ縦画面：上部ナビと下部テキストの読みやすさだけを上品に確保 */}
-        <div className="hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 via-black/20 to-transparent portrait:block" />
-        <div className="hidden absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-black/72 via-black/32 via-55% to-transparent portrait:block" />
+        {/* スマホ縦画面：明るさと一体感を保ちつつ、上部ナビと下部文字の読みやすさだけを軽く補う */}
+        <div className="hidden absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/28 via-black/10 to-transparent portrait:block" />
+        <div className="hidden absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/42 via-black/16 via-55% to-transparent portrait:block" />
 
         {/* 横長画面（PC・スマホ横）：左側の文字とヘッダーの視認性をそっと守る軽やかなベール */}
         <div className="hidden absolute inset-0 bg-gradient-to-r from-black/48 via-black/15 to-transparent landscape:block" />
