@@ -87,46 +87,66 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* PC ナビ（背景透明・上下線なし・程よい太さの縦線区切り） */}
-          <nav className="hidden items-center lg:flex" aria-label="メインナビゲーション">
-            {desktopBarItems.map((item, idx) => {
-              const active = isActive(item.href);
-              return (
-                <div key={item.href} className="flex items-center">
-                  {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-[15px] font-bold tracking-wide transition-all active:translate-y-px",
-                      solid
-                        ? item.emphasis
-                          ? active
-                            ? "bg-enji/10 text-enji"
-                            : "text-enji hover:bg-enji/10"
-                          : active
-                            ? "bg-[#14213d]/10 text-enji"
-                            : "text-[#14213d] hover:bg-[#14213d]/[0.07] hover:text-enji"
-                        : item.emphasis
-                          ? active
-                            ? "bg-white/20 text-[#ffe6a8]"
-                            : "text-[#ffe6a8] hover:bg-white/15 hover:text-white"
-                          : active
-                            ? "bg-white/20 text-white"
-                            : "text-white hover:bg-white/15",
-                    )}
-                  >
-                    {item.label}
-                    {item.emphasis && <ArrowRight className="h-3.5 w-3.5" aria-hidden />}
-                  </Link>
-                </div>
-              );
-            })}
-          </nav>
+          {/* 右側エリア：PCナビ／タブレット5項目バー（スクロールで上へ引っ込む）＋常時使える三本線メニュー */}
+          <div className="relative flex items-center gap-1.5 sm:gap-2">
+            {/* PC ナビ（トップ表示時のみ表示。スクロールすると上へ引っ込み、右上の三本線メニューへ切替） */}
+            <nav
+              aria-label="メインナビゲーション"
+              aria-hidden={scrolled || open}
+              className={cn(
+                "hidden items-center transition-all duration-300 ease-out lg:flex",
+                scrolled || open
+                  ? "pointer-events-none -translate-y-3 opacity-0"
+                  : "translate-y-0 opacity-100",
+              )}
+            >
+              {desktopBarItems.map((item, idx) => {
+                const active = isActive(item.href);
+                return (
+                  <div key={item.href} className="flex items-center">
+                    {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
+                    <Link
+                      href={item.href}
+                      tabIndex={scrolled || open ? -1 : undefined}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-[15px] font-bold tracking-wide transition-all active:translate-y-px",
+                        solid
+                          ? item.emphasis
+                            ? active
+                              ? "bg-enji/10 text-enji"
+                              : "text-enji hover:bg-enji/10"
+                            : active
+                              ? "bg-[#14213d]/10 text-enji"
+                              : "text-[#14213d] hover:bg-[#14213d]/[0.07] hover:text-enji"
+                          : item.emphasis
+                            ? active
+                              ? "bg-white/20 text-[#ffe6a8]"
+                              : "text-[#ffe6a8] hover:bg-white/15 hover:text-white"
+                            : active
+                              ? "bg-white/20 text-white"
+                              : "text-white hover:bg-white/15",
+                      )}
+                    >
+                      {item.label}
+                      {item.emphasis && <ArrowRight className="h-3.5 w-3.5" aria-hidden />}
+                    </Link>
+                  </div>
+                );
+              })}
+            </nav>
 
-          {/* タブレット・中幅画面（540px〜1023px：背景透明・縦線区切り＋メニュー） */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
-            <nav aria-label="主要ページメニュー" className="hidden items-center min-[540px]:flex">
+            {/* タブレット5項目バー（トップ表示時のみ表示、スクロールで上へ引っ込む） */}
+            <nav
+              aria-label="主要ページメニュー"
+              aria-hidden={scrolled || open}
+              className={cn(
+                "hidden items-center transition-all duration-300 ease-out min-[540px]:flex lg:hidden",
+                scrolled || open
+                  ? "pointer-events-none -translate-y-3 opacity-0"
+                  : "translate-y-0 opacity-100",
+              )}
+            >
               {compactBarItems.map((btn, idx) => {
                 const active = isActive(btn.href);
                 return (
@@ -134,6 +154,7 @@ export default function Header() {
                     {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
                     <Link
                       href={btn.href}
+                      tabIndex={scrolled || open ? -1 : undefined}
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "inline-flex items-center justify-center whitespace-nowrap rounded px-2.5 py-2 text-[13px] font-bold tracking-wide transition-all active:translate-y-px sm:px-3.5 sm:text-sm",
@@ -168,8 +189,15 @@ export default function Header() {
               aria-controls="mobile-menu"
               aria-label={open ? "メニューを閉じる" : "メニューを開く"}
               className={cn(
-                "grid h-10 w-10 shrink-0 place-items-center rounded-md transition-colors",
-                solid ? "text-[#14213d] hover:bg-[#14213d]/[0.08]" : "text-white hover:bg-white/15",
+                "grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full transition-all duration-300 lg:absolute lg:right-0",
+                open
+                  ? "text-[#14213d] hover:bg-[#14213d]/[0.08]"
+                  : solid
+                    ? "bg-white/70 text-[#14213d] shadow-xs ring-1 ring-black/5 backdrop-blur-sm hover:bg-white"
+                    : "text-white hover:bg-white/15",
+                scrolled || open
+                  ? "lg:pointer-events-auto lg:scale-100 lg:opacity-100"
+                  : "lg:pointer-events-none lg:scale-90 lg:opacity-0",
               )}
             >
               {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
@@ -177,57 +205,68 @@ export default function Header() {
           </div>
         </div>
 
-        {/* 狭いスマホ幅（<540px）：写真の上に直接乗る5項目バー */}
+        {/* 狭いスマホ幅（<540px）：トップ表示時のみ写真の上に直接乗り、スクロールすると上へ滑らかに引っ込む5項目バー */}
         {!open && (
-          <nav
-            aria-label="モバイル主要メニュー"
-            className="flex items-center justify-between px-2.5 pb-2 pt-0 min-[540px]:hidden"
+          <div
+            aria-hidden={scrolled}
+            className={cn(
+              "overflow-hidden transition-all duration-300 ease-out min-[540px]:hidden",
+              scrolled
+                ? "pointer-events-none max-h-0 -translate-y-2 opacity-0"
+                : "max-h-14 translate-y-0 opacity-100",
+            )}
           >
-            {compactBarItems.map((btn, idx) => {
-              const active = isActive(btn.href);
-              return (
-                <Fragment key={btn.href}>
-                  {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
-                  <Link
-                    href={btn.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "inline-flex items-center justify-center whitespace-nowrap rounded px-1 py-1 text-[13.5px] font-bold tracking-wide transition-colors min-[375px]:text-[14.5px] min-[405px]:text-[15px]",
-                      solid
-                        ? btn.emphasis
-                          ? active
-                            ? "bg-enji/10 text-enji"
-                            : "text-enji"
-                          : active
-                            ? "bg-[#14213d]/10 text-enji"
-                            : "text-[#14213d]"
-                        : btn.emphasis
-                          ? active
-                            ? "bg-white/20 text-[#ffe6a8]"
-                            : "text-[#ffe6a8]"
-                          : active
-                            ? "bg-white/20 text-white"
-                            : "text-white",
-                    )}
-                  >
-                    {btn.label}
-                  </Link>
-                </Fragment>
-              );
-            })}
-          </nav>
+            <nav
+              aria-label="モバイル主要メニュー"
+              className="flex items-center justify-between px-2.5 pb-2 pt-0"
+            >
+              {compactBarItems.map((btn, idx) => {
+                const active = isActive(btn.href);
+                return (
+                  <Fragment key={btn.href}>
+                    {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
+                    <Link
+                      href={btn.href}
+                      tabIndex={scrolled ? -1 : undefined}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "inline-flex items-center justify-center whitespace-nowrap rounded px-1 py-1 text-[13.5px] font-bold tracking-wide transition-colors min-[375px]:text-[14.5px] min-[405px]:text-[15px]",
+                        solid
+                          ? btn.emphasis
+                            ? active
+                              ? "bg-enji/10 text-enji"
+                              : "text-enji"
+                            : active
+                              ? "bg-[#14213d]/10 text-enji"
+                              : "text-[#14213d]"
+                          : btn.emphasis
+                            ? active
+                              ? "bg-white/20 text-[#ffe6a8]"
+                              : "text-[#ffe6a8]"
+                            : active
+                              ? "bg-white/20 text-white"
+                              : "text-white",
+                      )}
+                    >
+                      {btn.label}
+                    </Link>
+                  </Fragment>
+                );
+              })}
+            </nav>
+          </div>
         )}
       </header>
 
-      {/* モバイルメニュー */}
+      {/* フルスクリーンメニュー（モバイル常時＋PCスクロール時の三本線から開閉） */}
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-40 bg-white transition-all duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-white transition-all duration-300",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <nav className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="モバイルナビゲーション">
+        <nav className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="サイトナビゲーション">
           <ul className="divide-y divide-black/5 border-y border-black/5">
             {[...navItems, recruitNav].map((item, i) => (
               <li

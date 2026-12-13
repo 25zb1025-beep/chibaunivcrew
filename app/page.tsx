@@ -196,7 +196,7 @@ export default function HomePage() {
         <Container className="relative">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal>
-              <SectionHeading en="ACHIEVEMENTS" ja="主な実績" tone="dark" lead="初心者から始めた選手たちが、全国の舞台で結果を残しています。" />
+              <SectionHeading en="ACHIEVEMENTS" ja="主な実績" tone="dark" />
             </Reveal>
             <Reveal delay={100}>
               <Link href="/results" className="group inline-flex items-center gap-2 text-sm font-bold text-white">
