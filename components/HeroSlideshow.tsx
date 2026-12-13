@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -16,6 +15,8 @@ import { cn } from "@/lib/utils";
 
 export type HeroSlide = {
   src: string;
+  /** スマホ縦画面用の9:16縦長拡張画像（未指定時は src にフォールバック） */
+  portraitSrc?: string;
   alt: string;
   /** CSS object-position（例: "center 40%"） */
   position?: string;
@@ -31,21 +32,14 @@ type Props = {
   children?: ReactNode;
 };
 
-const portraitFeatherMask = {
-  maskImage:
-    "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-  WebkitMaskImage:
-    "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-} as const;
-
 const SWIPE_THRESHOLD_PX = 40;
 
 /**
  * PC・スマホ共通のフルブリード・クロスフェードスライドショー。
- * - 自動クロスフェードに加え、スマホでの左右スワイプ、PC/スマホの左右端クリック、
+ * - 自動クロスフェードに加え、スマホでの左右スワイプ、PC/スマホの左右端クリック（非表示ゾーン）、
  *   下部インジケーター、キーボード左右キーによる手動切り替えに対応します。
- * - スマホ縦画面：全クルーが左右切れずに収まる横幅100%表示を、同じ写真のぼかし背景と
- *   滑らかなフェザーマスクでシームレスに繋ぎ、写真全面の美しさと全員の視認性を両立します。
+ * - スマホ縦画面：ぼかしを使わず、上下に自然拡張した9:16縦長写真をクリアに全面表示し、
+ *   全クルーの迫力と水面上の文字・部章透かしの美しさを両立します。
  * - PC・横画面：画面いっぱいに広がるダイナミックなフルブリード＋緩やかな拡大演出。
  */
 export default function HeroSlideshow({ slides, intervalMs = 5500, className, children }: Props) {
@@ -174,28 +168,23 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
                   isCurrent ? "opacity-100" : "opacity-0",
                 )}
               >
-                {/* スマホ縦画面：同写真の明るい環境ぼかし全面拡張 ＋ 全クルー切れなし100%幅の鮮明な本体 */}
+                {/* スマホ縦画面：ぼかしなしのクリアな9:16拡張フルブリード表示 */}
                 <div className="hidden absolute inset-0 portrait:block">
                   <Image
-                    src={slide.src}
-                    alt=""
+                    src={slide.portraitSrc ?? slide.src}
+                    alt={slide.alt}
                     fill
                     priority={idx === 0}
                     sizes="100vw"
-                    quality={70}
-                    style={{ objectPosition: slide.position ?? "center center" }}
-                    className="scale-110 object-cover blur-md"
+                    quality={88}
+                    draggable={false}
+                    style={{
+                      objectPosition: slide.portraitSrc
+                        ? "center 46%"
+                        : (slide.position ?? "center center"),
+                    }}
+                    className="object-cover"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center pb-[112px] pt-[76px] sm:pb-[148px] sm:pt-[86px]">
-                    <img
-                      src={slide.src}
-                      alt={slide.alt}
-                      loading={idx === 0 ? "eager" : "lazy"}
-                      draggable={false}
-                      style={portraitFeatherMask}
-                      className="block h-auto w-full select-none"
-                    />
-                  </div>
                 </div>
 
                 {/* 横長画面（PC・スマホ横）：フルブリード＋緩やかなケン・バーンズ拡大 */}
@@ -222,9 +211,9 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
             );
           })}
 
-          {/* スマホ縦画面：明るさと一体感を保ちつつ、上部ナビと下部文字の読みやすさだけを軽く補う */}
-          <div className="hidden absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/28 via-black/10 to-transparent portrait:block" />
-          <div className="hidden absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/42 via-black/16 via-55% to-transparent portrait:block" />
+          {/* スマホ縦画面：写真の透明感と迫力をそのまま活かしつつ、上部ヘッダーと下部テキストの視認性だけをそっと補う */}
+          <div className="hidden absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/26 via-black/8 to-transparent portrait:block" />
+          <div className="hidden absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-black/36 via-black/14 via-55% to-transparent portrait:block" />
 
           {/* 横長画面（PC・スマホ横）：左側の文字とヘッダーの視認性をそっと守る軽やかなベール */}
           <div className="hidden absolute inset-0 bg-gradient-to-r from-black/48 via-black/15 to-transparent landscape:block" />
@@ -235,30 +224,21 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
       {/* 前面コンテンツ（透かし・キャッチコピー・CTA・Wave など） */}
       {children}
 
-      {/* 左右端クリック＆矢印ボタン（PC/スマホ共通で直感的に前後の写真へ切替） */}
+      {/* 左右端の非表示クリックゾーン（見た目を邪魔せず端タップ／クリックで前後の写真へ切替） */}
       {count > 1 && (
         <>
           <button
             type="button"
             onClick={goPrev}
             aria-label="前の写真へ"
-            className="group/nav absolute left-0 z-[15] flex cursor-pointer items-center justify-start pl-2.5 focus:outline-none sm:pl-4 lg:pl-6 portrait:bottom-[155px] portrait:top-[82px] portrait:w-16 portrait:sm:w-20 landscape:bottom-24 landscape:top-24 landscape:w-16 md:landscape:w-24 lg:landscape:w-28"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/20 text-white/85 backdrop-blur-[3px] transition-all duration-300 group-hover/nav:scale-105 group-hover/nav:border-white/60 group-hover/nav:bg-black/45 group-hover/nav:text-white group-focus-visible/nav:ring-2 group-focus-visible/nav:ring-white/80 active:scale-95 sm:h-11 sm:w-11 portrait:opacity-75 landscape:opacity-45 landscape:group-hover/hero:opacity-85 group-hover/nav:!opacity-100">
-              <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
-            </span>
-          </button>
-
+            className="absolute left-0 z-[15] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 portrait:bottom-20 portrait:top-[84px] portrait:w-[22%] landscape:bottom-24 landscape:top-24 landscape:w-[15%] lg:landscape:w-[18%]"
+          />
           <button
             type="button"
             onClick={goNext}
             aria-label="次の写真へ"
-            className="group/nav absolute right-0 z-[15] flex cursor-pointer items-center justify-end pr-2.5 focus:outline-none sm:pr-4 lg:pr-6 portrait:bottom-[155px] portrait:top-[82px] portrait:w-16 portrait:sm:w-20 landscape:bottom-24 landscape:top-24 landscape:w-20 md:landscape:w-28 lg:landscape:w-36"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/20 text-white/85 backdrop-blur-[3px] transition-all duration-300 group-hover/nav:scale-105 group-hover/nav:border-white/60 group-hover/nav:bg-black/45 group-hover/nav:text-white group-focus-visible/nav:ring-2 group-focus-visible/nav:ring-white/80 active:scale-95 sm:h-11 sm:w-11 portrait:opacity-75 landscape:opacity-45 landscape:group-hover/hero:opacity-85 group-hover/nav:!opacity-100">
-              <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
-            </span>
-          </button>
+            className="absolute right-0 z-[15] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 portrait:bottom-20 portrait:top-[84px] portrait:w-[22%] landscape:bottom-24 landscape:top-24 landscape:w-[15%] lg:landscape:w-[18%]"
+          />
         </>
       )}
 
