@@ -179,7 +179,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
                 )}
               >
                 {/* ① 上部バナー背面：元写真の上端色をそのまま上へ極薄・透明感高く自然にぼかして接続 */}
-                <div className="absolute inset-x-0 top-0 h-[132px] overflow-hidden min-[540px]:h-[96px]">
+                <div className="absolute inset-x-0 top-0 h-[138px] overflow-hidden min-[540px]:h-[96px]">
                   <Image
                     src={slide.src}
                     alt=""
@@ -208,7 +208,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
 
                 {/* 元写真本体：AI拡張なし・ぼかしなし・全クルー100%幅クリア表示（上下端のみ極薄フェザー） */}
                 <div
-                  className="absolute inset-x-0 top-[88px] aspect-[155/100] w-full overflow-hidden min-[540px]:top-[60px] sm:aspect-[16/9]"
+                  className="absolute inset-x-0 top-[94px] aspect-[155/100] w-full overflow-hidden min-[540px]:top-[60px] sm:aspect-[16/9]"
                   style={portraitPhotoMask}
                 >
                   <Image
@@ -228,7 +228,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
           })}
 
           {/* 上部ヘッダー：極限まで透明感を残しつつ白文字だけをそっと読みやすくする極薄ベール */}
-          <div className="absolute inset-x-0 top-0 h-[112px] bg-gradient-to-b from-black/26 via-black/10 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-[120px] bg-gradient-to-b from-black/26 via-black/10 to-transparent" />
 
           {/* ② 写真下端（水面）〜ボタン＆波アニメーション背面：白文字と白い波シルエットが綺麗に映える自然なグラデーション */}
           <div className="absolute inset-x-0 bottom-0 top-[248px] bg-gradient-to-b from-transparent via-black/38 via-50% to-[#161216]/62 sm:top-[335px]" />
