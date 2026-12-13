@@ -41,10 +41,11 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/events/intercollege/01.jpg",
-        width: 1600,
-        height: 900,
-        alt: "千葉大学体育会漕艇部（Chiba University Rowing Club）インカレで力漕するクルー",
+        url: "/images/ogp-crest.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "千葉大学体育会漕艇部（Chiba University Rowing Club）公式ホームページ — 部章",
       },
     ],
   },
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     title: `${site.name}（ボート部）`,
     description:
       "一漕入魂 — 1924年創部、千葉大学体育会漕艇部公式ホームページ。新歓・体験会・戦績・100年の歴史を紹介。",
-    images: ["/images/events/intercollege/01.jpg"],
+    images: ["/images/ogp-crest.png"],
   },
   robots: {
     index: true,
@@ -79,7 +80,7 @@ const jsonLd = {
   foundingDate: String(site.founded),
   url: siteUrl,
   logo: `${siteUrl}/images/logo.png`,
-  image: `${siteUrl}/images/events/intercollege/01.jpg`,
+  image: `${siteUrl}/images/ogp-crest.png`,
   email: site.email,
   sameAs: [site.instagram.main.url, site.instagram.shinkan.url],
   location: {
