@@ -18,9 +18,8 @@ type Props = {
 };
 
 /**
- * 画面の向きに合わせて最適化されるヒーロースライドショー。
- * - 縦長画面（スマホ縦・タブレット縦）：16:10の横ワイド枠で選手・艇の全体が切れずに見渡せるシネマ表示
- * - 横長画面（PC・スマホ横・タブレット横）：画面いっぱいに広がるフルブリード背景スライドショー
+ * PC・スマホ共通のフルブリード・クロスフェードスライドショー。
+ * 写真を明るく鮮やかに見せつつ、上部ナビと下部／左側テキストの視認性だけを上品なグラデーションで守ります。
  */
 export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
   const [active, setActive] = useState(0);
@@ -45,8 +44,8 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
   if (slides.length === 0) return null;
 
   return (
-    <div className="overflow-hidden bg-ink portrait:relative portrait:z-10 portrait:aspect-[16/10] portrait:w-full portrait:shrink-0 portrait:sm:aspect-video landscape:absolute landscape:inset-0 landscape:z-0 landscape:h-full landscape:w-full">
-      {/* スライド画像レイヤー */}
+    <>
+      {/* フルブリード背景スライドレイヤー */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {slides.map((slide, idx) => {
           const isCurrent = idx === active;
@@ -62,7 +61,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                 className={cn(
                   "relative h-full w-full will-change-transform",
                   !reducedMotion && "transition-transform duration-[7200ms] ease-out",
-                  isCurrent && !reducedMotion ? "scale-[1.06] landscape:scale-[1.08]" : "scale-100",
+                  isCurrent && !reducedMotion ? "scale-[1.05] landscape:scale-[1.08]" : "scale-100",
                 )}
               >
                 <Image
@@ -71,8 +70,8 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                   fill
                   priority={idx === 0}
                   sizes="100vw"
-                  quality={84}
-                  style={{ objectPosition: slide.position ?? "center center" }}
+                  quality={85}
+                  style={{ objectPosition: slide.position ?? "center 38%" }}
                   className="object-cover"
                 />
               </div>
@@ -80,19 +79,19 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
           );
         })}
 
-        {/* 縦長画面（スマホ縦）：上下の縁だけ背景色へ自然になじませ、写真中央は100%明るく鮮やかに */}
-        <div className="hidden absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#250e15]/80 to-transparent portrait:block" />
-        <div className="hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#14131a] via-[#14131a]/35 to-transparent portrait:block" />
+        {/* スマホ縦画面：中央の選手を明るく鮮やかに保ち、上部ヘッダーと下部テキストエリアだけ自然に引き締める */}
+        <div className="hidden absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 via-black/22 to-transparent portrait:block" />
+        <div className="hidden absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/72 via-black/32 via-55% to-transparent portrait:block" />
 
         {/* 横長画面（PC・スマホ横）：左側の文字とヘッダーの視認性をそっと守る軽やかなベール */}
-        <div className="hidden absolute inset-0 bg-gradient-to-r from-black/48 via-black/16 to-transparent landscape:block" />
-        <div className="hidden absolute inset-0 bg-gradient-to-b from-black/38 via-transparent via-45% to-black/38 landscape:block" />
+        <div className="hidden absolute inset-0 bg-gradient-to-r from-black/48 via-black/15 to-transparent landscape:block" />
+        <div className="hidden absolute inset-0 bg-gradient-to-b from-black/36 via-transparent via-45% to-black/36 landscape:block" />
       </div>
 
       {/* さりげないスライドインジケーター（右下・手動切替も可） */}
       {slides.length > 1 && (
         <div
-          className="absolute z-20 flex items-center gap-1.5 portrait:bottom-2 portrait:right-3 portrait:sm:bottom-3 portrait:sm:right-5 landscape:bottom-14 landscape:right-5 md:landscape:bottom-24 md:landscape:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
+          className="absolute z-20 flex items-center gap-1.5 portrait:bottom-9 portrait:right-4 portrait:sm:bottom-14 portrait:sm:right-6 landscape:bottom-14 landscape:right-5 md:landscape:bottom-24 md:landscape:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
           role="tablist"
           aria-label="背景スライドの切り替え"
         >
@@ -112,7 +111,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                   className={cn(
                     "block h-1 rounded-full transition-all duration-500",
                     isCurrent
-                      ? "w-6 bg-white shadow-[0_0_10px_rgba(255,255,255,0.65)] sm:w-7"
+                      ? "w-5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.65)] sm:w-7"
                       : "w-1.5 bg-white/40 group-hover:bg-white/75 sm:w-2",
                   )}
                 />
@@ -121,6 +120,6 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
           })}
         </div>
       )}
-    </div>
+    </>
   );
 }
