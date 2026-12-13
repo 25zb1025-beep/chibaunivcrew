@@ -83,6 +83,46 @@
   }
 }
 
+@keyframes splashRise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes splashLine {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashBackdropIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0.065;
+    transform: scale(1);
+  }
+}
+
+/* 同一セッション内の再読み込み・遷移時はハイドレーション前から即座に非表示 */
+html[data-splash-done="1"] .opening-splash {
+  display: none !important;
+}
+
 .impact-title {
   filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
 }
@@ -203,6 +243,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .opening-splash { display: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

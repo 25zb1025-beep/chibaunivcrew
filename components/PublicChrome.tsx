@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import OpeningSplash from "@/components/OpeningSplash";
 
 /** /admin 管理画面では公開サイトのヘッダー・フッターを非表示にするラッパー */
 export default function PublicChrome({
@@ -19,6 +20,7 @@ export default function PublicChrome({
   }
   return (
     <div className="public-site">
+      <OpeningSplash />
       <a
         href="#main"
         className="sr-only z-[60] rounded bg-enji px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

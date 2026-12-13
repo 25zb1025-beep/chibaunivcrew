@@ -104,10 +104,16 @@ export const viewport: Viewport = {
   ],
 };
 
+const splashGuardScript = `(function(){try{if(sessionStorage.getItem("chiba_rowing_splash_shown")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.splashDone="1";}}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: splashGuardScript }} />
+        <noscript>
+          <style>{`.opening-splash{display:none!important}`}</style>
+        </noscript>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
