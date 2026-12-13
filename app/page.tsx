@@ -133,34 +133,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ===== HIGHLIGHTS ===== */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
-        <div className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(ellipse_at_top_right,rgba(122,35,50,0.6),transparent_55%)]" aria-hidden />
-        <Container className="relative">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal>
-              <SectionHeading en="ACHIEVEMENTS" ja="主な実績" tone="dark" />
-            </Reveal>
-            <Reveal delay={100}>
-              <Link href="/results" className="group inline-flex items-center gap-2 text-sm font-bold text-white">
-                <Trophy className="h-4 w-4 text-[#f3dc8b]" aria-hidden />
-                <span className="border-b border-white/30 pb-0.5 group-hover:border-white">戦績をすべて見る</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </Link>
-            </Reveal>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {highlights.slice(0, 6).map((h, i) => (
-              <Reveal key={`${h.year}-${h.competition}-${h.event}`} delay={i * 80}>
-                <HighlightCard item={h} dark />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* ===== ABOUT ===== */}
-      <section className="py-20 md:py-28">
+      <section className="bg-paper py-20 md:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <SmartImage
@@ -186,6 +160,32 @@ export default function HomePage() {
               </ButtonLink>
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      {/* ===== HIGHLIGHTS ===== */}
+      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+        <div className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(ellipse_at_top_right,rgba(122,35,50,0.6),transparent_55%)]" aria-hidden />
+        <Container className="relative">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <Reveal>
+              <SectionHeading en="ACHIEVEMENTS" ja="主な実績" tone="dark" />
+            </Reveal>
+            <Reveal delay={100}>
+              <Link href="/results" className="group inline-flex items-center gap-2 text-sm font-bold text-white">
+                <Trophy className="h-4 w-4 text-[#f3dc8b]" aria-hidden />
+                <span className="border-b border-white/30 pb-0.5 group-hover:border-white">戦績をすべて見る</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </Link>
+            </Reveal>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {highlights.slice(0, 6).map((h, i) => (
+              <Reveal key={`${h.year}-${h.competition}-${h.event}`} delay={i * 80}>
+                <HighlightCard item={h} dark />
+              </Reveal>
+            ))}
+          </div>
         </Container>
       </section>
 
