@@ -187,14 +187,22 @@ export default function AdminStudio() {
     setPublishing(true);
     setBanner(null);
     try {
+      // 削除済み・未参照の仮アップロード画像は送信対象から自動除外
+      const serialized = JSON.stringify(data);
+      const activeImages = stagedImages.filter((img) => serialized.includes(img.publicPath));
       const res = await fetch("/api/admin/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           data,
-          images: stagedImages.map(({ publicPath, base64 }) => ({ publicPath, base64 })),
+          images: activeImages.map(({ publicPath, base64 }) => ({ publicPath, base64 })),
         }),
       });
+      if (res.status === 413) {
+        throw new Error(
+          "1回に送信する写真の合計容量が大きすぎます。写真を5〜8枚ずつに分けて「変更をサイトに公開する」を押してください。",
+        );
+      }
       const json = (await res.json()) as {
         ok?: boolean;
         error?: string;

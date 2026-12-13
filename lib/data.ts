@@ -20,12 +20,19 @@ export type ImageSlot = {
 
 export type NewsCategory = "大会" | "新歓" | "活動報告" | "ご支援";
 
+export type NewsPhoto = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
 export type NewsBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }
-  | { type: "link"; label: string; href: string };
+  | { type: "link"; label: string; href: string }
+  | { type: "images"; images: NewsPhoto[] };
 
 export type NewsArticle = {
   id: string;
@@ -34,6 +41,8 @@ export type NewsArticle = {
   category: NewsCategory;
   excerpt: string;
   image: ImageSlot;
+  /** 記事の写真一覧（1枚目は表紙 image と同期。複数枚ある場合は記事詳細でギャラリー表示） */
+  images?: NewsPhoto[];
   body: NewsBlock[];
 };
 
@@ -277,4 +286,25 @@ export function getNewsById(id: string): NewsArticle | undefined {
 
 export function getSortedHistory(): HistoryItem[] {
   return [...history].sort((a, b) => a.year - b.year);
+}
+
+/** 記事トップのギャラリー写真一覧を返します（未指定時はアイキャッチ1枚） */
+export function getArticleGallery(article: NewsArticle): NewsPhoto[] {
+  if (article.images && article.images.length > 0) {
+    return article.images.filter((p) => Boolean(p.src));
+  }
+  if (article.image?.src) {
+    return [{ src: article.image.src, alt: article.image.alt }];
+  }
+  return [];
+}
+
+/** 記事に含まれる写真枚数（トップギャラリー＋本文内の写真ブロック） */
+export function countArticlePhotos(article: NewsArticle): number {
+  const galleryCount = getArticleGallery(article).length;
+  const bodyCount = article.body.reduce(
+    (sum, b) => (b.type === "images" ? sum + b.images.filter((p) => Boolean(p.src)).length : sum),
+    0,
+  );
+  return galleryCount + bodyCount;
 }

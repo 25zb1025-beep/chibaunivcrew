@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import type { NewsArticle, NewsCategory } from "@/lib/data";
+import { ArrowUpRight, Camera } from "lucide-react";
+import { countArticlePhotos, type NewsArticle, type NewsCategory } from "@/lib/data";
 import { cn, formatDate } from "@/lib/utils";
 import SmartImage from "./SmartImage";
 
@@ -20,6 +20,7 @@ export function CategoryBadge({ category, className }: { category: NewsCategory;
 }
 
 export default function NewsCard({ article }: { article: NewsArticle }) {
+  const photoCount = countArticlePhotos(article);
   return (
     <Link
       href={`/news/${article.id}`}
@@ -30,6 +31,12 @@ export default function NewsCard({ article }: { article: NewsArticle }) {
           <SmartImage image={article.image} ratio="16/9" compact sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
         </div>
         <CategoryBadge category={article.category} className="absolute left-3 top-3 shadow" />
+        {photoCount >= 2 && (
+          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-xs">
+            <Camera className="h-3 w-3" aria-hidden />
+            {photoCount}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <time dateTime={article.date} className="font-display text-xs tracking-widest text-nezumi">

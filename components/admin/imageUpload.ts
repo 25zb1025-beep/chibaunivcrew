@@ -22,7 +22,8 @@ export async function prepareImageUpload(
       .slice(0, 24) || "photo";
 
   const stamp = Date.now().toString(36);
-  const publicPath = `/images/${folder}/${safePrefix}-${stamp}.jpg`;
+  const uniq = Math.random().toString(36).slice(2, 6);
+  const publicPath = `/images/${folder}/${safePrefix}-${stamp}-${uniq}.jpg`;
 
   const bitmap = await createImageBitmap(file).catch(async () => {
     const url = URL.createObjectURL(file);
@@ -41,7 +42,7 @@ export async function prepareImageUpload(
 
   const srcW = "width" in bitmap ? bitmap.width : 1200;
   const srcH = "height" in bitmap ? bitmap.height : 900;
-  const maxDim = 1400;
+  const maxDim = 1360;
   const scale = Math.max(srcW, srcH) > maxDim ? maxDim / Math.max(srcW, srcH) : 1;
   const dstW = Math.max(1, Math.round(srcW * scale));
   const dstH = Math.max(1, Math.round(srcH * scale));
@@ -59,7 +60,7 @@ export async function prepareImageUpload(
     bitmap.close();
   }
 
-  const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
   const base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, "");
 
   return { publicPath, base64, dataUrl };

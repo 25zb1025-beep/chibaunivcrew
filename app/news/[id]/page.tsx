@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, ExternalLink } from "lucide-react";
 import NewsCard, { CategoryBadge } from "@/components/NewsCard";
-import SmartImage from "@/components/SmartImage";
+import { NewsHeroGallery, NewsInlineGallery } from "@/components/NewsPhotoGallery";
 import Wave from "@/components/Wave";
 import { Container } from "@/components/ui";
-import { getNewsById, getSortedNews, news, type NewsBlock } from "@/lib/data";
+import { getArticleGallery, getNewsById, getSortedNews, news, type NewsBlock } from "@/lib/data";
 import { external, formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ id: string }> };
@@ -75,6 +75,8 @@ function Block({ block }: { block: NewsBlock }) {
           </a>
         </p>
       );
+    case "images":
+      return <NewsInlineGallery photos={block.images} />;
   }
 }
 
@@ -110,7 +112,7 @@ export default async function NewsDetailPage({ params }: Params) {
       <article className="pb-20 md:pb-28">
         <Container className="max-w-4xl">
           <div className="-mt-32 md:-mt-44">
-            <SmartImage image={article.image} ratio="16/9" priority className="rounded-3xl shadow-2xl" sizes="(min-width: 1024px) 896px, 100vw" />
+            <NewsHeroGallery photos={getArticleGallery(article)} fallback={article.image} />
           </div>
           <div className="prose-article mx-auto mt-12 max-w-3xl md:text-lg">
             {article.body.map((b, i) => (
