@@ -100,12 +100,12 @@
   },
   "highlights": [
     {
-      "year": 2025,
-      "competition": "インカレ（第52回全日本大学ローイング選手権大会）",
-      "event": "男子シングルスカル",
-      "result": "準優勝",
-      "athlete": "羽賀直喜",
-      "rank": "silver"
+      "year": 2024,
+      "competition": "東日本新人選手権",
+      "event": "女子シングルスカル",
+      "result": "3位",
+      "athlete": "森原那英",
+      "rank": "bronze"
     },
     {
       "year": 2025,
@@ -116,12 +116,12 @@
       "rank": "gold"
     },
     {
-      "year": 2024,
-      "competition": "東日本新人選手権",
-      "event": "女子シングルスカル",
-      "result": "3位",
-      "athlete": "森原那英",
-      "rank": "bronze"
+      "year": 2025,
+      "competition": "インカレ（第52回全日本大学ローイング選手権大会）",
+      "event": "男子シングルスカル",
+      "result": "準優勝",
+      "athlete": "羽賀直喜",
+      "rank": "silver"
     }
   ],
   "seasonResults": [
@@ -1114,7 +1114,7 @@
       "description": "大学祭で「Rowing Napolitan」としてナポリタンを販売しました。（2026年度）",
       "details": [
         {
-          "text": "2026年度は大学祭で「Rowing Napolitan」としてナポリタンを販売した。部員みんなで準備から販売まで行い、来場者の皆さまと交流する、部の恒例イベントです。"
+          "text": "2026年度は大学祭で「Rowing Napolitan」としてナポリタンを販売しました。部員みんなで準備から販売まで行い、来場者の皆さまと交流する、部の恒例イベントです。"
         }
       ],
       "kind": "event",
