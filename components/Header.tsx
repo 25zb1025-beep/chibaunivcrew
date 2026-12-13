@@ -63,14 +63,14 @@ export default function Header() {
               : "bg-transparent [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]",
         )}
       >
-        <div className="relative mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20 md:px-8">
+        <div className="relative mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20 md:px-8">
           <Link href="/" className="group flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name} ホーム`}>
-            <Image src="/images/logo.png" alt="" width={48} height={48} className="h-10 w-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] sm:h-11 sm:w-11 md:h-12 md:w-12" priority />
+            <Image src="/images/logo.png" alt="" width={48} height={48} className="h-11 w-11 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] md:h-12 md:w-12" priority />
             <span className="flex flex-col leading-tight">
-              <span className={cn("whitespace-nowrap font-serif text-[15px] font-bold tracking-wide sm:text-base md:text-[17px]", solid ? "text-[#14213d]" : "text-white")}>
+              <span className={cn("whitespace-nowrap font-serif text-[17px] font-bold tracking-wide min-[390px]:text-[18px] md:text-[18px]", solid ? "text-[#14213d]" : "text-white")}>
                 千葉大学体育会漕艇部
               </span>
-              <span className={cn("whitespace-nowrap font-display text-[10.5px] tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em] md:text-xs", solid ? "text-[#14213d]/70" : "text-white/90")}>
+              <span className={cn("whitespace-nowrap font-display text-[11.5px] tracking-[0.17em] min-[390px]:text-xs sm:tracking-[0.2em]", solid ? "text-[#14213d]/70" : "text-white/90")}>
                 CHIBA UNIV. ROWING CLUB
               </span>
             </span>
@@ -161,7 +161,7 @@ export default function Header() {
                 solid ? "text-[#14213d] hover:bg-[#14213d]/[0.08]" : "text-white hover:bg-white/15",
               )}
             >
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
             </button>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function Header() {
         {!open && (
           <nav
             aria-label="モバイル主要メニュー"
-            className="flex items-center justify-between px-3 pb-2.5 pt-0.5 min-[540px]:hidden"
+            className="flex items-center justify-between px-2.5 pb-2 pt-0 min-[540px]:hidden"
           >
             {compactBarItems.map((btn, idx) => {
               const active = isActive(btn.href);
@@ -181,7 +181,7 @@ export default function Header() {
                     href={btn.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex items-center justify-center whitespace-nowrap rounded px-1.5 py-1 text-[13px] font-bold tracking-wide transition-colors min-[390px]:text-[13.5px]",
+                      "inline-flex items-center justify-center whitespace-nowrap rounded px-1 py-1 text-[13.5px] font-bold tracking-wide transition-colors min-[375px]:text-[14.5px] min-[405px]:text-[15px]",
                       solid
                         ? btn.emphasis
                           ? active

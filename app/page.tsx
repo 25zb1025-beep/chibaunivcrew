@@ -51,8 +51,8 @@ export default function HomePage() {
           1924
         </span>
 
-        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、下に波アニメーションを配置） */}
-        <Container className="pointer-events-none relative z-20 w-full portrait:pb-12 portrait:pt-[250px] portrait:sm:pb-16 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
+        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、大きめボタンで波までの空間をしっかり埋める） */}
+        <Container className="pointer-events-none relative z-20 w-full portrait:pb-9 portrait:pt-[248px] portrait:sm:pb-14 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[9.5px] portrait:sm:text-xs landscape:text-xs md:text-sm">
               {years} YEARS OF ROWING
@@ -83,7 +83,7 @@ export default function HomePage() {
             <p className="animate-[fadeIn_0.7s_ease_both] font-display tracking-[0.14em] text-white/95 [animation-delay:420ms] [text-shadow:0_2px_12px_rgba(0,0,0,0.8)] portrait:mt-1.5 portrait:text-[10.5px] portrait:sm:mt-2.5 portrait:sm:text-sm landscape:mt-5 md:text-lg [@media(orientation:landscape)_and_(max-height:520px)]:mt-3 [@media(orientation:landscape)_and_(max-height:520px)]:text-xs">
               {site.hero.sub}
             </p>
-            <div className="pointer-events-auto relative z-20 animate-[fadeIn_0.7s_ease_both] [animation-delay:500ms] portrait:mt-3 portrait:grid portrait:grid-cols-2 portrait:gap-2 portrait:sm:mt-5 portrait:sm:inline-flex portrait:sm:gap-3 landscape:mt-8 landscape:flex landscape:flex-row landscape:gap-3 lg:landscape:mt-10 [@media(orientation:landscape)_and_(max-height:520px)]:mt-5">
+            <div className="pointer-events-auto relative z-20 animate-[fadeIn_0.7s_ease_both] [animation-delay:500ms] portrait:mt-3.5 portrait:grid portrait:grid-cols-2 portrait:gap-2.5 portrait:sm:mt-5 portrait:sm:inline-flex portrait:sm:gap-3 landscape:mt-8 landscape:flex landscape:flex-row landscape:gap-3 lg:landscape:mt-10 [@media(orientation:landscape)_and_(max-height:520px)]:mt-5">
               <ButtonLink href="/recruit" size="hero">
                 見学・入部について
               </ButtonLink>
@@ -107,25 +107,54 @@ export default function HomePage() {
           SCROLL
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
         </a>
-        <Wave className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 opacity-35 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
-        <Wave className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
+        <Wave fill="#e2d5da" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-9 opacity-55 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
+        <Wave fill="#ece3e6" className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
       </HeroSlideshow>
 
-      {/* ===== STATS（白い波から純白で受け、下の「最新のお知らせ（#F8F9FA）」へ色味をシームレスに繋ぐ） ===== */}
-      <section
-        id="stats"
-        className="relative bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_35%,#fbfcfd_72%,#f8f9fa_100%)]"
-      >
-        <Container>
-          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-8 portrait:pt-5 portrait:sm:pb-12 portrait:sm:pt-8 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-black/5 md:landscape:py-16">
+      {/* ===== STATS（ほんのり臙脂を帯びた第1層 #ece3e6 → 中間波層 #f3eef0 → 最新のお知らせ #f8f9fa へ段階的に繋がる層デザイン） ===== */}
+      <section id="stats" className="relative overflow-hidden bg-[#ece3e6]">
+        {/* 第2層：緩やかな波の輪郭で一段明るい #f3eef0 へ切り替わる中間層 */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[44%] flex flex-col md:landscape:top-[48%]"
+          aria-hidden
+        >
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="block h-5 w-full shrink-0 sm:h-7"
+          >
+            <path
+              d="M0 28 C 260 4, 520 48, 820 22 C 1080 0, 1290 36, 1440 18 V48 H0 Z"
+              fill="#f3eef0"
+            />
+          </svg>
+          <div className="-mt-px flex-1 bg-[#f3eef0]" />
+        </div>
+
+        {/* 第3層：最下部の緩やかな波で下の「最新のお知らせ（#f8f9fa）」へ自然に接続 */}
+        <div className="pointer-events-none absolute inset-x-0 -bottom-px" aria-hidden>
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="block h-5 w-full sm:h-8"
+          >
+            <path
+              d="M0 18 C 300 44, 620 4, 960 28 C 1180 42, 1340 24, 1440 14 V48 H0 Z"
+              fill="#f8f9fa"
+            />
+          </svg>
+        </div>
+
+        <Container className="relative z-10">
+          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-10 portrait:pt-5 portrait:sm:pb-14 portrait:sm:pt-8 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-enji/10 md:landscape:py-16">
             {statsItems.map((s, i) => (
               <Reveal key={s.label} delay={i * 100} className="text-center">
-                <dt className="text-xs text-nezumi md:text-sm">{s.label}</dt>
+                <dt className="text-xs font-medium text-nezumi-dark md:text-sm">{s.label}</dt>
                 <dd className="mt-1.5 flex items-baseline justify-center gap-1 landscape:mt-2">
                   <span className="font-display text-[2.15rem] font-semibold leading-none text-enji sm:text-4xl md:text-5xl">
                     {s.value}
                   </span>
-                  <span className="text-xs text-nezumi-dark md:text-sm">{s.unit}</span>
+                  <span className="text-xs font-medium text-nezumi-dark md:text-sm">{s.unit}</span>
                 </dd>
               </Reveal>
             ))}
