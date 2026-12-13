@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import { getConfiguredTranslationProvider } from "@/lib/auto-translate-en";
 import type { SiteData } from "@/lib/data";
+import { validateUploadedImageBinary } from "@/lib/security";
 
 export type StagedImage = {
   /** 例: "/images/members/new-member.jpg"（先頭に /images/ を必須とする） */
@@ -127,11 +128,16 @@ export async function publishSiteChanges(
   commitMessage?: string,
   siteDataEn?: SiteData,
 ): Promise<PublishResult> {
-  const cleanImages = images.map((img) => ({
-    publicPath: validateImagePublicPath(img.publicPath),
-    repoPath: `public${validateImagePublicPath(img.publicPath)}`,
-    base64: img.base64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "").trim(),
-  }));
+  const cleanImages = images.map((img) => {
+    const publicPath = validateImagePublicPath(img.publicPath);
+    const base64 = img.base64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "").trim();
+    validateUploadedImageBinary(publicPath, base64);
+    return {
+      publicPath,
+      repoPath: `public${publicPath}`,
+      base64,
+    };
+  });
 
   const serializedJson = JSON.stringify(siteData, null, 2) + "\n";
   const serializedEnJson = siteDataEn ? JSON.stringify(siteDataEn, null, 2) + "\n" : null;
@@ -173,8 +179,8 @@ export async function publishSiteChanges(
     cache: "no-store",
   });
   if (!refRes.ok) {
-    const errText = await refRes.text();
-    throw new Error(`GitHub ブランチ情報の取得に失敗しました (${refRes.status}): ${errText}`);
+    console.error("[github-store] ref fetch failed:", refRes.status, await refRes.text());
+    throw new Error(`GitHub ブランチ情報の取得に失敗しました (${refRes.status})`);
   }
   const refJson = (await refRes.json()) as { object: { sha: string } };
   const headCommitSha = refJson.object.sha;
@@ -198,8 +204,8 @@ export async function publishSiteChanges(
       body: JSON.stringify({ content, encoding }),
     });
     if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`GitHub へのファイル保存に失敗しました (${res.status}): ${errText}`);
+      console.error("[github-store] blob creation failed:", res.status, await res.text());
+      throw new Error(`GitHub へのファイル保存に失敗しました (${res.status})`);
     }
     const blob = (await res.json()) as { sha: string };
     return blob.sha;
@@ -226,8 +232,8 @@ export async function publishSiteChanges(
     body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries }),
   });
   if (!treeRes.ok) {
-    const errText = await treeRes.text();
-    throw new Error(`GitHub ツリー作成に失敗しました (${treeRes.status}): ${errText}`);
+    console.error("[github-store] tree creation failed:", treeRes.status, await treeRes.text());
+    throw new Error(`GitHub ツリー作成に失敗しました (${treeRes.status})`);
   }
   const newTree = (await treeRes.json()) as { sha: string };
 
@@ -242,8 +248,8 @@ export async function publishSiteChanges(
     }),
   });
   if (!newCommitRes.ok) {
-    const errText = await newCommitRes.text();
-    throw new Error(`GitHub コミット作成に失敗しました (${newCommitRes.status}): ${errText}`);
+    console.error("[github-store] commit creation failed:", newCommitRes.status, await newCommitRes.text());
+    throw new Error(`GitHub コミット作成に失敗しました (${newCommitRes.status})`);
   }
   const newCommit = (await newCommitRes.json()) as { sha: string; html_url?: string };
 
@@ -254,8 +260,8 @@ export async function publishSiteChanges(
     body: JSON.stringify({ sha: newCommit.sha, force: false }),
   });
   if (!updateRefRes.ok) {
-    const errText = await updateRefRes.text();
-    throw new Error(`GitHub ブランチ更新に失敗しました (${updateRefRes.status}): ${errText}`);
+    console.error("[github-store] ref update failed:", updateRefRes.status, await updateRefRes.text());
+    throw new Error(`GitHub ブランチ更新に失敗しました (${updateRefRes.status})`);
   }
 
   // 7. Vercel Deploy Hook が設定されていれば本番再ビルドを即トリガー

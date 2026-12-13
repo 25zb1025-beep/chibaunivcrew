@@ -189,12 +189,12 @@ export default function AdminGuideModal({
             </h3>
             <div className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-950">
               <p>
-                <strong>■ 管理パスワードの変更：</strong>
+                <strong>■ 管理パスワードの変更・セキュリティ：</strong>
                 Vercel 管理画面（プロジェクト設定 → Environment Variables）の{" "}
                 <code className="rounded bg-white px-1.5 py-0.5 font-mono font-bold">
                   ADMIN_PASSWORD
                 </code>{" "}
-                を書き換えて再デプロイするだけで変更できます。
+                を書き換えて再デプロイするだけで変更できます（英数字・記号を混ぜた12文字以上を推奨）。総当たり攻撃対策として5回連続失敗で15分自動ロックされ、ログイン状態も24時間で自動終了します。
               </p>
               <p>
                 <strong>■ 公開エラーが出た場合：</strong>

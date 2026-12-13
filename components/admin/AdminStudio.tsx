@@ -114,11 +114,11 @@ export default function AdminStudio() {
         const json = (await res.json()) as {
           authenticated: boolean;
           configured: boolean;
-          store: StoreInfo;
+          store?: StoreInfo;
         };
         setAuthenticated(json.authenticated);
         setConfigured(json.configured);
-        setStore(json.store);
+        setStore(json.store ?? null);
         if (json.authenticated) {
           await loadContent();
         }
