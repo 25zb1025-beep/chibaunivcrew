@@ -135,7 +135,7 @@ export default function Footer() {
             © {new Date().getFullYear()} CHIBA UNIVERSITY ROWING CLUB — SINCE {site.founded}
           </p>
           <p className="mt-1.5 text-[11px] tracking-wider text-white/35">
-            This HP was created by Taisei Watanabe.
+            Designed &amp; Built by Taisei Watanabe
           </p>
         </div>
       </div>
