@@ -20,7 +20,7 @@ export default function HomePage() {
     { label: "創部", value: <CountUp to={site.founded} format={false} />, unit: "年" },
     { label: "歴史", value: <CountUp to={years} />, unit: "年目" },
     { label: "部員数", value: <CountUp to={clubProfile.members} />, unit: "名" },
-    { label: "インカレ 男子シングルスカル", value: "準優勝", unit: "2025", accent: true },
+    { label: "インカレ 男子シングルスカル", value: "準優勝", unit: "2025" },
   ];
 
   return (
@@ -51,8 +51,8 @@ export default function HomePage() {
           1924
         </span>
 
-        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ねる） */}
-        <Container className="pointer-events-none relative z-20 w-full portrait:pb-5 portrait:pt-[255px] portrait:sm:pb-7 portrait:sm:pt-[345px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
+        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、そのまま白レイアウトへフェード接続） */}
+        <Container className="pointer-events-none relative z-20 w-full portrait:pb-14 portrait:pt-[250px] portrait:sm:pb-16 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[9.5px] portrait:sm:text-xs landscape:text-xs md:text-sm">
               {years} YEARS OF ROWING
@@ -91,50 +91,11 @@ export default function HomePage() {
                 href="/about"
                 size="hero"
                 variant="outlineWhite"
-                className="border-white/75 bg-black/20 backdrop-blur-sm"
+                className="border-white/80 bg-black/30 backdrop-blur-sm"
               >
                 部について知る
               </ButtonLink>
             </div>
-          </div>
-
-          {/* ③ スマホ縦画面専用：白枠・背景カードなしで写真背景へ直接乗せる4指標（極薄の区切り線のみ） */}
-          <div className="pointer-events-auto relative z-20 mt-6 hidden pb-6 portrait:block sm:mt-8 sm:pb-8">
-            <div
-              className="mx-auto mb-4 h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent"
-              aria-hidden
-            />
-            <dl className="relative grid grid-cols-2">
-              {/* 極薄の十字区切り線（枠や箱は一切使わない） */}
-              <span
-                className="pointer-events-none absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/18 to-transparent"
-                aria-hidden
-              />
-              <span
-                className="pointer-events-none absolute inset-x-3 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-white/18 to-transparent"
-                aria-hidden
-              />
-
-              {statsItems.map((s) => (
-                <div key={s.label} className="px-2 py-3.5 text-center sm:py-5">
-                  <dt className="text-[10.5px] font-medium tracking-wider text-white/75 [text-shadow:0_1px_6px_rgba(0,0,0,0.6)] sm:text-xs">
-                    {s.label}
-                  </dt>
-                  <dd className="mt-1 flex items-baseline justify-center gap-1">
-                    <span
-                      className={`font-display text-[1.9rem] font-semibold leading-none [text-shadow:0_2px_12px_rgba(0,0,0,0.5)] sm:text-4xl ${
-                        s.accent ? "text-[#f4dc98]" : "text-white"
-                      }`}
-                    >
-                      {s.value}
-                    </span>
-                    <span className="text-[10.5px] font-medium text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.6)] sm:text-xs">
-                      {s.unit}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </Container>
 
@@ -150,15 +111,17 @@ export default function HomePage() {
         <Wave className="pointer-events-none hidden absolute inset-x-0 -bottom-px z-10 h-8 landscape:block sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
       </HeroSlideshow>
 
-      {/* ===== STATS（PC・横画面用の白背景バー） ===== */}
-      <section id="stats" className="relative hidden bg-white landscape:block">
+      {/* ===== STATS（スマホ縦もPCも同じ清潔な白背景・枠や区切り線なしのシンプルレイアウト、直上の写真から白フェードで自然接続） ===== */}
+      <section id="stats" className="relative bg-white">
         <Container>
-          <dl className="grid grid-cols-2 gap-y-8 py-12 md:grid-cols-4 md:divide-x md:divide-black/5 md:py-16">
+          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-8 portrait:pt-2 portrait:sm:pb-12 portrait:sm:pt-4 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-black/5 md:landscape:py-16">
             {statsItems.map((s, i) => (
               <Reveal key={s.label} delay={i * 100} className="text-center">
                 <dt className="text-xs text-nezumi md:text-sm">{s.label}</dt>
-                <dd className="mt-2 flex items-baseline justify-center gap-1">
-                  <span className="font-display text-4xl font-semibold text-enji md:text-5xl">{s.value}</span>
+                <dd className="mt-1.5 flex items-baseline justify-center gap-1 landscape:mt-2">
+                  <span className="font-display text-[2.15rem] font-semibold leading-none text-enji sm:text-4xl md:text-5xl">
+                    {s.value}
+                  </span>
                   <span className="text-xs text-nezumi-dark md:text-sm">{s.unit}</span>
                 </dd>
               </Reveal>

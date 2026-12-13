@@ -192,8 +192,8 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
                   />
                 </div>
 
-                {/* ③ 下部エリア背面：元写真の下端（水面）の色味を滑らかに下まで連続させ、枠なしの4指標を乗せる */}
-                <div className="absolute inset-x-0 bottom-0 top-[290px] overflow-hidden sm:top-[390px]">
+                {/* ③ 下部エリア背面：ボタン下〜白レイアウト接続部分へ自然に水面のトーンを繋ぐ */}
+                <div className="absolute inset-x-0 bottom-0 top-[285px] overflow-hidden sm:top-[385px]">
                   <Image
                     src={slide.src}
                     alt=""
@@ -202,7 +202,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
                     sizes="100vw"
                     quality={65}
                     draggable={false}
-                    className="-scale-y-100 scale-x-110 object-cover object-bottom blur-[14px] brightness-[0.68] saturate-[1.05]"
+                    className="-scale-y-100 scale-x-110 object-cover object-bottom blur-[14px] brightness-[0.82] saturate-[1.04]"
                   />
                 </div>
 
@@ -230,11 +230,11 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
           {/* 上部ヘッダー：極限まで透明感を残しつつ白文字だけをそっと読みやすくする極薄ベール */}
           <div className="absolute inset-x-0 top-0 h-[112px] bg-gradient-to-b from-black/26 via-black/10 to-transparent" />
 
-          {/* ②・③ 写真下端（水面）〜下部4指標：写真と自然につながり、白文字と極薄区切り線が映える穏やかなグラデーション */}
-          <div className="absolute inset-x-0 bottom-0 top-[255px] bg-gradient-to-b from-transparent via-[#161015]/48 via-35% to-[#161015]/78 sm:top-[340px]" />
+          {/* ② 写真下端（水面）〜ボタン：白文字の読みやすさをそっと補いつつ、下の白背景へ自然に溶け込ませる */}
+          <div className="absolute inset-x-0 bottom-14 top-[248px] bg-gradient-to-b from-transparent via-black/38 via-50% to-transparent sm:bottom-16 sm:top-[335px]" />
 
-          {/* 最下端：下の「最新のお知らせ（paper）」へ境界線なく溶け込む極薄フェード */}
-          <div className="absolute inset-x-0 bottom-0 h-11 bg-[linear-gradient(to_bottom,transparent_0%,rgba(248,249,250,0.22)_45%,rgba(248,249,250,0.72)_78%,#f8f9fa_100%)]" />
+          {/* 写真エリアと下の白レイアウト（創部・歴史・部員数）を滑らかに繋ぐグラデーションフェード */}
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent_0%,rgba(255,255,255,0.14)_25%,rgba(255,255,255,0.52)_55%,rgba(255,255,255,0.88)_80%,#ffffff_100%)] sm:h-28" />
         </div>
       )}
 
