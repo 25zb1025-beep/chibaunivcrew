@@ -40,7 +40,7 @@ export default function ContactPage() {
     <>
       <PageHero en="CONTACT" ja="お問い合わせ" lead="ご用件に応じて、下記の連絡先までお気軽にお問い合わせください。" crumbs={[{ label: "お問い合わせ" }]} />
 
-      <section className="py-20 md:py-24">
+      <section id="purpose" className="scroll-mt-20 py-20 md:py-24">
         <Container className="max-w-5xl">
           <Reveal>
             <SectionHeading en="BY PURPOSE" ja="用途別のお問い合わせ先" />
@@ -68,7 +68,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-20 md:py-24">
+      <section id="email-sns" className="scroll-mt-20 bg-paper py-20 md:py-24">
         <Container className="grid max-w-5xl gap-6 md:grid-cols-2">
           <Reveal>
             <div className="h-full rounded-3xl bg-white p-7 ring-1 ring-black/5 md:p-9">
@@ -105,7 +105,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="py-20 md:py-24">
+      <section id="access" className="scroll-mt-20 py-20 md:py-24">
         <Container className="max-w-5xl">
           <Reveal>
             <SectionHeading en="ACCESS" ja="活動拠点" />

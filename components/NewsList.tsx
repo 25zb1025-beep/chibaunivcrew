@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { NewsArticle, NewsCategory } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import NewsCard from "./NewsCard";
@@ -8,8 +9,23 @@ import NewsCard from "./NewsCard";
 type Filter = "すべて" | NewsCategory;
 
 export default function NewsList({ articles, categories }: { articles: NewsArticle[]; categories: NewsCategory[] }) {
-  const [filter, setFilter] = useState<Filter>("すべて");
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const initialFilter: Filter =
+    categoryParam && categories.includes(categoryParam as NewsCategory)
+      ? (categoryParam as NewsCategory)
+      : "すべて";
+
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const filters: Filter[] = ["すべて", ...categories];
+
+  useEffect(() => {
+    if (categoryParam && categories.includes(categoryParam as NewsCategory)) {
+      setFilter(categoryParam as NewsCategory);
+    } else if (!categoryParam) {
+      setFilter("すべて");
+    }
+  }, [categoryParam, categories]);
 
   const list = useMemo(
     () => (filter === "すべて" ? articles : articles.filter((a) => a.category === filter)),

@@ -8,6 +8,7 @@
  */
 
 import rawSiteData from "@/content/site-data.json";
+import rawArchiveResults from "@/content/archive-results.json";
 
 /* ---------- 型定義 ---------- */
 
@@ -250,6 +251,7 @@ export const site: SiteConfig = data.site;
 export const clubProfile: ClubProfile = data.clubProfile;
 export const highlights: Highlight[] = data.highlights;
 export const seasonResults: SeasonResults[] = data.seasonResults;
+export const archiveResults: SeasonResults[] = rawArchiveResults as unknown as SeasonResults[];
 export const historyChapters: HistoryChapter[] = data.historyChapters;
 export const history: HistoryItem[] = data.history;
 export const schedule: ScheduleItem[] = data.schedule;

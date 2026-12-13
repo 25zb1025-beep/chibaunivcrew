@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Camera } from "lucide-react";
 import { countArticlePhotos, type NewsArticle, type NewsCategory } from "@/lib/data";
 import { cn, formatDate } from "@/lib/utils";
+import { NewsCardLikeBadge } from "./NewsLikeButton";
 import SmartImage from "./SmartImage";
 
 export const categoryStyle: Record<NewsCategory, string> = {
@@ -44,9 +45,12 @@ export default function NewsCard({ article }: { article: NewsArticle }) {
         </time>
         <h3 className="mt-2 line-clamp-2 font-bold leading-snug text-ink transition-colors group-hover:text-enji">{article.title}</h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-nezumi-dark">{article.excerpt}</p>
-        <span className="mt-auto flex items-center justify-end pt-4 text-enji">
-          <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-        </span>
+        <div className="mt-auto flex items-center justify-between pt-4">
+          <NewsCardLikeBadge articleId={article.id} />
+          <span className="inline-flex items-center text-enji">
+            <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </div>
       </div>
     </Link>
   );

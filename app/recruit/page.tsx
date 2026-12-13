@@ -26,7 +26,7 @@ export default function RecruitPage() {
       />
 
       {/* ===== メッセージ ===== */}
-      <section className="py-20 md:py-28">
+      <section id="message" className="scroll-mt-20 py-20 md:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <p className="font-display text-sm tracking-[0.3em] text-enji">MESSAGE FOR FRESHMEN</p>
@@ -55,7 +55,7 @@ export default function RecruitPage() {
       </section>
 
       {/* ===== 魅力 ===== */}
-      <section className="bg-paper py-20 md:py-24">
+      <section id="points" className="scroll-mt-20 bg-paper py-20 md:py-24">
         <Container>
           <Reveal>
             <SectionHeading en="WHY ROWING" ja="漕艇部の魅力" align="center" />
@@ -87,7 +87,7 @@ export default function RecruitPage() {
       </section>
 
       {/* ===== 流れ ===== */}
-      <section className="py-20 md:py-28">
+      <section id="flow" className="scroll-mt-20 py-20 md:py-28">
         <Container className="max-w-5xl">
           <Reveal>
             <SectionHeading en="FLOW" ja="見学・試乗会の流れ" align="center" lead="見学だけ、話を聞くだけでも大歓迎です。" />
@@ -167,7 +167,7 @@ export default function RecruitPage() {
       </section>
 
       {/* ===== FAQ ===== */}
-      <section className="bg-paper py-20 md:py-28">
+      <section id="faq" className="scroll-mt-20 bg-paper py-20 md:py-28">
         <Container className="max-w-4xl">
           <Reveal>
             <SectionHeading en="FAQ" ja="よくある質問" align="center" />

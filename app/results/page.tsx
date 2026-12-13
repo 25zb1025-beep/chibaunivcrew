@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import ResultsTabs from "@/components/ResultsTabs";
 import { RecruitCta } from "@/components/Blocks";
 import { Container, SectionHeading } from "@/components/ui";
-import { highlights, seasonResults } from "@/lib/data";
+import { archiveResults, highlights, seasonResults } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "戦績",
@@ -17,7 +17,7 @@ export default function ResultsPage() {
     <>
       <PageHero en="RESULTS" ja="戦績" lead="インカレ準優勝をはじめ、全国・東日本の舞台で挑戦を続けています。" crumbs={[{ label: "戦績" }]} />
 
-      <section className="py-20 md:py-24">
+      <section id="highlights" className="scroll-mt-20 py-20 md:py-24">
         <Container>
           <Reveal>
             <SectionHeading en="HIGHLIGHTS" ja="主な実績" />
@@ -32,13 +32,13 @@ export default function ResultsPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-20 md:py-24">
+      <section id="results-list" className="scroll-mt-20 bg-paper py-20 md:py-24">
         <Container className="max-w-5xl">
           <Reveal>
             <SectionHeading en="RACE RESULTS" ja="年度別 大会結果" lead="★印は特に好成績を収めたレースです。" />
           </Reveal>
           <div className="mt-10">
-            <ResultsTabs seasons={seasonResults} />
+            <ResultsTabs seasons={seasonResults} archiveSeasons={archiveResults} />
           </div>
         </Container>
       </section>

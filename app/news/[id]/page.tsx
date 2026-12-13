@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, ExternalLink } from "lucide-react";
 import NewsCard, { CategoryBadge } from "@/components/NewsCard";
+import NewsLikeButton from "@/components/NewsLikeButton";
 import { NewsHeroGallery, NewsInlineGallery } from "@/components/NewsPhotoGallery";
 import ShareBar from "@/components/ShareBar";
 import Wave from "@/components/Wave";
@@ -123,7 +124,10 @@ export default async function NewsDetailPage({ params }: Params) {
               <CalendarDays className="h-4 w-4" aria-hidden />
               {formatDate(article.date)}
             </time>
-            <ShareBar title={article.title} url={articleUrl} variant="compact" className="ml-auto" />
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <NewsLikeButton articleId={article.id} variant="hero" />
+              <ShareBar title={article.title} url={articleUrl} variant="compact" />
+            </div>
           </div>
           <h1 className="mt-4 font-serif text-2xl font-bold leading-snug md:text-4xl">{article.title}</h1>
         </Container>
@@ -140,7 +144,8 @@ export default async function NewsDetailPage({ params }: Params) {
               <Block key={i} block={b} />
             ))}
           </div>
-          <div className="mx-auto mt-14 max-w-3xl">
+          <div className="mx-auto mt-14 max-w-3xl space-y-5">
+            <NewsLikeButton articleId={article.id} variant="card" />
             <ShareBar title={article.title} url={articleUrl} variant="card" />
           </div>
           <div className="mx-auto mt-12 max-w-3xl border-t border-black/10 pt-10 text-center">

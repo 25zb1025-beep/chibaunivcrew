@@ -46,7 +46,7 @@ export default function AboutPage() {
       <PageHero en="ABOUT US" ja="部について" lead="1924年創部。江戸川の水面から、全国の舞台へ。" crumbs={[{ label: "部について" }]} />
 
       {/* ===== 部紹介 ===== */}
-      <section className="py-20 md:py-28">
+      <section id="intro" className="scroll-mt-20 py-20 md:py-28">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
             <SectionHeading en="INTRODUCTION" ja="部紹介" />
@@ -91,7 +91,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== 年間スケジュール ===== */}
-      <section className="bg-paper py-20 md:py-28">
+      <section id="schedule" className="scroll-mt-20 bg-paper py-20 md:py-28">
         <Container>
           <Reveal>
             <SectionHeading
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== 部員紹介 ===== */}
-      <section className="py-20 md:py-28">
+      <section id="members" className="scroll-mt-20 py-20 md:py-28">
         <Container>
           <Reveal>
             <SectionHeading

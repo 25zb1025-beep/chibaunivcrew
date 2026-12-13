@@ -4,17 +4,122 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
-import { ArrowRight, Mail, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Mail, Menu, X } from "lucide-react";
 import { navItems, recruitNav, site } from "@/lib/data";
 import { cn, external } from "@/lib/utils";
 import CopyButton from "./CopyButton";
 import InstagramIcon from "./InstagramIcon";
+
+type DrawerSubLink = {
+  href: string;
+  label: string;
+  isTop?: boolean;
+};
+
+type DrawerSection = {
+  href: string;
+  label: string;
+  en: string;
+  emphasis?: boolean;
+  subLinks: DrawerSubLink[];
+};
+
+const drawerSections: DrawerSection[] = [
+  {
+    href: "/",
+    label: "ホーム",
+    en: "HOME",
+    subLinks: [
+      { href: "/", label: "ホーム トップ", isTop: true },
+      { href: "/#news", label: "最新のお知らせ" },
+      { href: "/#about", label: "千葉大学漕艇部とは" },
+      { href: "/#highlights", label: "主な実績" },
+      { href: "/#support", label: "応援・ご支援のお願い" },
+      { href: "/#sns", label: "公式SNS" },
+    ],
+  },
+  {
+    href: "/about",
+    label: "部について",
+    en: "ABOUT US",
+    subLinks: [
+      { href: "/about", label: "部について トップ", isTop: true },
+      { href: "/about#intro", label: "部紹介" },
+      { href: "/about#schedule", label: "年間スケジュール" },
+      { href: "/about#members", label: "部員紹介" },
+    ],
+  },
+  {
+    href: "/history",
+    label: "歴史",
+    en: "HISTORY",
+    subLinks: [
+      { href: "/history", label: "歴史 トップ", isTop: true },
+      { href: "/history#chronicle", label: "アーカイブ写真ギャラリー" },
+      { href: "/history#ch1", label: "第1章 創部（1924–60）" },
+      { href: "/history#ch2", label: "第2章 再興（1961–71）" },
+      { href: "/history#ch3", label: "第3章 エイト時代（1972–87）" },
+      { href: "/history#ch4", label: "第4章 フォアでインカレへ（1988–99）" },
+      { href: "/history#ch5", label: "第5章 少数危機（2000–12）" },
+      { href: "/history#ch6", label: "第6章 次の100年へ（2013–）" },
+    ],
+  },
+  {
+    href: "/results",
+    label: "戦績",
+    en: "RESULTS",
+    subLinks: [
+      { href: "/results", label: "戦績 トップ", isTop: true },
+      { href: "/results#highlights", label: "主な実績" },
+      { href: "/results#results-list", label: "年度別 大会結果（2022–2026）" },
+      { href: "/results#archive", label: "過去の戦績アーカイブ（〜2021）" },
+    ],
+  },
+  {
+    href: "/news",
+    label: "お知らせ",
+    en: "NEWS",
+    subLinks: [
+      { href: "/news", label: "すべてのお知らせ", isTop: true },
+      { href: "/news?category=大会", label: "大会" },
+      { href: "/news?category=新歓", label: "新歓" },
+      { href: "/news?category=活動報告", label: "活動報告" },
+      { href: "/news?category=ご支援", label: "ご支援" },
+    ],
+  },
+  {
+    href: "/contact",
+    label: "お問い合わせ",
+    en: "CONTACT",
+    subLinks: [
+      { href: "/contact", label: "お問い合わせ トップ", isTop: true },
+      { href: "/contact#purpose", label: "用途別のお問い合わせ先" },
+      { href: "/contact#email-sns", label: "公式メール・Instagram" },
+      { href: "/contact#access", label: "活動拠点・アクセス" },
+    ],
+  },
+  {
+    href: "/recruit",
+    label: "入部・見学",
+    en: "JOIN US",
+    emphasis: true,
+    subLinks: [
+      { href: "/recruit", label: "入部・見学 トップ", isTop: true },
+      { href: "/recruit#message", label: "新入生へのメッセージ" },
+      { href: "/recruit#points", label: "漕艇部の魅力" },
+      { href: "/recruit#flow", label: "見学・試乗会の流れ" },
+      { href: "/recruit#apply", label: "見学・体験の申し込み方法" },
+      { href: "/recruit#faq", label: "よくある質問（FAQ）" },
+    ],
+  },
+];
 
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [expandedHref, setExpandedHref] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,6 +131,13 @@ export default function Header() {
   // ページ遷移でメニューを閉じる
   useEffect(() => setOpen(false), [pathname]);
 
+  // メニューを開いたとき、現在いるページのセクション一覧を自動展開する
+  useEffect(() => {
+    if (!open) return;
+    const matched = drawerSections.find((s) => (s.href === "/" ? pathname === "/" : pathname.startsWith(s.href)));
+    setExpandedHref(matched?.href ?? null);
+  }, [open, pathname]);
+
   // メニュー表示中は背面スクロールを止める
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -33,6 +145,24 @@ export default function Header() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  const handleSubLinkClick = (href: string) => {
+    setOpen(false);
+    document.body.style.overflow = "";
+    const [targetPath, hash] = href.split("#");
+    const normalizedPath = targetPath || "/";
+    if (hash && pathname === normalizedPath) {
+      window.requestAnimationFrame(() => {
+        if (window.location.hash !== `#${hash}`) {
+          window.history.replaceState(null, "", `#${hash}`);
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        } else {
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        }
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  };
 
   const solid = scrolled || open;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -290,7 +420,7 @@ export default function Header() {
         )}
       </header>
 
-      {/* フルスクリーンメニュー（モバイル常時＋PCスクロール時の三本線から開閉） */}
+      {/* フルスクリーンメニュー（各項目をタップするとページ内セクション一覧が展開してダイレクトにジャンプ可能） */}
       <div
         id="mobile-menu"
         className={cn(
@@ -298,30 +428,116 @@ export default function Header() {
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <nav className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="サイトナビゲーション">
-          <ul className="divide-y divide-black/5 border-y border-black/5">
-            {[...navItems, recruitNav].map((item, i) => (
-              <li
-                key={item.href}
-                className={cn("transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0")}
-                style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
-              >
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
+        <nav className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-5 pb-12 pt-20 sm:px-6 md:pt-24" aria-label="サイトナビゲーション">
+          <p className="mb-3 text-xs tracking-wider text-nezumi">
+            各項目をタップすると、ページ内の移動先を選べます。
+          </p>
+
+          <ul className="space-y-2">
+            {drawerSections.map((section, i) => {
+              const active = isActive(section.href);
+              const isExpanded = expandedHref === section.href;
+              return (
+                <li
+                  key={section.href}
                   className={cn(
-                    "flex items-center justify-between py-4 text-lg font-bold",
-                    isActive(item.href) ? "text-enji" : "text-ink",
+                    "overflow-hidden rounded-2xl border transition-all duration-500",
+                    isExpanded
+                      ? "border-enji/30 bg-paper/75 shadow-xs dark:border-enji/45 dark:bg-white/[0.04]"
+                      : section.emphasis
+                        ? "border-enji/25 bg-enji-light/55 dark:border-enji/35 dark:bg-enji/15"
+                        : "border-black/8 bg-white/85 dark:border-white/10 dark:bg-[#1a1d26]",
+                    open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0",
                   )}
+                  style={{ transitionDelay: open ? `${60 + i * 35}ms` : "0ms" }}
                 >
-                  {item.label}
-                  <ArrowRight className="h-5 w-5 text-nezumi" aria-hidden />
-                </Link>
-              </li>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => setExpandedHref((prev) => (prev === section.href ? null : section.href))}
+                    aria-expanded={isExpanded}
+                    aria-controls={`drawer-sub-${i}`}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors sm:px-5"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-2.5">
+                      <span
+                        className={cn(
+                          "text-base font-bold sm:text-lg",
+                          active || isExpanded || section.emphasis ? "text-enji" : "text-ink",
+                        )}
+                      >
+                        {section.label}
+                      </span>
+                      <span className="font-display text-[10px] tracking-[0.2em] text-nezumi">
+                        {section.en}
+                      </span>
+                    </div>
+                    <span
+                      className={cn(
+                        "grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-all duration-200",
+                        isExpanded
+                          ? "border-enji bg-enji text-white"
+                          : "border-black/10 bg-white/80 text-nezumi-dark dark:border-white/15 dark:bg-white/10",
+                      )}
+                      aria-hidden
+                    >
+                      <ChevronDown
+                        className={cn("h-4 w-4 transition-transform duration-200", isExpanded && "rotate-180")}
+                      />
+                    </span>
+                  </button>
+
+                  {/* 展開されるセクション選択バナー */}
+                  <div
+                    id={`drawer-sub-${i}`}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+                      isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="border-t border-black/6 px-3 pb-3.5 pt-2.5 sm:px-4 dark:border-white/10">
+                        <div className="grid grid-cols-1 gap-1.5 min-[400px]:grid-cols-2">
+                          {section.subLinks.map((sub) => (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              tabIndex={isExpanded ? undefined : -1}
+                              onClick={() => handleSubLinkClick(sub.href)}
+                              className={cn(
+                                "group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all sm:text-[13px]",
+                                sub.isTop
+                                  ? "min-[400px]:col-span-2 bg-enji text-white shadow-xs hover:bg-enji-dark"
+                                  : "border border-black/6 bg-white text-ink hover:border-enji/45 hover:text-enji dark:border-white/10 dark:bg-[#222632] dark:text-[#f2ede5] dark:hover:border-enji/60",
+                              )}
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                {!sub.isTop && (
+                                  <span
+                                    className="h-3 w-0.5 shrink-0 rounded-full bg-enji/70 transition-all group-hover:h-3.5 group-hover:bg-enji"
+                                    aria-hidden
+                                  />
+                                )}
+                                <span className="truncate">{sub.label}</span>
+                              </span>
+                              <ChevronRight
+                                className={cn(
+                                  "h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5",
+                                  sub.isTop ? "text-white/85" : "text-nezumi group-hover:text-enji",
+                                )}
+                                aria-hidden
+                              />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
 
-          <div className="mt-8 grid gap-3">
+          <div className="mt-7 grid gap-3">
             <a href={site.instagram.shinkan.url} {...external} className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-enji to-[#a8344a] p-4 text-white">
               <InstagramIcon className="h-6 w-6" />
               <span className="text-sm">

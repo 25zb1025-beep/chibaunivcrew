@@ -114,6 +114,22 @@ export default function HistoryTimeline({ chapters, items }: Props) {
     }
   };
 
+  /* メニューから章ハッシュ（#ch1〜#ch6）でジャンプされたときに全章表示へ切り替えてスクロール */
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash && chapters.some((c) => c.id === hash)) {
+        setActiveChapter("all");
+        window.requestAnimationFrame(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [chapters]);
+
   /* ライトボックスのキーボード操作 & スクロールロック */
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -166,7 +182,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
 
       <Container className="relative max-w-5xl">
         {/* ===== 導入＆アーカイブ写真ダイジェスト ===== */}
-        <div className="mb-10 rounded-3xl border border-black/5 bg-paper/90 p-5 shadow-sm sm:p-7">
+        <div id="chronicle" className="mb-10 scroll-mt-24 rounded-3xl border border-black/5 bg-paper/90 p-5 shadow-sm sm:p-7">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="inline-flex items-center gap-2 font-display text-xs tracking-[0.28em] text-enji">
@@ -270,7 +286,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
         {/* ===== 章ごとのタイムライン ===== */}
         <div className="space-y-16 md:space-y-20">
           {groupedChapters.map(({ chapter, items: chapterItems }) => (
-            <div key={chapter.id} className="relative">
+            <div key={chapter.id} id={chapter.id} className="relative scroll-mt-24">
               {/* 章ヘッダーバナー（当時の写真を背景にうっすら重ねる） */}
               <div className="relative mb-12 overflow-hidden rounded-2xl border border-enji/15 bg-paper px-6 py-6 shadow-xs md:mb-14 md:px-9 md:py-7">
                 {chapter.backdropSrc && (

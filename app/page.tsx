@@ -134,7 +134,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== ABOUT ===== */}
-      <section className="bg-paper py-20 md:py-28">
+      <section id="about" className="scroll-mt-20 bg-paper py-20 md:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <SmartImage
@@ -164,7 +164,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== HIGHLIGHTS ===== */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+      <section id="highlights" className="relative scroll-mt-20 overflow-hidden bg-ink py-20 text-white md:py-28">
         <div className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(ellipse_at_top_right,rgba(122,35,50,0.6),transparent_55%)]" aria-hidden />
         <Container className="relative">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -192,7 +192,7 @@ export default function HomePage() {
       <Marquee className="border-y border-black/5 bg-paper text-nezumi/40" />
 
       {/* ===== SUPPORT ===== */}
-      <section className="py-20 md:py-28">
+      <section id="support" className="scroll-mt-20 py-20 md:py-28">
         <Container>
           <Reveal>
             <SectionHeading
@@ -268,7 +268,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== SNS ===== */}
-      <section className="bg-paper py-20 md:py-28">
+      <section id="sns" className="scroll-mt-20 bg-paper py-20 md:py-28">
         <Container>
           <Reveal>
             <SectionHeading en="FOLLOW US" ja="公式SNS" align="center" lead="日々の練習や大会の様子、新歓情報をInstagramで発信しています。" />
