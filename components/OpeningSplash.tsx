@@ -31,7 +31,7 @@ export default function OpeningSplash() {
     }
 
     const elapsed = typeof performance !== "undefined" ? performance.now() : 0;
-    const fadeDelay = Math.max(2200, 3000 - elapsed);
+    const fadeDelay = Math.max(3200, 4000 - elapsed);
     const fadeTimer = window.setTimeout(() => setPhase("fade"), fadeDelay);
     const doneTimer = window.setTimeout(() => {
       document.documentElement.dataset.splashDone = "1";
