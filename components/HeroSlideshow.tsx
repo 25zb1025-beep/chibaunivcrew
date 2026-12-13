@@ -17,9 +17,18 @@ type Props = {
   intervalMs?: number;
 };
 
+const portraitFeatherMask = {
+  maskImage:
+    "linear-gradient(to bottom, transparent 0%, black 14%, black 85%, transparent 100%)",
+  WebkitMaskImage:
+    "linear-gradient(to bottom, transparent 0%, black 14%, black 85%, transparent 100%)",
+} as const;
+
 /**
  * PC・スマホ共通のフルブリード・クロスフェードスライドショー。
- * 写真を明るく鮮やかに見せつつ、上部ナビと下部／左側テキストの視認性だけを上品なグラデーションで守ります。
+ * - スマホ縦画面：全クルーが左右切れずに収まる横幅100%表示を、同じ写真のぼかし背景と
+ *   滑らかなフェザーマスクでシームレスに繋ぎ、写真全面の美しさと全員の視認性を両立します。
+ * - PC・横画面：画面いっぱいに広がるダイナミックなフルブリード＋緩やかな拡大演出。
  */
 export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
   const [active, setActive] = useState(0);
@@ -57,11 +66,35 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                 isCurrent ? "opacity-100" : "opacity-0",
               )}
             >
+              {/* スマホ縦画面：同写真の環境ぼかし全面拡張 ＋ 全クルー切れなし100%幅の鮮明な本体 */}
+              <div className="hidden absolute inset-0 portrait:block">
+                <Image
+                  src={slide.src}
+                  alt=""
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  quality={60}
+                  style={{ objectPosition: slide.position ?? "center center" }}
+                  className="scale-115 object-cover brightness-[0.82] blur-xl"
+                />
+                <div className="absolute inset-0 flex items-center justify-center pb-[112px] pt-[76px] sm:pb-[148px] sm:pt-[86px]">
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    style={portraitFeatherMask}
+                    className="block h-auto w-full select-none"
+                  />
+                </div>
+              </div>
+
+              {/* 横長画面（PC・スマホ横）：フルブリード＋緩やかなケン・バーンズ拡大 */}
               <div
                 className={cn(
-                  "relative h-full w-full will-change-transform",
+                  "relative hidden h-full w-full will-change-transform landscape:block",
                   !reducedMotion && "transition-transform duration-[7200ms] ease-out",
-                  isCurrent && !reducedMotion ? "scale-[1.05] landscape:scale-[1.08]" : "scale-100",
+                  isCurrent && !reducedMotion ? "scale-[1.08]" : "scale-100",
                 )}
               >
                 <Image
@@ -71,7 +104,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
                   priority={idx === 0}
                   sizes="100vw"
                   quality={85}
-                  style={{ objectPosition: slide.position ?? "center 38%" }}
+                  style={{ objectPosition: slide.position ?? "center center" }}
                   className="object-cover"
                 />
               </div>
@@ -79,9 +112,9 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
           );
         })}
 
-        {/* スマホ縦画面：中央の選手を明るく鮮やかに保ち、上部ヘッダーと下部テキストエリアだけ自然に引き締める */}
-        <div className="hidden absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 via-black/22 to-transparent portrait:block" />
-        <div className="hidden absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/72 via-black/32 via-55% to-transparent portrait:block" />
+        {/* スマホ縦画面：上部ナビと下部テキストの読みやすさだけを上品に確保 */}
+        <div className="hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 via-black/20 to-transparent portrait:block" />
+        <div className="hidden absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-black/72 via-black/32 via-55% to-transparent portrait:block" />
 
         {/* 横長画面（PC・スマホ横）：左側の文字とヘッダーの視認性をそっと守る軽やかなベール */}
         <div className="hidden absolute inset-0 bg-gradient-to-r from-black/48 via-black/15 to-transparent landscape:block" />
@@ -91,7 +124,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500 }: Props) {
       {/* さりげないスライドインジケーター（右下・手動切替も可） */}
       {slides.length > 1 && (
         <div
-          className="absolute z-20 flex items-center gap-1.5 portrait:bottom-9 portrait:right-4 portrait:sm:bottom-14 portrait:sm:right-6 landscape:bottom-14 landscape:right-5 md:landscape:bottom-24 md:landscape:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
+          className="absolute z-20 flex items-center gap-1.5 portrait:bottom-8 portrait:right-4 portrait:sm:bottom-14 portrait:sm:right-6 landscape:bottom-14 landscape:right-5 md:landscape:bottom-24 md:landscape:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
           role="tablist"
           aria-label="背景スライドの切り替え"
         >
