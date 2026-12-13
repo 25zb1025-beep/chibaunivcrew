@@ -2626,8 +2626,8 @@
       "category": "新歓",
       "excerpt": "春の新歓期間に、松戸艇庫でボート体験会を開催予定です。未経験の方も大歓迎。日程は新歓Instagramで随時お知らせします。",
       "image": {
-        "src": "/images/events/shinkan/08.jpg",
-        "alt": "新歓活動で集まった部員と新入生の集合写真"
+        "src": "/images/news/shinkan-boat-experience-mxlo0zy4-29za.jpg",
+        "alt": "【新入生の皆さまへ】新歓・ボート体験会のご案内"
       },
       "body": [
         {
@@ -2663,6 +2663,12 @@
           "type": "link",
           "label": "新歓Instagramを見る",
           "href": "https://www.instagram.com/chibarowing_shinkan2027"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/news/shinkan-boat-experience-mxlo0zy4-29za.jpg",
+          "alt": "【新入生の皆さまへ】新歓・ボート体験会のご案内"
         }
       ]
     },
