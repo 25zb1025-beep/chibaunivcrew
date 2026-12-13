@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Star, Trash2, Trophy } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Star, Trash2, Trophy } from "lucide-react";
 import type { Competition, Highlight, ResultEntry, SeasonResults } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Field, SelectInput, TextArea, TextInput } from "./AdminPrimitives";
@@ -95,6 +95,14 @@ export default function ResultsEditor({
       rank: "gold",
     };
     onChangeHighlights([fresh, ...highlights]);
+  };
+
+  const moveHighlight = (idx: number, dir: -1 | 1) => {
+    const target = idx + dir;
+    if (target < 0 || target >= highlights.length) return;
+    const copy = [...highlights];
+    [copy[idx], copy[target]] = [copy[target], copy[idx]];
+    onChangeHighlights(copy);
   };
 
   return (
@@ -327,16 +335,36 @@ export default function ResultsEditor({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-enji">実績 #{idx + 1}</span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onChangeHighlights(highlights.filter((_, i) => i !== idx))
-                    }
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-red-600 hover:underline"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    削除
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => moveHighlight(idx, -1)}
+                      disabled={idx === 0}
+                      aria-label="前へ移動"
+                      className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg bg-paper text-nezumi-dark hover:text-enji disabled:opacity-30"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveHighlight(idx, 1)}
+                      disabled={idx === highlights.length - 1}
+                      aria-label="後へ移動"
+                      className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg bg-paper text-nezumi-dark hover:text-enji disabled:opacity-30"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChangeHighlights(highlights.filter((_, i) => i !== idx))
+                      }
+                      className="ml-1 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-red-600 hover:underline"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      削除
+                    </button>
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <Field label="年度">
