@@ -1,5 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
+import { getConfiguredTranslationProvider } from "@/lib/auto-translate-en";
 import type { SiteData } from "@/lib/data";
 
 export type StagedImage = {
@@ -15,9 +16,11 @@ export type PublishResult = {
   commitUrl?: string;
   deployHookTriggered?: boolean;
   uploadedCount: number;
+  englishSynced: boolean;
 };
 
 const DATA_FILE_REL = "content/site-data.json";
+const DATA_EN_FILE_REL = "content/site-data-en.json";
 const DEFAULT_REPO = "25zb1025-beep/chibaunivcrew";
 const DEFAULT_BRANCH = "main";
 
@@ -34,6 +37,7 @@ export function getStoreStatus() {
     branch,
     hasDeployHook,
     canPublish: Boolean(token) || !isProd,
+    translationProvider: getConfiguredTranslationProvider(),
   };
 }
 
@@ -61,13 +65,8 @@ function validateImagePublicPath(publicPath: string): string {
   return normalized;
 }
 
-/**
- * 最新の site-data.json を取得します。
- * 本番（GITHUB_TOKEN設定時）は GitHub の最新コミットから直接読み込むため、
- * 再ビルド完了前でも保存直後の最新データが表示されます。
- */
-export async function loadLatestSiteData(): Promise<{
-  data: SiteData;
+async function loadJsonFileFromRepoOrLocal<T>(relPath: string): Promise<{
+  data: T;
   source: "github" | "local";
 }> {
   const token = process.env.GITHUB_TOKEN?.trim();
@@ -76,7 +75,7 @@ export async function loadLatestSiteData(): Promise<{
 
   if (token) {
     const res = await fetch(
-      `https://api.github.com/repos/${repo}/contents/${DATA_FILE_REL}?ref=${encodeURIComponent(branch)}`,
+      `https://api.github.com/repos/${repo}/contents/${relPath}?ref=${encodeURIComponent(branch)}`,
       {
         headers: githubHeaders(token),
         cache: "no-store",
@@ -86,23 +85,47 @@ export async function loadLatestSiteData(): Promise<{
       const json = (await res.json()) as { content?: string; encoding?: string };
       if (json.content) {
         const raw = Buffer.from(json.content.replace(/\n/g, ""), "base64").toString("utf8");
-        return { data: JSON.parse(raw) as SiteData, source: "github" };
+        return { data: JSON.parse(raw) as T, source: "github" };
       }
     }
   }
 
-  const localPath = path.join(process.cwd(), DATA_FILE_REL);
+  const localPath = path.join(process.cwd(), relPath);
   const raw = await fs.readFile(localPath, "utf8");
-  return { data: JSON.parse(raw) as SiteData, source: "local" };
+  return { data: JSON.parse(raw) as T, source: "local" };
 }
 
 /**
- * site-data.json と新規アップロード画像を1回のコミットでまとめて公開します。
+ * 最新の site-data.json を取得します。
+ * 本番（GITHUB_TOKEN設定時）は GitHub の最新コミットから直接読み込むため、
+ * 再ビルド完了前でも保存直後の最新データが表示されます。
+ */
+export async function loadLatestSiteData(): Promise<{
+  data: SiteData;
+  source: "github" | "local";
+}> {
+  return loadJsonFileFromRepoOrLocal<SiteData>(DATA_FILE_REL);
+}
+
+/**
+ * 最新の英語版 site-data-en.json を取得します（差分翻訳のベースとして使用）。
+ */
+export async function loadLatestEnglishSiteData(): Promise<{
+  data: SiteData;
+  source: "github" | "local";
+}> {
+  return loadJsonFileFromRepoOrLocal<SiteData>(DATA_EN_FILE_REL);
+}
+
+/**
+ * site-data.json・自動翻訳された site-data-en.json・新規アップロード画像を
+ * 1回のコミットでまとめて公開します。
  */
 export async function publishSiteChanges(
   siteData: SiteData,
   images: StagedImage[],
   commitMessage?: string,
+  siteDataEn?: SiteData,
 ): Promise<PublishResult> {
   const cleanImages = images.map((img) => ({
     publicPath: validateImagePublicPath(img.publicPath),
@@ -111,6 +134,7 @@ export async function publishSiteChanges(
   }));
 
   const serializedJson = JSON.stringify(siteData, null, 2) + "\n";
+  const serializedEnJson = siteDataEn ? JSON.stringify(siteDataEn, null, 2) + "\n" : null;
   const message =
     commitMessage?.trim() ||
     `管理画面からサイト内容を更新 (${new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })})`;
@@ -128,12 +152,16 @@ export async function publishSiteChanges(
     }
     const localJsonPath = path.join(process.cwd(), DATA_FILE_REL);
     await fs.writeFile(localJsonPath, serializedJson, "utf8");
+    if (serializedEnJson) {
+      const localEnPath = path.join(process.cwd(), DATA_EN_FILE_REL);
+      await fs.writeFile(localEnPath, serializedEnJson, "utf8");
+    }
     for (const img of cleanImages) {
       const dest = path.join(process.cwd(), img.repoPath);
       await fs.mkdir(path.dirname(dest), { recursive: true });
       await fs.writeFile(dest, Buffer.from(img.base64, "base64"));
     }
-    return { mode: "local", uploadedCount: cleanImages.length };
+    return { mode: "local", uploadedCount: cleanImages.length, englishSynced: Boolean(serializedEnJson) };
   }
 
   const headers = githubHeaders(token);
@@ -180,6 +208,11 @@ export async function publishSiteChanges(
   const treeEntries: { path: string; mode: "100644"; type: "blob"; sha: string }[] = [];
   const dataBlobSha = await createBlob(serializedJson, "utf-8");
   treeEntries.push({ path: DATA_FILE_REL, mode: "100644", type: "blob", sha: dataBlobSha });
+
+  if (serializedEnJson) {
+    const dataEnBlobSha = await createBlob(serializedEnJson, "utf-8");
+    treeEntries.push({ path: DATA_EN_FILE_REL, mode: "100644", type: "blob", sha: dataEnBlobSha });
+  }
 
   for (const img of cleanImages) {
     const imgSha = await createBlob(img.base64, "base64");
@@ -243,5 +276,6 @@ export async function publishSiteChanges(
     commitUrl: newCommit.html_url ?? `https://github.com/${repo}/commit/${newCommit.sha}`,
     deployHookTriggered,
     uploadedCount: cleanImages.length,
+    englishSynced: Boolean(serializedEnJson),
   };
 }

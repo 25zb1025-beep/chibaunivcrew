@@ -39,6 +39,7 @@ type StoreInfo = {
   branch: string;
   hasDeployHook: boolean;
   canPublish: boolean;
+  translationProvider?: "gemini" | "deepl" | "free";
 };
 
 const tabs: { id: TabId; label: string; Icon: typeof FileText; desc: string }[] = [
@@ -209,7 +210,19 @@ export default function AdminStudio() {
       const json = (await res.json()) as {
         ok?: boolean;
         error?: string;
-        result?: { mode: string; commitUrl?: string; deployHookTriggered?: boolean; uploadedCount: number };
+        result?: {
+          mode: string;
+          commitUrl?: string;
+          deployHookTriggered?: boolean;
+          uploadedCount: number;
+          englishSynced?: boolean;
+        };
+        translation?: {
+          provider: string;
+          translatedCount: number;
+          reusedCount: number;
+          warning?: string;
+        };
       };
       if (!res.ok || !json.ok) {
         throw new Error(json.error ?? "公開に失敗しました。");
@@ -217,12 +230,19 @@ export default function AdminStudio() {
       setDirty(false);
       setStagedImages([]);
       const r = json.result;
+      const tr = json.translation;
+      const enNote = r?.englishSynced
+        ? tr && tr.translatedCount > 0
+          ? `・変更${tr.translatedCount}項目を自動英訳して英語版も同時更新`
+          : "・英語版も同期済み"
+        : "";
+      const warnNote = tr?.warning ? `（※${tr.warning}）` : "";
       setBanner({
         type: "success",
         text:
           r?.mode === "github"
-            ? `保存・公開リクエストを送信しました（新規写真 ${r.uploadedCount}枚）。約1分後に本番サイトへ反映されます！`
-            : `ローカルファイルへ保存しました（新規写真 ${r?.uploadedCount ?? 0}枚）。`,
+            ? `保存・公開リクエストを送信しました（新規写真 ${r.uploadedCount}枚${enNote}）。約1分後に本番サイトへ反映されます！${warnNote}`
+            : `ローカルファイルへ保存しました（新規写真 ${r?.uploadedCount ?? 0}枚${enNote}）。${warnNote}`,
         url: r?.commitUrl,
       });
     } catch (e) {
@@ -348,6 +368,14 @@ export default function AdminStudio() {
                 </Link>
                 {store?.mode === "github" && <span>・自動公開モード</span>}
                 {store?.mode === "local" && <span>・ローカルテストモード</span>}
+                <span className="hidden sm:inline">
+                  ・英語自動翻訳ON
+                  {store?.translationProvider === "gemini"
+                    ? "（Gemini AI）"
+                    : store?.translationProvider === "deepl"
+                      ? "（DeepL）"
+                      : ""}
+                </span>
               </div>
             </div>
           </div>
@@ -367,7 +395,7 @@ export default function AdminStudio() {
               className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-enji px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-enji/25 transition hover:bg-enji-dark disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
             >
               <Upload className="h-4 w-4" aria-hidden />
-              {publishing ? "サイトへ公開中..." : "変更をサイトに公開する"}
+              {publishing ? "自動英訳・公開中..." : "変更をサイトに公開する"}
             </button>
 
             <button

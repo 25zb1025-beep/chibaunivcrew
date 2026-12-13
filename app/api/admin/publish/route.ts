@@ -1,9 +1,16 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { syncEnglishSiteData, type AutoTranslateSummary } from "@/lib/auto-translate-en";
 import type { SiteData } from "@/lib/data";
-import { publishSiteChanges, type StagedImage } from "@/lib/github-store";
+import {
+  loadLatestEnglishSiteData,
+  loadLatestSiteData,
+  publishSiteChanges,
+  type StagedImage,
+} from "@/lib/github-store";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   if (!(await isAdminAuthenticated())) {
@@ -29,9 +36,35 @@ export async function POST(req: Request) {
     );
   }
 
+  // 日本語の差分だけを自動英訳して site-data-en.json を同時生成（万一失敗しても日本語公開は止めない）
+  let syncedEn: SiteData | undefined;
+  let translation: AutoTranslateSummary = {
+    provider: "none",
+    translatedCount: 0,
+    reusedCount: 0,
+  };
+
   try {
-    const result = await publishSiteChanges(body.data, images, body.message);
-    return NextResponse.json({ ok: true, result });
+    const [prevJaRes, prevEnRes] = await Promise.all([
+      loadLatestSiteData(),
+      loadLatestEnglishSiteData(),
+    ]);
+    const synced = await syncEnglishSiteData(prevJaRes.data, body.data, prevEnRes.data);
+    syncedEn = synced.dataEn;
+    translation = synced.summary;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "unknown error";
+    translation = {
+      provider: "none",
+      translatedCount: 0,
+      reusedCount: 0,
+      warning: `英語版の自動同期をスキップしました (${msg})`,
+    };
+  }
+
+  try {
+    const result = await publishSiteChanges(body.data, images, body.message, syncedEn);
+    return NextResponse.json({ ok: true, result, translation });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "公開処理に失敗しました。";
     return NextResponse.json({ error: msg }, { status: 500 });

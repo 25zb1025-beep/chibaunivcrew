@@ -96,8 +96,8 @@ export default function AdminGuideModal({
                 },
                 {
                   step: "STEP 3",
-                  title: "約1分で本番反映",
-                  body: "GitHub へ自動保存され、Vercel が自動ビルドします。約1分後に公開サイトを更新すると反映されます。",
+                  title: "自動英訳＋約1分で本番反映",
+                  body: "新しく追加・変更した日本語は自動で英語に翻訳され、日本語版・英語版ともに GitHub へ同時保存されます。約1分後に本番サイトへ反映されます。",
                 },
               ].map((item) => (
                 <li
@@ -203,6 +203,14 @@ export default function AdminGuideModal({
                   GITHUB_TOKEN
                 </code>
                 ）の有効期限切れの可能性があります。GitHub の Fine-grained token を再発行し、Vercel の環境変数を更新してください。
+              </p>
+              <p>
+                <strong>■ 英語版の自動翻訳（高品質化）：</strong>
+                日本語で記事・部員・戦績を追加して「公開」を押すだけで、差分だけが自動で英訳され英語版サイトにも反映されます。さらに自然なボート専門表現にしたい場合は、Vercel の環境変数に無料の{" "}
+                <code className="rounded bg-white px-1.5 py-0.5 font-mono font-bold">
+                  GEMINI_API_KEY
+                </code>{" "}
+                （Google AI Studio で取得）を追加すると自動で Gemini AI 翻訳に切り替わります。
               </p>
               <p className="flex items-start gap-1.5">
                 <RotateCcw className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
