@@ -64,27 +64,13 @@ export default function Header() {
         )}
       >
         <div className="relative mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-[88px] md:px-8">
-          <Link
-            href="/"
-            className={cn(
-              "group flex shrink-0 items-center gap-2 transition-all duration-300 sm:gap-3",
-              scrolled && !open
-                ? "rounded-full bg-white/75 py-1 pl-1.5 pr-3.5 shadow-xs ring-1 ring-black/5 backdrop-blur-sm sm:py-1.5 sm:pl-2 sm:pr-5"
-                : "",
-            )}
-            aria-label={`${site.name} ホーム`}
-          >
+          <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label={`${site.name} ホーム`}>
             <Image
               src="/images/logo.png"
               alt=""
               width={56}
               height={56}
-              className={cn(
-                "drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300",
-                scrolled && !open
-                  ? "h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
-                  : "h-11 w-11 md:h-12 md:w-12 lg:h-[54px] lg:w-[54px]",
-              )}
+              className="h-11 w-11 drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] md:h-12 md:w-12 lg:h-[54px] lg:w-[54px]"
               priority
             />
             <span className="flex flex-col leading-none">
@@ -96,21 +82,15 @@ export default function Header() {
                 height={156}
                 priority
                 className={cn(
-                  "w-auto transition-all duration-300",
-                  scrolled && !open
-                    ? "h-[23px] sm:h-[26px] lg:h-[30px]"
-                    : "h-[27px] min-[390px]:h-[30px] md:h-[34px] lg:h-[38px]",
+                  "h-[27px] w-auto transition-all duration-300 min-[390px]:h-[30px] md:h-[34px] lg:h-[38px]",
                   solid
-                    ? ""
+                    ? "drop-shadow-[0_1px_10px_rgba(255,255,255,0.92)]"
                     : "brightness-0 invert drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]",
                 )}
               />
               <span
                 className={cn(
-                  "mt-0.5 whitespace-nowrap font-display transition-all duration-300",
-                  scrolled && !open
-                    ? "text-[9px] tracking-[0.18em] sm:text-[10px] lg:text-[11px]"
-                    : "text-[10px] tracking-[0.2em] min-[390px]:text-[11px] sm:tracking-[0.22em] lg:text-xs lg:tracking-[0.24em]",
+                  "mt-0.5 whitespace-nowrap font-display text-[10px] tracking-[0.2em] transition-all duration-300 min-[390px]:text-[11px] sm:tracking-[0.22em] lg:text-xs lg:tracking-[0.24em]",
                   solid ? "text-[#14213d]/80" : "text-white/90",
                 )}
               >

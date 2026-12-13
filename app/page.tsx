@@ -28,11 +28,11 @@ export default function HomePage() {
       {/* ===== HERO ===== */}
       <HeroSlideshow
         slides={site.hero.slides}
-        className="relative flex flex-col overflow-hidden bg-ink text-white portrait:min-h-0 landscape:min-h-[100svh] landscape:justify-center"
+        className="relative flex flex-col overflow-hidden bg-ink text-white portrait:min-h-0 landscape:min-h-[100svh] landscape:justify-end"
       >
         {/* うっすら重ねる透かし（左：部章／右下：創部100周年記念ロゴ） */}
         <div
-          className="pointer-events-none absolute z-[5] select-none portrait:-left-6 portrait:top-[225px] portrait:sm:-left-4 portrait:sm:top-[310px] landscape:-left-12 landscape:top-1/2 landscape:-translate-y-1/2 sm:landscape:-left-4 lg:landscape:left-6"
+          className="pointer-events-none absolute z-[5] select-none portrait:-left-6 portrait:top-[225px] portrait:sm:-left-4 portrait:sm:top-[310px] landscape:-left-10 landscape:bottom-6 sm:landscape:-left-4 lg:landscape:bottom-10 lg:landscape:left-6"
           aria-hidden
         >
           <Image
@@ -41,7 +41,7 @@ export default function HomePage() {
             width={420}
             height={420}
             priority
-            className="invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:h-36 portrait:w-36 portrait:opacity-[0.12] portrait:sm:h-52 portrait:sm:w-52 landscape:h-56 landscape:w-56 landscape:opacity-[0.12] lg:landscape:h-[380px] lg:landscape:w-[380px]"
+            className="invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:h-36 portrait:w-36 portrait:opacity-[0.12] portrait:sm:h-52 portrait:sm:w-52 landscape:h-56 landscape:w-56 landscape:opacity-[0.12] lg:landscape:h-[360px] lg:landscape:w-[360px]"
           />
         </div>
         <div
@@ -58,8 +58,8 @@ export default function HomePage() {
           />
         </div>
 
-        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、大きめボタンで波までの空間をしっかり埋める） */}
-        <Container className="pointer-events-none relative z-20 w-full portrait:pb-9 portrait:pt-[248px] portrait:sm:pb-14 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
+        {/* ② テキスト＆CTAエリア（スマホ縦・PC横ともに写真下部・波の上へ配置して選手と艇を広く綺麗に見せる） */}
+        <Container className="pointer-events-none relative z-20 w-full portrait:pb-9 portrait:pt-[248px] portrait:sm:pb-14 portrait:sm:pt-[340px] landscape:pb-16 landscape:pt-24 lg:landscape:pb-[88px] lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-10 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[9.5px] portrait:sm:text-xs landscape:text-xs md:text-sm">
               {years} YEARS OF ROWING
