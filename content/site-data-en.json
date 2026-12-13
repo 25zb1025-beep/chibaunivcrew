@@ -2424,7 +2424,8 @@
         "alt": "Ayumi Mashiko",
         "position": "47% 60%",
         "cardScale": 1.32
-      }
+      },
+      "kana": ""
     },
     {
       "name": "Yui Watanabe",
@@ -2800,48 +2801,6 @@
         {
           "type": "p",
           "text": "Building on the lessons from this championship, we will continue training hard to reach even greater heights next season. Thank you for your continued support."
-        }
-      ]
-    },
-    {
-      "id": "eight-revival-project",
-      "title": "Launching Our Standalone Eight Revival Project — First in ~30 Years",
-      "date": "2026-07-04",
-      "category": "ご支援",
-      "excerpt": "We have launched a project to acquire our own club eight shell and revive an all-Chiba University eight for the first time in roughly 30 years.",
-      "image": {
-        "src": "/images/events/hatsukogi/03.jpg",
-        "alt": "Chiba University Rowing Club crew rowing an eight"
-      },
-      "body": [
-        {
-          "type": "p",
-          "text": "The Chiba University Rowing Club has launched a project to revive an all-Chiba University \"standalone eight\" for the first time in roughly 30 years."
-        },
-        {
-          "type": "h2",
-          "text": "Background of the Project"
-        },
-        {
-          "type": "p",
-          "text": "The eight—powered by eight rowers and guided by one coxswain—is the premier showcase event of rowing. Currently, our club does not own an eight shell and must borrow one from another university whenever we take to the water in an eight."
-        },
-        {
-          "type": "p",
-          "text": "Having celebrated our 100th anniversary and now rowing into our next century, our goal is to race as a standalone Chiba University crew in an eight shell of our very own."
-        },
-        {
-          "type": "h2",
-          "text": "How You Can Support Us"
-        },
-        {
-          "type": "p",
-          "text": "Please visit the project page below for full details. We sincerely appreciate your warm support and encouragement."
-        },
-        {
-          "type": "link",
-          "label": "View Project Details",
-          "href": "https://chibaunivpj.jimdofree.com/"
         }
       ]
     }
