@@ -113,7 +113,7 @@
     transform: scale(0.92);
   }
   100% {
-    opacity: 0.065;
+    opacity: 0.05;
     transform: scale(1);
   }
 }
