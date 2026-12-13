@@ -30,7 +30,7 @@ export default function HomePage() {
         slides={site.hero.slides}
         className="relative flex flex-col overflow-hidden bg-ink text-white portrait:min-h-0 landscape:min-h-[100svh] landscape:justify-center"
       >
-        {/* うっすら重ねる透かし（スマホ縦は写真下部の文字背面に控えめに、横画面は左：部章／右下：1924） */}
+        {/* うっすら重ねる透かし（左：部章／右下：創部100周年記念ロゴ） */}
         <div
           className="pointer-events-none absolute z-[5] select-none portrait:-left-6 portrait:top-[225px] portrait:sm:-left-4 portrait:sm:top-[310px] landscape:-left-12 landscape:top-1/2 landscape:-translate-y-1/2 sm:landscape:-left-4 lg:landscape:left-6"
           aria-hidden
@@ -44,12 +44,19 @@ export default function HomePage() {
             className="invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:h-36 portrait:w-36 portrait:opacity-[0.12] portrait:sm:h-52 portrait:sm:w-52 landscape:h-56 landscape:w-56 landscape:opacity-[0.12] lg:landscape:h-[380px] lg:landscape:w-[380px]"
           />
         </div>
-        <span
-          className="pointer-events-none absolute z-[5] select-none font-display font-semibold leading-none portrait:right-3 portrait:top-[305px] portrait:text-[15vw] portrait:text-white/[0.09] portrait:sm:top-[405px] landscape:bottom-14 landscape:right-4 landscape:text-[16vw] landscape:text-white/[0.10] lg:landscape:right-10 lg:landscape:text-[14vw]"
+        <div
+          className="pointer-events-none absolute z-[5] select-none portrait:right-2 portrait:top-[290px] portrait:sm:right-4 portrait:sm:top-[385px] landscape:bottom-14 landscape:right-4 lg:landscape:bottom-16 lg:landscape:right-8"
           aria-hidden
         >
-          1924
-        </span>
+          <Image
+            src="/images/logo-100th.png"
+            alt=""
+            width={920}
+            height={567}
+            priority
+            className="h-auto invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:w-[130px] portrait:opacity-[0.17] portrait:sm:w-[180px] landscape:w-[205px] landscape:opacity-[0.15] lg:landscape:w-[285px]"
+          />
+        </div>
 
         {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、大きめボタンで波までの空間をしっかり埋める） */}
         <Container className="pointer-events-none relative z-20 w-full portrait:pb-9 portrait:pt-[248px] portrait:sm:pb-14 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
@@ -107,15 +114,15 @@ export default function HomePage() {
           SCROLL
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
         </a>
-        <Wave fill="#e2d5da" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-9 opacity-55 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
-        <Wave fill="#ece3e6" className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
+        <Wave fill="#d9cdb8" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-9 opacity-55 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
+        <Wave fill="#e6dccb" className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
       </HeroSlideshow>
 
-      {/* ===== STATS（ほんのり臙脂を帯びた第1層 #ece3e6 → 中間波層 #f3eef0 → 最新のお知らせ #f8f9fa へ段階的に繋がる層デザイン） ===== */}
-      <section id="stats" className="relative overflow-hidden bg-[#ece3e6]">
-        {/* 第2層：緩やかな波の輪郭で一段明るい #f3eef0 へ切り替わる中間層 */}
+      {/* ===== STATS（ベージュの波層が下へ行くほど間隔を狭めながら色差を縮め、下の「最新のお知らせ（#f8f9fa）」へ自然に接続） ===== */}
+      <section id="stats" className="relative overflow-hidden bg-[#e6dccb]">
+        {/* 第2層（44%〜）：少し明るいベージュ #eee7db */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-[44%] flex flex-col md:landscape:top-[48%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[44%] flex flex-col md:landscape:top-[46%]"
           aria-hidden
         >
           <svg
@@ -124,29 +131,65 @@ export default function HomePage() {
             className="block h-5 w-full shrink-0 sm:h-7"
           >
             <path
-              d="M0 28 C 260 4, 520 48, 820 22 C 1080 0, 1290 36, 1440 18 V48 H0 Z"
-              fill="#f3eef0"
+              d="M0 28 C 260 4, 540 48, 840 22 C 1100 0, 1290 36, 1440 18 V48 H0 Z"
+              fill="#eee7db"
             />
           </svg>
-          <div className="-mt-px flex-1 bg-[#f3eef0]" />
+          <div className="-mt-px flex-1 bg-[#eee7db]" />
         </div>
 
-        {/* 第3層：最下部の緩やかな波で下の「最新のお知らせ（#f8f9fa）」へ自然に接続 */}
+        {/* 第3層（69%〜・間隔をさらに狭める）：淡いクリームベージュ #f4f1ea */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[69%] flex flex-col md:landscape:top-[70%]"
+          aria-hidden
+        >
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="block h-4 w-full shrink-0 sm:h-6"
+          >
+            <path
+              d="M0 20 C 310 44, 610 6, 940 28 C 1160 42, 1330 16, 1440 24 V48 H0 Z"
+              fill="#f4f1ea"
+            />
+          </svg>
+          <div className="-mt-px flex-1 bg-[#f4f1ea]" />
+        </div>
+
+        {/* 第4層（84%〜・さらに狭い間隔で #f8f9fa に近づける）：極淡アイボリー #f7f6f4 */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[84%] flex flex-col md:landscape:top-[84%]"
+          aria-hidden
+        >
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="block h-3.5 w-full shrink-0 sm:h-5"
+          >
+            <path
+              d="M0 26 C 280 8, 600 42, 920 20 C 1160 4, 1320 34, 1440 20 V48 H0 Z"
+              fill="#f7f6f4"
+            />
+          </svg>
+          <div className="-mt-px flex-1 bg-[#f7f6f4]" />
+        </div>
+
+        {/* 最終波（最下部・最短間隔で最新のお知らせ #f8f9fa へ完全接続） */}
         <div className="pointer-events-none absolute inset-x-0 -bottom-px" aria-hidden>
           <svg
             viewBox="0 0 1440 48"
             preserveAspectRatio="none"
-            className="block h-5 w-full sm:h-8"
+            className="block h-3 w-full sm:h-4"
           >
             <path
-              d="M0 18 C 300 44, 620 4, 960 28 C 1180 42, 1340 24, 1440 14 V48 H0 Z"
+              d="M0 18 C 320 40, 660 8, 980 28 C 1200 40, 1350 22, 1440 16 V48 H0 Z"
               fill="#f8f9fa"
             />
           </svg>
         </div>
 
         <Container className="relative z-10">
-          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-10 portrait:pt-5 portrait:sm:pb-14 portrait:sm:pt-8 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-enji/10 md:landscape:py-16">
+          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-12 portrait:pt-5 portrait:sm:pb-16 portrait:sm:pt-8 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-enji/10 md:landscape:py-16">
             {statsItems.map((s, i) => (
               <Reveal key={s.label} delay={i * 100} className="text-center">
                 <dt className="text-xs font-medium text-nezumi-dark md:text-sm">{s.label}</dt>

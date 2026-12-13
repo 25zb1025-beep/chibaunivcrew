@@ -64,13 +64,24 @@ export default function Header() {
         )}
       >
         <div className="relative mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20 md:px-8">
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name} ホーム`}>
+          <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label={`${site.name} ホーム`}>
             <Image src="/images/logo.png" alt="" width={48} height={48} className="h-11 w-11 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] md:h-12 md:w-12" priority />
-            <span className="flex flex-col leading-tight">
-              <span className={cn("whitespace-nowrap font-serif text-[17px] font-bold tracking-wide min-[390px]:text-[18px] md:text-[18px]", solid ? "text-[#14213d]" : "text-white")}>
-                千葉大学体育会漕艇部
-              </span>
-              <span className={cn("whitespace-nowrap font-display text-[11.5px] tracking-[0.17em] min-[390px]:text-xs sm:tracking-[0.2em]", solid ? "text-[#14213d]/70" : "text-white/90")}>
+            <span className="flex flex-col leading-none">
+              <span className="sr-only">千葉大学体育会漕艇部</span>
+              <Image
+                src="/images/calligraphy-title.png"
+                alt="千葉大学漕艇部"
+                width={955}
+                height={156}
+                priority
+                className={cn(
+                  "h-[27px] w-auto transition-all duration-300 min-[390px]:h-[30px] md:h-[32px]",
+                  solid
+                    ? "drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
+                    : "brightness-0 invert drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]",
+                )}
+              />
+              <span className={cn("mt-0.5 whitespace-nowrap font-display text-[10px] tracking-[0.2em] min-[390px]:text-[11px] sm:tracking-[0.22em]", solid ? "text-[#14213d]/75" : "text-white/90")}>
                 CHIBA UNIV. ROWING CLUB
               </span>
             </span>
