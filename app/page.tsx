@@ -51,8 +51,8 @@ export default function HomePage() {
           1924
         </span>
 
-        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、そのまま白レイアウトへフェード接続） */}
-        <Container className="pointer-events-none relative z-20 w-full portrait:pb-14 portrait:pt-[250px] portrait:sm:pb-16 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
+        {/* ② テキスト＆CTAエリア（スマホ縦はPC版と同じように写真下部・水面の上へサイズ調整して重ね、下に波アニメーションを配置） */}
+        <Container className="pointer-events-none relative z-20 w-full portrait:pb-12 portrait:pt-[250px] portrait:sm:pb-16 portrait:sm:pt-[340px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[9.5px] portrait:sm:text-xs landscape:text-xs md:text-sm">
               {years} YEARS OF ROWING
@@ -107,14 +107,17 @@ export default function HomePage() {
           SCROLL
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
         </a>
-        <Wave className="pointer-events-none hidden absolute inset-x-0 bottom-0 z-10 h-10 opacity-35 landscape:block sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
-        <Wave className="pointer-events-none hidden absolute inset-x-0 -bottom-px z-10 h-8 landscape:block sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
+        <Wave className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 opacity-35 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
+        <Wave className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
       </HeroSlideshow>
 
-      {/* ===== STATS（スマホ縦もPCも同じ清潔な白背景・枠や区切り線なしのシンプルレイアウト、直上の写真から白フェードで自然接続） ===== */}
-      <section id="stats" className="relative bg-white">
+      {/* ===== STATS（白い波から純白で受け、下の「最新のお知らせ（#F8F9FA）」へ色味をシームレスに繋ぐ） ===== */}
+      <section
+        id="stats"
+        className="relative bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_35%,#fbfcfd_72%,#f8f9fa_100%)]"
+      >
         <Container>
-          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-8 portrait:pt-2 portrait:sm:pb-12 portrait:sm:pt-4 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-black/5 md:landscape:py-16">
+          <dl className="grid grid-cols-2 gap-y-6 portrait:pb-8 portrait:pt-5 portrait:sm:pb-12 portrait:sm:pt-8 landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-black/5 md:landscape:py-16">
             {statsItems.map((s, i) => (
               <Reveal key={s.label} delay={i * 100} className="text-center">
                 <dt className="text-xs text-nezumi md:text-sm">{s.label}</dt>
