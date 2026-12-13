@@ -32,12 +32,21 @@ type Props = {
 
 const SWIPE_THRESHOLD_PX = 40;
 
+const portraitPhotoMask = {
+  maskImage:
+    "linear-gradient(to bottom, transparent 0%, black 9%, black 78%, transparent 100%)",
+  WebkitMaskImage:
+    "linear-gradient(to bottom, transparent 0%, black 9%, black 78%, transparent 100%)",
+} as const;
+
 /**
  * PC・スマホ両対応のヒーロー・クロスフェードスライドショー。
  * - 自動クロスフェードに加え、スマホでの左右スワイプ、PC/スマホの左右端クリック（非表示ゾーン）、
  *   下部インジケーター、キーボード左右キーによる手動切り替えに対応します（矢印ボタンなしのスタイリッシュ仕様）。
- * - スマホ縦画面：元写真を一切拡張・ぼかし加工せず横幅100%でクリアに表示し、
- *   上下の滑らかなグラデーションでヘッダー・キャッチコピー・直下の戦績指標バーまで一体的に繋ぎます。
+ * - スマホ縦画面：
+ *   - 上部ヘッダー背面は元の写真上端の色合いを極限まで軽やかな透明ぼかしで自然に繋ぎます。
+ *   - 元写真はAI拡張せず横幅100%でくっきり表示し、下部水面の上へキャッチコピー・ボタン・
+ *     枠なしの4指標を背景と一体に美しく配置します。
  * - PC・横画面：画面いっぱいに広がるダイナミックなフルブリード＋緩やかな拡大演出。
  */
 export default function HeroSlideshow({ slides, intervalMs = 5500, className, children }: Props) {
@@ -152,28 +161,55 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
       aria-roledescription="carousel"
       aria-label="千葉大学体育会漕艇部 メインビジュアル"
     >
-      {/* スマホ縦画面：透明ヘッダー背面の深い臙脂トーン＋元写真100%幅のクリアなステージ */}
+      {/* ===== スマホ縦画面：シームレス一体型フォト背景（元写真そのまま＋上下の極薄自然な連続背景） ===== */}
       {count > 0 && (
-        <div className="hidden portrait:block">
-          {/* 透明ヘッダー用の深い臙脂〜墨グラデーション上部帯 */}
-          <div
-            className="h-[100px] w-full bg-gradient-to-b from-[#340e18] via-[#1f0d13] to-[#140d11] min-[540px]:h-[68px] md:h-[82px]"
-            aria-hidden="true"
-          />
+        <div
+          className="pointer-events-none hidden absolute inset-0 overflow-hidden portrait:block"
+          aria-hidden="true"
+        >
+          {slides.map((slide, idx) => {
+            const isCurrent = idx === active;
+            return (
+              <div
+                key={slide.src}
+                className={cn(
+                  "absolute inset-0 transition-opacity ease-in-out will-change-[opacity]",
+                  manualFade ? "duration-500" : "duration-[1800ms]",
+                  isCurrent ? "opacity-100" : "opacity-0",
+                )}
+              >
+                {/* ① 上部バナー背面：元写真の上端色をそのまま上へ極薄・透明感高く自然にぼかして接続 */}
+                <div className="absolute inset-x-0 top-0 h-[132px] overflow-hidden min-[540px]:h-[96px]">
+                  <Image
+                    src={slide.src}
+                    alt=""
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    quality={65}
+                    draggable={false}
+                    className="-scale-y-100 scale-x-125 object-cover object-top blur-[18px] brightness-[0.96]"
+                  />
+                </div>
 
-          {/* 元写真をそのまま横幅いっぱいで見せるフォトステージ（ぼかし・AI拡張なし） */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#140d11] sm:aspect-[16/9]">
-            {slides.map((slide, idx) => {
-              const isCurrent = idx === active;
-              return (
+                {/* ③ 下部エリア背面：元写真の下端（水面）の色味を滑らかに下まで連続させ、枠なしの4指標を乗せる */}
+                <div className="absolute inset-x-0 bottom-0 top-[290px] overflow-hidden sm:top-[390px]">
+                  <Image
+                    src={slide.src}
+                    alt=""
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    quality={65}
+                    draggable={false}
+                    className="-scale-y-100 scale-x-110 object-cover object-bottom blur-[14px] brightness-[0.68] saturate-[1.05]"
+                  />
+                </div>
+
+                {/* 元写真本体：AI拡張なし・ぼかしなし・全クルー100%幅クリア表示（上下端のみ極薄フェザー） */}
                 <div
-                  key={slide.src}
-                  className={cn(
-                    "pointer-events-none absolute inset-0 transition-opacity ease-in-out will-change-[opacity]",
-                    manualFade ? "duration-500" : "duration-[1800ms]",
-                    isCurrent ? "opacity-100" : "opacity-0",
-                  )}
-                  aria-hidden={!isCurrent}
+                  className="absolute inset-x-0 top-[88px] aspect-[155/100] w-full overflow-hidden min-[540px]:top-[60px] sm:aspect-[16/9]"
+                  style={portraitPhotoMask}
                 >
                   <Image
                     src={slide.src}
@@ -187,74 +223,22 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
                     className="object-cover"
                   />
                 </div>
-              );
-            })}
-
-            {/* 写真の上端・下端だけを滑らかに溶かし、境界線なく背景へ繋ぐグラデーション */}
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-7 bg-gradient-to-b from-[#140d11] via-[#140d11]/45 to-transparent"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#140d11] via-[#140d11]/55 to-transparent"
-              aria-hidden="true"
-            />
-
-            {/* スマホ縦画面：左右端の非表示タップゾーン */}
-            {count > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="前の写真へ"
-                  className="absolute inset-y-0 left-0 z-[15] w-[24%] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
-                />
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="次の写真へ"
-                  className="absolute inset-y-0 right-0 z-[15] w-[24%] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
-                />
-              </>
-            )}
-
-            {/* スマホ縦画面：写真右下のさりげないスライドインジケーター */}
-            {count > 1 && (
-              <div
-                className="absolute bottom-3 right-3.5 z-20 flex items-center gap-1.5"
-                role="tablist"
-                aria-label="背景スライドの切り替え"
-              >
-                {slides.map((slide, idx) => {
-                  const isCurrent = idx === active;
-                  return (
-                    <button
-                      key={slide.src}
-                      type="button"
-                      role="tab"
-                      aria-selected={isCurrent}
-                      aria-label={`写真 ${idx + 1}（${slide.alt}）`}
-                      onClick={() => goTo(idx)}
-                      className="group cursor-pointer py-1 focus:outline-none"
-                    >
-                      <span
-                        className={cn(
-                          "block h-1 rounded-full transition-all duration-500",
-                          isCurrent
-                            ? "w-5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.75)]"
-                            : "w-1.5 bg-white/45 group-hover:bg-white/80",
-                        )}
-                      />
-                    </button>
-                  );
-                })}
               </div>
-            )}
-          </div>
+            );
+          })}
+
+          {/* 上部ヘッダー：極限まで透明感を残しつつ白文字だけをそっと読みやすくする極薄ベール */}
+          <div className="absolute inset-x-0 top-0 h-[112px] bg-gradient-to-b from-black/26 via-black/10 to-transparent" />
+
+          {/* ②・③ 写真下端（水面）〜下部4指標：写真と自然につながり、白文字と極薄区切り線が映える穏やかなグラデーション */}
+          <div className="absolute inset-x-0 bottom-0 top-[255px] bg-gradient-to-b from-transparent via-[#161015]/48 via-35% to-[#161015]/78 sm:top-[340px]" />
+
+          {/* 最下端：下の「最新のお知らせ（paper）」へ境界線なく溶け込む極薄フェード */}
+          <div className="absolute inset-x-0 bottom-0 h-11 bg-[linear-gradient(to_bottom,transparent_0%,rgba(248,249,250,0.22)_45%,rgba(248,249,250,0.72)_78%,#f8f9fa_100%)]" />
         </div>
       )}
 
-      {/* 横長画面（PC・スマホ横）：フルブリード背景スライドレイヤー */}
+      {/* ===== 横長画面（PC・スマホ横）：フルブリード背景スライドレイヤー ===== */}
       {count > 0 && (
         <div
           className="pointer-events-none hidden absolute inset-0 overflow-hidden landscape:block"
@@ -300,31 +284,31 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
         </div>
       )}
 
-      {/* 前面コンテンツ（透かし・キャッチコピー・CTA・Wave など） */}
+      {/* 前面コンテンツ（透かし・キャッチコピー・CTA・スマホ版4指標・PC版Wave など） */}
       {children}
 
-      {/* 横長画面（PC・スマホ横）：左右端の非表示クリックゾーン */}
+      {/* 左右端の非表示クリックゾーン（矢印ボタンなしで端タップ／クリック切替） */}
       {count > 1 && (
-        <div className="hidden landscape:block">
+        <>
           <button
             type="button"
             onClick={goPrev}
             aria-label="前の写真へ"
-            className="absolute bottom-24 left-0 top-24 z-[15] w-[15%] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 lg:w-[18%]"
+            className="absolute left-0 z-[15] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 portrait:top-[92px] portrait:h-[230px] portrait:w-[24%] landscape:bottom-24 landscape:top-24 landscape:w-[15%] lg:landscape:w-[18%]"
           />
           <button
             type="button"
             onClick={goNext}
             aria-label="次の写真へ"
-            className="absolute bottom-24 right-0 top-24 z-[15] w-[15%] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 lg:w-[18%]"
+            className="absolute right-0 z-[15] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 portrait:top-[92px] portrait:h-[230px] portrait:w-[24%] landscape:bottom-24 landscape:top-24 landscape:w-[15%] lg:landscape:w-[18%]"
           />
-        </div>
+        </>
       )}
 
-      {/* 横長画面（PC・スマホ横）：右下のさりげないスライドインジケーター */}
+      {/* さりげないスライドインジケーター（手動切替も可） */}
       {count > 1 && (
         <div
-          className="hidden absolute bottom-14 right-5 z-20 items-center gap-1.5 landscape:flex md:bottom-24 md:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
+          className="absolute z-20 flex items-center gap-1.5 portrait:right-4 portrait:top-[300px] portrait:sm:right-6 portrait:sm:top-[420px] landscape:bottom-14 landscape:right-5 md:landscape:bottom-24 md:landscape:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
           role="tablist"
           aria-label="背景スライドの切り替え"
         >
@@ -344,8 +328,8 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
                   className={cn(
                     "block h-1 rounded-full transition-all duration-500",
                     isCurrent
-                      ? "w-7 bg-white shadow-[0_0_10px_rgba(255,255,255,0.65)]"
-                      : "w-2 bg-white/40 group-hover:bg-white/75",
+                      ? "w-5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.65)] sm:w-7"
+                      : "w-1.5 bg-white/40 group-hover:bg-white/75 sm:w-2",
                   )}
                 />
               </button>
