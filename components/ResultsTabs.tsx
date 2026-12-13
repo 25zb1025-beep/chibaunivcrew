@@ -25,7 +25,7 @@ export default function ResultsTabs({ seasons }: { seasons: SeasonResults[] }) {
         role="tablist"
         aria-label="年度"
         onKeyDown={onKey}
-        className="sticky top-[102px] z-20 -mx-4 flex flex-wrap justify-center gap-2 bg-paper/95 px-4 py-3 backdrop-blur min-[540px]:top-16 md:top-20 md:mx-0 md:rounded-full md:bg-white md:p-1.5 md:shadow-sm md:ring-1 md:ring-black/5"
+        className="sticky top-[62px] z-20 -mx-4 flex flex-wrap justify-center gap-2 bg-paper/95 px-4 py-3 backdrop-blur md:top-[84px] md:mx-0 md:rounded-full md:bg-[#fdfbf7] md:p-1.5 md:shadow-sm md:ring-1 md:ring-black/5 dark:md:bg-[#222632] dark:md:ring-white/10"
       >
         {seasons.map((s, i) => (
           <button

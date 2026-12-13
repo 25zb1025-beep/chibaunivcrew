@@ -57,9 +57,9 @@ export default function Header() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
           open
-            ? "bg-white shadow-[0_1px_12px_rgba(0,0,0,0.06)]"
+            ? "bg-[#fdfbf7] shadow-[0_1px_12px_rgba(0,0,0,0.06)] dark:bg-[#13151b] dark:shadow-[0_1px_12px_rgba(0,0,0,0.4)]"
             : solid
-              ? "bg-transparent [text-shadow:0_1px_12px_rgba(255,255,255,0.95),0_0_20px_rgba(255,255,255,0.85)]"
+              ? "bg-transparent [text-shadow:0_1px_12px_rgba(255,255,255,0.95),0_0_20px_rgba(255,255,255,0.85)] dark:[text-shadow:0_1px_10px_rgba(0,0,0,0.85)]"
               : "bg-transparent [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]",
         )}
       >
@@ -84,14 +84,14 @@ export default function Header() {
                 className={cn(
                   "h-[27px] w-auto transition-all duration-300 min-[390px]:h-[30px] md:h-[34px] lg:h-[38px]",
                   solid
-                    ? "drop-shadow-[0_1px_10px_rgba(255,255,255,0.92)]"
+                    ? "drop-shadow-[0_1px_10px_rgba(255,255,255,0.92)] dark:brightness-0 dark:invert dark:drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)]"
                     : "brightness-0 invert drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]",
                 )}
               />
               <span
                 className={cn(
                   "mt-0.5 whitespace-nowrap font-display text-[10px] tracking-[0.2em] transition-all duration-300 min-[390px]:text-[11px] sm:tracking-[0.22em] lg:text-xs lg:tracking-[0.24em]",
-                  solid ? "text-[#14213d]/80" : "text-white/90",
+                  solid ? "text-[#14213d]/80 dark:text-white/85" : "text-white/90",
                 )}
               >
                 CHIBA UNIV. ROWING CLUB
@@ -203,9 +203,9 @@ export default function Header() {
               className={cn(
                 "grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full transition-all duration-300 lg:absolute lg:right-0",
                 open
-                  ? "text-[#14213d] hover:bg-[#14213d]/[0.08]"
+                  ? "text-[#14213d] hover:bg-[#14213d]/[0.08] dark:text-white dark:hover:bg-white/10"
                   : solid
-                    ? "bg-white/75 text-[#14213d] shadow-xs ring-1 ring-black/5 backdrop-blur-sm hover:bg-white"
+                    ? "bg-white/75 text-[#14213d] shadow-xs ring-1 ring-black/5 backdrop-blur-sm hover:bg-white dark:bg-white/15 dark:text-white dark:ring-white/15 dark:hover:bg-white/25"
                     : "text-white hover:bg-white/15",
                 scrolled || open
                   ? "lg:pointer-events-auto lg:scale-100 lg:opacity-100"
@@ -274,7 +274,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-40 bg-white transition-all duration-300",
+          "fixed inset-0 z-40 bg-[#fdfbf7] transition-all duration-300 dark:bg-[#13151b]",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >

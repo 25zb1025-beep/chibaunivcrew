@@ -1,13 +1,44 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light dark;
+  /* 日常モード（ライト）：上品で温かみのある薄いベージュ基調 */
+  --surface-base: #f5f0e6;
+  --surface-paper: #ece4d6;
+  --surface-card: #fdfbf7;
+  --surface-wave-back: #dfd5c4;
+  --fg-main: #1f2937;
+  --fg-muted: #4b5563;
+  --fg-subtle: #6b7280;
+  --fg-enji: #7a2332;
+  --surface-enji-tint: #f3e4e7;
+  --line-subtle: rgba(31, 41, 55, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* ダークモード：端末設定に連動して自動で切り替わる落ち着いたチャコール基調 */
+    --surface-base: #13151b;
+    --surface-paper: #1b1e27;
+    --surface-card: #222632;
+    --surface-wave-back: #262b38;
+    --fg-main: #f2ede5;
+    --fg-muted: #c8c3ba;
+    --fg-subtle: #9d988f;
+    --fg-enji: #e67e90;
+    --surface-enji-tint: rgba(168, 56, 76, 0.24);
+    --line-subtle: rgba(255, 255, 255, 0.11);
+  }
+}
+
 @theme {
   --color-enji: #7a2332;
   --color-enji-dark: #5c1824;
   --color-enji-light: #f6eaec;
-  --color-nezumi: #6b7280;
-  --color-nezumi-dark: #4b5563;
+  --color-nezumi: var(--fg-subtle);
+  --color-nezumi-dark: var(--fg-muted);
   --color-ink: #1f2937;
-  --color-paper: #f8f9fa;
+  --color-paper: var(--surface-paper);
   --color-gold: #c9a961;
 
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -62,7 +93,9 @@ html {
 }
 
 body {
-  @apply bg-white text-ink font-sans antialiased;
+  background-color: var(--surface-base);
+  color: var(--fg-main);
+  @apply font-sans antialiased;
   font-feature-settings: "palt";
   line-height: 1.8;
 }
@@ -86,10 +119,10 @@ body {
 
 /* 写真プレースホルダーの斜線パターン */
 .placeholder-pattern {
-  background-color: #e5e7eb;
+  background-color: var(--surface-paper);
   background-image:
     radial-gradient(circle at 20% 20%, rgba(122, 35, 50, 0.08), transparent 50%),
-    repeating-linear-gradient(135deg, rgba(75, 85, 99, 0.06) 0 2px, transparent 2px 14px);
+    repeating-linear-gradient(135deg, rgba(75, 85, 99, 0.08) 0 2px, transparent 2px 14px);
 }
 
 /* 下層ページヘッダー：千葉大学漕艇部らしい明るく気品ある臙脂グラデーション */
@@ -105,7 +138,66 @@ body {
   @apply mt-12 mb-4 border-l-4 border-enji pl-4 font-serif text-xl font-bold md:text-2xl;
 }
 .prose-article p {
-  @apply my-5 leading-loose text-ink/90;
+  color: var(--fg-main);
+  opacity: 0.9;
+  @apply my-5 leading-loose;
+}
+
+/* 公開サイトのカード・背景の柔らかなアイボリー調整（ライトモード） */
+.public-site :is(article, div, a, button).bg-white:not(.keep-light) {
+  background-color: var(--surface-card);
+}
+
+/* ダークモード自動最適化（公開サイト全体・白ボタン等の意図的な明色要素は保護） */
+@media (prefers-color-scheme: dark) {
+  .public-site :is(.text-ink, .text-ink\/90, .text-ink\/85, .text-ink\/80):not(.keep-ink) {
+    color: var(--fg-main);
+  }
+  .public-site .bg-\[\#c9a961\] {
+    color: #1f2937;
+  }
+  .public-site .text-enji:not(.keep-light):not(.bg-white) {
+    color: var(--fg-enji);
+  }
+  .public-site .bg-enji-light {
+    background-color: var(--surface-enji-tint);
+  }
+  .public-site :is(section, footer).bg-ink {
+    background-color: #0e1015;
+  }
+  .public-site .bg-white\/90 {
+    background-color: rgba(24, 27, 36, 0.88);
+    color: var(--fg-main);
+  }
+  .public-site :is(.ring-black\/5, .ring-black\/10) {
+    --tw-ring-color: var(--line-subtle);
+  }
+  .public-site :is(.border-black\/5, .border-black\/10, .border-black\/8) {
+    border-color: var(--line-subtle);
+  }
+  .public-site .divide-black\/5 > :not(:last-child) {
+    border-color: var(--line-subtle);
+  }
+  .public-site :is(a, button).keep-light,
+  .public-site .bg-enji :is(a, button).bg-white,
+  .public-site [class*="from-enji"] :is(a, button).bg-white {
+    background-color: #ffffff;
+    color: #7a2332;
+  }
+}
+
+/* 管理画面 (/admin) は常に明るく編集しやすいライトトークンを維持 */
+.admin-shell {
+  color-scheme: light;
+  --surface-base: #f8f9fa;
+  --surface-paper: #f3f4f6;
+  --surface-card: #ffffff;
+  --fg-main: #1f2937;
+  --fg-muted: #4b5563;
+  --fg-subtle: #6b7280;
+  --fg-enji: #7a2332;
+  background-color: #f8f9fa;
+  color: #1f2937;
 }
 
 @media (prefers-reduced-motion: reduce) {

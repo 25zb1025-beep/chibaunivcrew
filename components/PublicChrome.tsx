@@ -15,10 +15,10 @@ export default function PublicChrome({
 }) {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) {
-    return <>{children}</>;
+    return <div className="admin-shell min-h-screen">{children}</div>;
   }
   return (
-    <>
+    <div className="public-site">
       <a
         href="#main"
         className="sr-only z-[60] rounded bg-enji px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -28,6 +28,6 @@ export default function PublicChrome({
       {header}
       <main id="main">{children}</main>
       {footer}
-    </>
+    </div>
   );
 }

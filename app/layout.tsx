@@ -98,7 +98,10 @@ const jsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7A2332",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f0e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#13151b" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
