@@ -228,10 +228,6 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                     <span className="absolute left-3.5 top-3 rounded-full bg-black/55 px-3 py-1 font-display text-sm font-semibold tracking-wider text-white backdrop-blur-sm">
                       {s.month}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm backdrop-blur-sm transition-colors group-hover:bg-enji group-hover:text-white">
-                      <Camera className="h-3.5 w-3.5" aria-hidden />
-                      {isEn ? `${eventPhotos.length} photos` : `${eventPhotos.length}枚`}
-                    </span>
                   </div>
                 )}
 
