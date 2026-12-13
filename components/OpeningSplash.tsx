@@ -75,79 +75,67 @@ export default function OpeningSplash() {
         aria-hidden
       />
 
-      {/* 画面いっぱいに広がる100周年記念ロゴの淡い透かし背景 */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+      {/* 画面いっぱいに広がる部章の半透明バックドロップ */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.18] dark:opacity-[0.16]">
         <Image
-          src="/images/logo-100th.png"
+          src="/images/logo.png"
           alt=""
-          width={920}
-          height={567}
+          width={640}
+          height={640}
           priority
-          className="h-auto w-[108vw] max-w-[920px] animate-[splashBackdropIn_1.1s_cubic-bezier(0.16,1,0.3,1)_both] opacity-[0.05] dark:invert sm:w-[82vw]"
+          className="h-auto w-[86vw] max-w-[580px] animate-[splashBackdropIn_1.1s_cubic-bezier(0.16,1,0.3,1)_both] sm:w-[68vw] md:w-[540px] [@media(max-height:540px)]:h-[82vh] [@media(max-height:540px)]:w-auto"
         />
       </div>
 
       {/* 柔らかな温もりの光彩 */}
       <div
-        className="pointer-events-none absolute h-[440px] w-[440px] rounded-full opacity-55 blur-3xl [background:radial-gradient(circle,rgba(255,255,255,0.85)_0%,rgba(201,169,97,0.12)_48%,transparent_72%)] dark:opacity-30 dark:[background:radial-gradient(circle,rgba(201,169,97,0.28)_0%,rgba(122,35,50,0.18)_48%,transparent_72%)] sm:h-[640px] sm:w-[640px]"
+        className="pointer-events-none absolute h-[440px] w-[440px] rounded-full opacity-55 blur-3xl [background:radial-gradient(circle,rgba(255,255,255,0.75)_0%,rgba(201,169,97,0.1)_48%,transparent_72%)] dark:opacity-25 dark:[background:radial-gradient(circle,rgba(201,169,97,0.24)_0%,rgba(122,35,50,0.16)_48%,transparent_72%)] sm:h-[640px] sm:w-[640px]"
         aria-hidden
       />
 
-      {/* メイン中央構成：部章 ＋ 実筆「千葉大学漕艇部」 ＋ 公式表記 ＋ 100周年ロゴ */}
-      <div className="relative z-10 flex w-full max-w-3xl flex-col items-center text-center [@media(max-height:540px)]:scale-[0.68]">
-        {/* 上部バッジ：OFFICIAL WEBSITE */}
-        <p className="animate-[splashRise_0.75s_cubic-bezier(0.16,1,0.3,1)_both] font-display text-[11px] font-medium tracking-[0.42em] text-enji/85 dark:text-[#f2db9f]/90 sm:text-xs">
-          OFFICIAL WEBSITE — SINCE 1924
+      {/* メイン中央構成：OFFICIAL WEBSITE ＋ 大きく実筆「千葉大学漕艇部」 ＋ 下部に100周年ロゴ */}
+      <div className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center [@media(max-height:540px)]:scale-[0.74]">
+        {/* 上部タイトル：OFFICIAL WEBSITE */}
+        <p className="animate-[splashRise_0.75s_cubic-bezier(0.16,1,0.3,1)_both] font-display text-sm font-medium tracking-[0.44em] text-[#7a2332] dark:text-[#f2db9f] sm:text-base md:text-lg">
+          OFFICIAL WEBSITE
         </p>
-
-        {/* 部章 */}
-        <div className="mt-4 animate-[splashRise_0.8s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:80ms] sm:mt-5">
-          <Image
-            src="/images/logo.png"
-            alt=""
-            width={180}
-            height={180}
-            priority
-            className="h-28 w-28 drop-shadow-[0_10px_24px_rgba(31,41,55,0.16)] dark:drop-shadow-[0_10px_28px_rgba(0,0,0,0.5)] sm:h-32 sm:w-32 md:h-36 md:w-36"
-          />
-        </div>
 
         {/* 繊細なセンターライン */}
         <div
-          className="mt-5 flex animate-[splashLine_0.75s_cubic-bezier(0.16,1,0.3,1)_both] items-center gap-3 [animation-delay:150ms] sm:mt-6"
+          className="mt-4 flex animate-[splashLine_0.75s_cubic-bezier(0.16,1,0.3,1)_both] items-center gap-3 [animation-delay:110ms] sm:mt-5"
           aria-hidden
         >
-          <span className="h-px w-14 bg-gradient-to-r from-transparent to-enji/45 dark:to-[#e8ce8a]/70 sm:w-24" />
-          <span className="h-1.5 w-1.5 rotate-45 bg-enji/75 dark:bg-[#e8ce8a]" />
-          <span className="h-px w-14 bg-gradient-to-l from-transparent to-enji/45 dark:to-[#e8ce8a]/70 sm:w-24" />
+          <span className="h-px w-16 bg-gradient-to-r from-transparent to-enji/50 dark:to-[#e8ce8a]/75 sm:w-28" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-enji/80 dark:bg-[#e8ce8a]" />
+          <span className="h-px w-16 bg-gradient-to-l from-transparent to-enji/50 dark:to-[#e8ce8a]/75 sm:w-28" />
         </div>
 
-        {/* 実筆「千葉大学漕艇部」 */}
-        <div className="mt-4 animate-[splashRise_0.85s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:180ms] sm:mt-5">
+        {/* 実筆「千葉大学漕艇部」（中央に大きく堂々と配置） */}
+        <div className="mt-5 animate-[splashRise_0.85s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:160ms] sm:mt-6">
           <Image
             src="/images/calligraphy-title.png"
             alt="千葉大学漕艇部"
             width={955}
             height={156}
             priority
-            className="h-11 w-auto max-w-[88vw] object-contain drop-shadow-[0_2px_10px_rgba(20,33,61,0.08)] dark:brightness-0 dark:invert sm:h-16 md:h-20"
+            className="h-14 w-auto max-w-[90vw] object-contain drop-shadow-[0_2px_14px_rgba(245,240,230,0.92)] dark:brightness-0 dark:invert dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] sm:h-22 md:h-28 lg:h-32"
           />
         </div>
 
         {/* 英語公式名称 */}
-        <p className="mt-3 animate-[splashRise_0.85s_cubic-bezier(0.16,1,0.3,1)_both] font-display text-xs tracking-[0.34em] text-ink/70 dark:text-white/80 [animation-delay:250ms] sm:mt-4 sm:text-sm md:text-base">
+        <p className="mt-3.5 animate-[splashRise_0.85s_cubic-bezier(0.16,1,0.3,1)_both] font-display text-xs tracking-[0.36em] text-ink/75 dark:text-white/85 [animation-delay:240ms] sm:mt-5 sm:text-sm md:text-base">
           CHIBA UNIVERSITY ROWING CLUB
         </p>
 
-        {/* 創部100周年記念ロゴ */}
-        <div className="mt-6 animate-[splashRise_0.9s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:320ms] sm:mt-8">
+        {/* 下部：創部100周年記念ロゴ */}
+        <div className="mt-8 animate-[splashRise_0.9s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:320ms] sm:mt-10">
           <Image
             src="/images/logo-100th.png"
             alt="創部100周年記念ロゴ"
             width={920}
             height={567}
             priority
-            className="h-16 w-auto opacity-85 drop-shadow-[0_2px_8px_rgba(20,33,61,0.08)] dark:invert dark:opacity-90 sm:h-20 md:h-24"
+            className="h-18 w-auto opacity-90 drop-shadow-[0_2px_10px_rgba(245,240,230,0.85)] dark:invert dark:opacity-90 dark:drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)] sm:h-22 md:h-26"
           />
         </div>
       </div>
