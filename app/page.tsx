@@ -20,10 +20,10 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section className="relative flex flex-col overflow-hidden bg-ink text-white portrait:min-h-[445px] portrait:justify-end portrait:sm:min-h-[580px] landscape:min-h-[100svh] landscape:justify-center">
-        {/* PC・スマホ共通のフルブリード背景スライドショー */}
-        <HeroSlideshow slides={site.hero.slides} />
-
+      <HeroSlideshow
+        slides={site.hero.slides}
+        className="relative flex flex-col overflow-hidden bg-ink text-white portrait:min-h-[445px] portrait:justify-end portrait:sm:min-h-[580px] landscape:min-h-[100svh] landscape:justify-center"
+      >
         {/* うっすら重ねる透かし（スマホ縦は控えめに下部背景へ、横画面は左：部章／右下：1924） */}
         <div
           className="pointer-events-none absolute z-[5] select-none portrait:-left-6 portrait:bottom-6 portrait:sm:-left-4 landscape:-left-12 landscape:top-1/2 landscape:-translate-y-1/2 sm:landscape:-left-4 lg:landscape:left-6"
@@ -46,7 +46,7 @@ export default function HomePage() {
         </span>
 
         {/* テキスト＆CTAエリア（スマホ縦は下部にコンパクト・スタイリッシュに配置して全クルーをくっきり見せる） */}
-        <Container className="relative z-10 w-full portrait:pb-12 portrait:pt-[235px] portrait:sm:pb-18 portrait:sm:pt-[320px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
+        <Container className="pointer-events-none relative z-20 w-full portrait:pb-12 portrait:pt-[235px] portrait:sm:pb-18 portrait:sm:pt-[320px] landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[9px] portrait:sm:text-xs landscape:text-xs md:text-sm">
               {years} YEARS OF ROWING
@@ -77,7 +77,7 @@ export default function HomePage() {
             <p className="animate-[fadeIn_0.7s_ease_both] font-display tracking-[0.14em] text-white/95 [animation-delay:420ms] [text-shadow:0_2px_12px_rgba(0,0,0,0.8)] portrait:mt-1.5 portrait:text-[10px] portrait:sm:mt-4 portrait:sm:text-sm landscape:mt-5 md:text-lg [@media(orientation:landscape)_and_(max-height:520px)]:mt-3 [@media(orientation:landscape)_and_(max-height:520px)]:text-xs">
               {site.hero.sub}
             </p>
-            <div className="animate-[fadeIn_0.7s_ease_both] [animation-delay:500ms] portrait:mt-3.5 portrait:inline-grid portrait:grid-cols-2 portrait:gap-2 portrait:sm:mt-6 portrait:sm:flex portrait:sm:gap-3 landscape:mt-8 landscape:flex landscape:flex-row landscape:gap-3 lg:landscape:mt-10 [@media(orientation:landscape)_and_(max-height:520px)]:mt-5">
+            <div className="pointer-events-auto relative z-20 animate-[fadeIn_0.7s_ease_both] [animation-delay:500ms] portrait:mt-3.5 portrait:inline-grid portrait:grid-cols-2 portrait:gap-2 portrait:sm:mt-6 portrait:sm:flex portrait:sm:gap-3 landscape:mt-8 landscape:flex landscape:flex-row landscape:gap-3 lg:landscape:mt-10 [@media(orientation:landscape)_and_(max-height:520px)]:mt-5">
               <ButtonLink href="/recruit" size="hero">
                 見学・入部について
               </ButtonLink>
@@ -95,15 +95,15 @@ export default function HomePage() {
 
         <a
           href="#stats"
-          className="absolute bottom-20 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-[10px] tracking-[0.3em] text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.75)] md:landscape:flex [@media(max-height:560px)]:hidden"
+          className="absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-1 text-[10px] tracking-[0.3em] text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.75)] md:landscape:flex [@media(max-height:560px)]:hidden"
           aria-label="下へスクロール"
         >
           SCROLL
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
         </a>
-        <Wave className="absolute inset-x-0 bottom-0 z-10 h-8 opacity-35 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
-        <Wave className="absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
-      </section>
+        <Wave className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 opacity-35 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
+        <Wave className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
+      </HeroSlideshow>
 
       {/* ===== STATS ===== */}
       <section id="stats" className="relative bg-white">
