@@ -29,49 +29,41 @@
       "slides": [
         {
           "src": "/images/events/intercollege/01.jpg",
-          "portraitSrc": "/images/hero-portrait/01.jpg",
           "alt": "インカレで力漕する男子クォドルプル",
           "position": "center 45%"
         },
         {
           "src": "/images/events/shinjin/05.jpg",
-          "portraitSrc": "/images/hero-portrait/02.jpg",
           "alt": "水しぶきを上げて漕ぐ男子シングルスカル",
           "position": "center 35%"
         },
         {
           "src": "/images/events/ohanami/02.jpg",
-          "portraitSrc": "/images/hero-portrait/03.jpg",
           "alt": "息を合わせて漕ぐ女子ダブルスカル",
           "position": "center 35%"
         },
         {
           "src": "/images/events/intercollege/02.jpg",
-          "portraitSrc": "/images/hero-portrait/04.jpg",
           "alt": "インカレのレースに挑む男子ダブルスカル",
           "position": "center 35%"
         },
         {
           "src": "/images/events/shinjin/06.jpg",
-          "portraitSrc": "/images/hero-portrait/05.jpg",
           "alt": "水面を進む女子シングルスカル",
           "position": "center 42%"
         },
         {
           "src": "/images/events/ichikawa-cup/09.jpg",
-          "portraitSrc": "/images/hero-portrait/06.jpg",
           "alt": "青空の下、江戸川を進むエイト艇",
           "position": "center 55%"
         },
         {
           "src": "/images/events/rikokei/06.jpg",
-          "portraitSrc": "/images/hero-portrait/07.jpg",
           "alt": "理工系レガッタで疾走するダブルスカル",
           "position": "center 40%"
         },
         {
           "src": "/images/events/intercollege/08.jpg",
-          "portraitSrc": "/images/hero-portrait/08.jpg",
           "alt": "インカレで単艇に挑む男子シングルスカル",
           "position": "center 45%"
         }

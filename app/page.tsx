@@ -22,11 +22,17 @@ export default function HomePage() {
       {/* ===== HERO ===== */}
       <HeroSlideshow
         slides={site.hero.slides}
-        className="relative flex flex-col overflow-hidden bg-ink text-white portrait:h-[min(100svh,177vw)] portrait:min-h-[580px] portrait:justify-end landscape:min-h-[100svh] landscape:justify-center"
+        className="relative flex flex-col overflow-hidden bg-[#140d11] text-white portrait:min-h-0 landscape:min-h-[100svh] landscape:justify-center landscape:bg-ink"
       >
-        {/* うっすら重ねる透かし（スマホ縦は拡張された水面の上に映えるバランス、横画面は左：部章／右下：1924） */}
+        {/* スマホ縦画面：タイトル背面の深い臙脂ラジアル光彩 */}
         <div
-          className="pointer-events-none absolute z-[5] select-none portrait:-left-6 portrait:bottom-10 portrait:sm:-left-4 portrait:sm:bottom-14 landscape:-left-12 landscape:top-1/2 landscape:-translate-y-1/2 sm:landscape:-left-4 lg:landscape:left-6"
+          className="pointer-events-none hidden absolute inset-x-0 bottom-0 top-[42%] portrait:block [background:radial-gradient(ellipse_at_25%_35%,rgba(122,35,50,0.34),transparent_68%)]"
+          aria-hidden
+        />
+
+        {/* うっすら重ねる透かし（スマホ縦はタイトル＆CTA背面に馴染ませ、横画面は左：部章／右下：1924） */}
+        <div
+          className="pointer-events-none absolute z-[5] select-none portrait:-left-6 portrait:bottom-2 portrait:sm:-left-4 landscape:-left-12 landscape:top-1/2 landscape:-translate-y-1/2 sm:landscape:-left-4 lg:landscape:left-6"
           aria-hidden
         >
           <Image
@@ -35,23 +41,23 @@ export default function HomePage() {
             width={420}
             height={420}
             priority
-            className="invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:h-44 portrait:w-44 portrait:opacity-[0.14] portrait:sm:h-64 portrait:sm:w-64 landscape:h-56 landscape:w-56 landscape:opacity-[0.12] lg:landscape:h-[380px] lg:landscape:w-[380px]"
+            className="invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:h-40 portrait:w-40 portrait:opacity-[0.11] portrait:sm:h-56 portrait:sm:w-56 landscape:h-56 landscape:w-56 landscape:opacity-[0.12] lg:landscape:h-[380px] lg:landscape:w-[380px]"
           />
         </div>
         <span
-          className="pointer-events-none absolute z-[5] select-none font-display font-semibold leading-none portrait:bottom-14 portrait:right-3 portrait:text-[17vw] portrait:text-white/[0.12] landscape:bottom-14 landscape:right-4 landscape:text-[16vw] landscape:text-white/[0.10] lg:landscape:right-10 lg:landscape:text-[14vw]"
+          className="pointer-events-none absolute z-[5] select-none font-display font-semibold leading-none portrait:bottom-3 portrait:right-3 portrait:text-[18vw] portrait:text-white/[0.08] landscape:bottom-14 landscape:right-4 landscape:text-[16vw] landscape:text-white/[0.10] lg:landscape:right-10 lg:landscape:text-[14vw]"
           aria-hidden
         >
           1924
         </span>
 
-        {/* テキスト＆CTAエリア（スマホ縦は拡張した水面の下部スペースに迫力よく配置し、全クルーを遮らない） */}
-        <Container className="pointer-events-none relative z-20 w-full portrait:pb-14 portrait:pt-28 portrait:sm:pb-20 portrait:sm:pt-36 landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
+        {/* テキスト＆CTAエリア（スマホ縦は写真下端のグラデーションから滑らかに接続し、無駄な余白を詰める） */}
+        <Container className="pointer-events-none relative z-20 w-full portrait:-mt-6 portrait:pb-5 portrait:pt-0 portrait:sm:-mt-8 portrait:sm:pb-8 landscape:pb-24 landscape:pt-24 lg:landscape:pb-32 lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-12 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[10px] portrait:sm:text-xs landscape:text-xs md:text-sm">
               {years} YEARS OF ROWING
             </p>
-            <h1 className="impact-title font-impact font-extrabold leading-[1.1] tracking-[0.12em] whitespace-nowrap portrait:mt-1.5 portrait:text-[2.35rem] portrait:sm:mt-3 portrait:sm:text-[3.5rem] landscape:mt-4 landscape:text-[clamp(2.35rem,7vw,4.75rem)] [@media(orientation:landscape)_and_(max-height:520px)]:mt-2 [@media(orientation:landscape)_and_(max-height:520px)]:text-[2.4rem]">
+            <h1 className="impact-title font-impact font-extrabold leading-[1.1] tracking-[0.12em] whitespace-nowrap portrait:mt-1 portrait:text-[2.25rem] portrait:sm:mt-2.5 portrait:sm:text-[3.3rem] landscape:mt-4 landscape:text-[clamp(2.35rem,7vw,4.75rem)] [@media(orientation:landscape)_and_(max-height:520px)]:mt-2 [@media(orientation:landscape)_and_(max-height:520px)]:text-[2.4rem]">
               {site.hero.catchcopy.map((line, lineIdx) => (
                 <span key={line} className="block">
                   {[...line].map((char, charIdx) => (
@@ -68,16 +74,16 @@ export default function HomePage() {
             </h1>
             <div
               aria-hidden
-              className="flex animate-[fadeIn_0.65s_ease_both] items-center gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] [animation-delay:360ms] portrait:mt-2 portrait:sm:mt-3.5 landscape:mt-4 [@media(orientation:landscape)_and_(max-height:520px)]:mt-2.5"
+              className="flex animate-[fadeIn_0.65s_ease_both] items-center gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] [animation-delay:360ms] portrait:mt-1.5 portrait:sm:mt-3 landscape:mt-4 [@media(orientation:landscape)_and_(max-height:520px)]:mt-2.5"
             >
               <span className="h-[2px] w-14 bg-gradient-to-r from-[#d43c57] to-gold sm:w-28" />
               <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
               <span className="h-px w-10 bg-white/60 sm:w-20" />
             </div>
-            <p className="animate-[fadeIn_0.7s_ease_both] font-display tracking-[0.14em] text-white/95 [animation-delay:420ms] [text-shadow:0_2px_12px_rgba(0,0,0,0.8)] portrait:mt-2 portrait:text-[11px] portrait:sm:mt-4 portrait:sm:text-sm landscape:mt-5 md:text-lg [@media(orientation:landscape)_and_(max-height:520px)]:mt-3 [@media(orientation:landscape)_and_(max-height:520px)]:text-xs">
+            <p className="animate-[fadeIn_0.7s_ease_both] font-display tracking-[0.14em] text-white/90 [animation-delay:420ms] [text-shadow:0_2px_12px_rgba(0,0,0,0.8)] portrait:mt-1.5 portrait:text-[11px] portrait:sm:mt-3 portrait:sm:text-sm landscape:mt-5 md:text-lg [@media(orientation:landscape)_and_(max-height:520px)]:mt-3 [@media(orientation:landscape)_and_(max-height:520px)]:text-xs">
               {site.hero.sub}
             </p>
-            <div className="pointer-events-auto relative z-20 animate-[fadeIn_0.7s_ease_both] [animation-delay:500ms] portrait:mt-4 portrait:inline-grid portrait:grid-cols-2 portrait:gap-2.5 portrait:sm:mt-6 portrait:sm:flex portrait:sm:gap-3 landscape:mt-8 landscape:flex landscape:flex-row landscape:gap-3 lg:landscape:mt-10 [@media(orientation:landscape)_and_(max-height:520px)]:mt-5">
+            <div className="pointer-events-auto relative z-20 animate-[fadeIn_0.7s_ease_both] [animation-delay:500ms] portrait:mt-3.5 portrait:grid portrait:grid-cols-2 portrait:gap-2.5 portrait:sm:mt-5 portrait:sm:inline-flex portrait:sm:gap-3 landscape:mt-8 landscape:flex landscape:flex-row landscape:gap-3 lg:landscape:mt-10 [@media(orientation:landscape)_and_(max-height:520px)]:mt-5">
               <ButtonLink href="/recruit" size="hero">
                 見学・入部について
               </ButtonLink>
@@ -85,7 +91,7 @@ export default function HomePage() {
                 href="/about"
                 size="hero"
                 variant="outlineWhite"
-                className="border-white/80 bg-black/25 backdrop-blur-sm"
+                className="border-white/75 bg-white/10 backdrop-blur-sm"
               >
                 部について知る
               </ButtonLink>
@@ -101,25 +107,46 @@ export default function HomePage() {
           SCROLL
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
         </a>
-        <Wave className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 opacity-35 sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
-        <Wave className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-6 sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
+        <Wave className="pointer-events-none hidden absolute inset-x-0 bottom-0 z-10 h-10 opacity-35 landscape:block sm:h-14 md:h-20 [@media(orientation:landscape)_and_(max-height:520px)]:h-8" slow />
+        <Wave className="pointer-events-none hidden absolute inset-x-0 -bottom-px z-10 h-8 landscape:block sm:h-12 md:h-16 [@media(orientation:landscape)_and_(max-height:520px)]:h-6" />
       </HeroSlideshow>
 
-      {/* ===== STATS ===== */}
-      <section id="stats" className="relative bg-white">
-        <Container>
-          <dl className="grid grid-cols-2 gap-y-8 py-12 md:grid-cols-4 md:divide-x md:divide-black/5 md:py-16">
+      {/* ===== STATS（スマホ縦はヒーロー直下へ上に詰め、深い臙脂→白の滑らかなグラデーションでシームレス接続） ===== */}
+      <section
+        id="stats"
+        className="relative bg-white portrait:bg-[linear-gradient(to_bottom,#140d11_0%,#2d121b_18%,#5a2130_36%,#dfd3d7_64%,#f8f6f7_84%,#f8f9fa_100%)]"
+      >
+        <Container className="portrait:pb-6 portrait:pt-3 portrait:sm:pb-10 portrait:sm:pt-5">
+          <dl className="grid grid-cols-2 portrait:overflow-hidden portrait:rounded-2xl portrait:bg-white/92 portrait:shadow-[0_14px_38px_rgba(20,13,17,0.22)] portrait:ring-1 portrait:ring-white/80 portrait:backdrop-blur-md landscape:gap-y-8 landscape:py-12 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-black/5 md:landscape:py-16">
             {[
               { label: "創部", value: <CountUp to={site.founded} format={false} />, unit: "年" },
               { label: "歴史", value: <CountUp to={years} />, unit: "年目" },
               { label: "部員数", value: <CountUp to={clubProfile.members} />, unit: "名" },
               { label: "インカレ 男子シングルスカル", value: "準優勝", unit: "2025" },
             ].map((s, i) => (
-              <Reveal key={s.label} delay={i * 100} className="text-center">
-                <dt className="text-xs text-nezumi md:text-sm">{s.label}</dt>
-                <dd className="mt-2 flex items-baseline justify-center gap-1">
-                  <span className="font-display text-4xl font-semibold text-enji md:text-5xl">{s.value}</span>
-                  <span className="text-xs text-nezumi-dark md:text-sm">{s.unit}</span>
+              <Reveal
+                key={s.label}
+                delay={i * 100}
+                className={`text-center portrait:px-3 portrait:py-4 portrait:sm:py-6 ${
+                  i === 0
+                    ? "portrait:border-b portrait:border-r portrait:border-enji/10"
+                    : i === 1
+                      ? "portrait:border-b portrait:border-enji/10"
+                      : i === 2
+                        ? "portrait:border-r portrait:border-enji/10"
+                        : ""
+                }`}
+              >
+                <dt className="text-[11px] font-medium text-nezumi-dark portrait:sm:text-xs landscape:text-xs md:text-sm">
+                  {s.label}
+                </dt>
+                <dd className="mt-1.5 flex items-baseline justify-center gap-1 landscape:mt-2">
+                  <span className="font-display text-[2rem] font-semibold leading-none text-enji portrait:sm:text-4xl landscape:text-4xl md:text-5xl">
+                    {s.value}
+                  </span>
+                  <span className="text-[11px] font-medium text-nezumi-dark landscape:text-xs md:text-sm">
+                    {s.unit}
+                  </span>
                 </dd>
               </Reveal>
             ))}

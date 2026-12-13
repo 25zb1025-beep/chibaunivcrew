@@ -164,8 +164,6 @@ export type FAQ = { q: string; a: string };
 
 export type HeroSlide = {
   src: string;
-  /** スマホ縦画面用の9:16縦長拡張画像（未指定時は src にフォールバック） */
-  portraitSrc?: string;
   alt: string;
   position?: string;
 };
