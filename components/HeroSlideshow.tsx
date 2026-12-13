@@ -24,6 +24,10 @@ type Props = {
   slides: HeroSlide[];
   /** 切り替え間隔（ミリ秒） */
   intervalMs?: number;
+  /** 開くたびにランダムな写真・順番へシャッフルする */
+  randomize?: boolean;
+  /** ランダム選出時に表示する枚数上限 */
+  displayCount?: number;
   /** ヒーローセクションのクラス名 */
   className?: string;
   /** ヒーロー前面に重ねるコンテンツ */
@@ -31,6 +35,21 @@ type Props = {
 };
 
 const SWIPE_THRESHOLD_PX = 40;
+const LAST_HERO_KEY = "chiba_rowing_last_hero_src";
+
+function shuffleSlides(list: HeroSlide[], avoidFirstSrc?: string | null): HeroSlide[] {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  // 直前に最初に表示した写真とは必ず別の1枚目になるように調整
+  if (avoidFirstSrc && arr.length > 1 && arr[0].src === avoidFirstSrc) {
+    const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+    [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+  }
+  return arr;
+}
 
 const portraitPhotoMask = {
   maskImage:
@@ -49,7 +68,18 @@ const portraitPhotoMask = {
  *     枠なしの4指標を背景と一体に美しく配置します。
  * - PC・横画面：画面いっぱいに広がるダイナミックなフルブリード＋緩やかな拡大演出。
  */
-export default function HeroSlideshow({ slides, intervalMs = 5500, className, children }: Props) {
+export default function HeroSlideshow({
+  slides,
+  intervalMs = 5500,
+  randomize = false,
+  displayCount,
+  className,
+  children,
+}: Props) {
+  const [visibleSlides, setVisibleSlides] = useState<HeroSlide[]>(() =>
+    displayCount ? slides.slice(0, displayCount) : slides,
+  );
+  const [ready, setReady] = useState(!randomize);
   const [active, setActive] = useState(0);
   const [manualFade, setManualFade] = useState(false);
   const [timerSeed, setTimerSeed] = useState(0);
@@ -58,7 +88,34 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const mouseStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  const count = slides.length;
+  // 開くたびに漕艇写真プールからランダム選出＆ランダム順でセット（直前と1枚目が重複しない）
+  useEffect(() => {
+    if (!randomize || slides.length === 0) {
+      setVisibleSlides(displayCount ? slides.slice(0, displayCount) : slides);
+      setReady(true);
+      return;
+    }
+    let lastSrc: string | null = null;
+    try {
+      lastSrc = window.sessionStorage.getItem(LAST_HERO_KEY);
+    } catch {
+      // sessionStorage 不可時は無視
+    }
+    const shuffled = shuffleSlides(slides, lastSrc);
+    const picked = displayCount && displayCount > 0 ? shuffled.slice(0, displayCount) : shuffled;
+    if (picked[0]?.src) {
+      try {
+        window.sessionStorage.setItem(LAST_HERO_KEY, picked[0].src);
+      } catch {
+        // ignore
+      }
+    }
+    setVisibleSlides(picked);
+    setActive(0);
+    setReady(true);
+  }, [randomize, slides, displayCount]);
+
+  const count = visibleSlides.length;
 
   const goTo = useCallback(
     (index: number) => {
@@ -164,10 +221,13 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
       {/* ===== スマホ縦画面：シームレス一体型フォト背景（元写真そのまま＋上下の極薄自然な連続背景） ===== */}
       {count > 0 && (
         <div
-          className="pointer-events-none hidden absolute inset-0 overflow-hidden portrait:block"
+          className={cn(
+            "pointer-events-none hidden absolute inset-0 overflow-hidden transition-opacity duration-300 portrait:block",
+            ready ? "opacity-100" : "opacity-0",
+          )}
           aria-hidden="true"
         >
-          {slides.map((slide, idx) => {
+          {visibleSlides.map((slide, idx) => {
             const isCurrent = idx === active;
             return (
               <div
@@ -238,10 +298,13 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
       {/* ===== 横長画面（PC・スマホ横）：フルブリード背景スライドレイヤー ===== */}
       {count > 0 && (
         <div
-          className="pointer-events-none hidden absolute inset-0 overflow-hidden landscape:block"
+          className={cn(
+            "pointer-events-none hidden absolute inset-0 overflow-hidden transition-opacity duration-300 landscape:block",
+            ready ? "opacity-100" : "opacity-0",
+          )}
           aria-hidden="true"
         >
-          {slides.map((slide, idx) => {
+          {visibleSlides.map((slide, idx) => {
             const isCurrent = idx === active;
             return (
               <div
@@ -310,7 +373,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
           role="tablist"
           aria-label="背景スライドの切り替え"
         >
-          {slides.map((slide, idx) => {
+          {visibleSlides.map((slide, idx) => {
             const isCurrent = idx === active;
             return (
               <button

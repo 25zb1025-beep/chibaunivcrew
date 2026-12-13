@@ -41,7 +41,7 @@ function seasonHasHighlight(season: SeasonResults): boolean {
   return season.competitions.some((c) => c.entries?.some((e) => e.highlight));
 }
 
-/** 年度別タブ＋過去戦績の段階的アーカイブ（年代 → 年）で大会結果を切り替える */
+/** 年度別タブ＋過去戦績の段階的アーカイブ（横棒区切り＋影ボタン演出・選択した年代以外を畳んで真下に年選択＆結果を表示） */
 export default function ResultsTabs({
   seasons,
   archiveSeasons = [],
@@ -55,7 +55,6 @@ export default function ResultsTabs({
   const [selectedArchiveYear, setSelectedArchiveYear] = useState<number | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const archivePanelRef = useRef<HTMLDivElement | null>(null);
-  const resultsBodyRef = useRef<HTMLDivElement | null>(null);
 
   const decades = useMemo(() => groupArchiveByDecade(archiveSeasons), [archiveSeasons]);
 
@@ -108,24 +107,16 @@ export default function ResultsTabs({
     setArchiveOpen((prev) => !prev);
   };
 
+  /** 年代を選ぶと他の年代は消え、その年代の最新年を即選択して真下に年選択＋戦績を表示する */
   const handleSelectDecade = (decade: DecadeGroup) => {
-    if (selectedDecadeId === decade.id) {
-      setSelectedDecadeId(null);
-      setSelectedArchiveYear(null);
-      return;
-    }
     setSelectedDecadeId(decade.id);
-    // 選んだ年代の最新の年を自動で選ばず、まず年の一覧から選んでもらう（直前に同じ年代の年が選ばれていなければリセット）
-    setSelectedArchiveYear((prev) =>
-      prev !== null && decade.seasons.some((s) => s.year === prev) ? prev : null,
-    );
+    setSelectedArchiveYear(decade.seasons[0]?.year ?? null);
   };
 
-  const handleSelectArchiveYear = (year: number) => {
-    setSelectedArchiveYear(year);
-    window.requestAnimationFrame(() => {
-      resultsBodyRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
+  /** 年代一覧へ戻す */
+  const handleResetDecade = () => {
+    setSelectedDecadeId(null);
+    setSelectedArchiveYear(null);
   };
 
   const earliestYear = archiveSeasons.length > 0 ? Math.min(...archiveSeasons.map((s) => s.year)) : null;
@@ -196,15 +187,15 @@ export default function ResultsTabs({
         )}
       </div>
 
-      {/* ===== 過去の戦績アーカイブ（年代 → 年 の2段階バナー絞り込み） ===== */}
+      {/* ===== 過去の戦績アーカイブ（横棒区切り＋影でボタン感を演出・選択年代以外は折りたたむ） ===== */}
       <div id="archive" ref={archivePanelRef} className="scroll-mt-36">
         {archiveOpen && decades.length > 0 && (
           <div
             id="archive-selector-panel"
-            className="mt-6 animate-[fadeIn_0.35s_ease] overflow-hidden rounded-3xl border border-enji/20 bg-white p-5 shadow-sm sm:p-7 dark:border-white/12"
+            className="mt-8 animate-[fadeIn_0.3s_ease] border-t-2 border-enji/45 pt-5 dark:border-enji/60"
           >
             {/* ヘッダー */}
-            <div className="flex flex-col gap-3 border-b border-black/6 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-b border-black/12 pb-4 sm:flex-row sm:items-end sm:justify-between dark:border-white/12">
               <div>
                 <p className="inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-[0.25em] text-enji">
                   <Archive className="h-3.5 w-3.5" aria-hidden />
@@ -213,152 +204,139 @@ export default function ResultsTabs({
                 <h3 className="mt-1 font-serif text-lg font-bold text-ink sm:text-xl">
                   過去の試合実績（{earliestYear}年〜{latestArchiveYear}年・全{archiveSeasons.length}年分）
                 </h3>
-                <p className="mt-0.5 text-xs text-nezumi-dark">
-                  ① 年代を選び、② 表示された西暦をクリックすると、その年の大会結果をご覧いただけます。
-                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setArchiveOpen(false)}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border border-black/12 bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition hover:border-enji hover:text-enji sm:self-center"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start border-b-2 border-black/20 bg-white/75 px-3.5 py-2 text-xs font-bold text-ink shadow-[0_6px_14px_-10px_rgba(31,41,55,0.45)] transition hover:-translate-y-0.5 hover:border-enji hover:text-enji hover:shadow-[0_8px_18px_-10px_rgba(122,35,50,0.45)] sm:self-auto dark:border-white/25 dark:bg-[#222632] dark:text-[#f2ede5]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden />
                 最新の戦績（2022〜2026）へ戻る
               </button>
             </div>
 
-            {/* STEP 1: 年代バナー */}
-            <div className="mt-5">
-              <p className="mb-2.5 flex items-center gap-2 text-xs font-bold tracking-wider text-nezumi-dark">
-                <span className="inline-grid h-5 w-5 place-items-center rounded-full bg-enji font-display text-[11px] text-white">
-                  1
-                </span>
-                年代を選択
-              </p>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                {decades.map((d) => {
-                  const isDecadeActive = selectedDecadeId === d.id;
-                  return (
+            {/* STEP 1: 年代を選択（未選択時＝全年代を横棒＋影で表示／選択済＝選んだ年代のみ残し他を非表示） */}
+            {!selectedDecade ? (
+              <div className="mt-5">
+                <p className="mb-3 flex items-center gap-2 text-xs font-bold tracking-wider text-nezumi-dark">
+                  <span className="inline-grid h-5 w-5 place-items-center bg-enji font-display text-[11px] text-white">
+                    1
+                  </span>
+                  年代を選択してください
+                </p>
+
+                <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                  {decades.map((d) => (
                     <button
                       key={d.id}
                       type="button"
                       onClick={() => handleSelectDecade(d)}
-                      aria-expanded={isDecadeActive}
-                      className={cn(
-                        "group relative flex cursor-pointer flex-col items-start justify-between rounded-2xl border p-3.5 text-left transition-all active:scale-[0.98] sm:p-4",
-                        isDecadeActive
-                          ? "border-enji bg-enji text-white shadow-md shadow-enji/25"
-                          : "border-black/8 bg-paper/70 text-ink hover:border-enji/45 hover:bg-enji-light/40 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-enji/60",
-                      )}
+                      className="group flex w-full cursor-pointer items-center justify-between gap-3 border-b-2 border-black/14 bg-[#fdfbf7]/80 px-4 py-3.5 text-left shadow-[0_6px_14px_-11px_rgba(31,41,55,0.42)] transition-all duration-200 hover:-translate-y-0.5 hover:border-enji hover:bg-white hover:shadow-[0_10px_20px_-11px_rgba(122,35,50,0.45)] active:translate-y-0 dark:border-white/15 dark:bg-[#1e222d]/85 dark:shadow-[0_6px_16px_-10px_rgba(0,0,0,0.85)] dark:hover:border-enji dark:hover:bg-[#252a38]"
                     >
-                      <div className="flex w-full items-center justify-between gap-1.5">
-                        <span className="whitespace-nowrap font-display text-[15px] font-bold tracking-wide sm:text-lg">
-                          {d.label}
-                        </span>
-                        <ChevronDown
-                          className={cn(
-                            "h-4 w-4 shrink-0 transition-transform duration-200",
-                            isDecadeActive ? "rotate-180 text-white" : "text-nezumi group-hover:text-enji",
-                          )}
-                          aria-hidden
-                        />
+                      <div className="min-w-0">
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="whitespace-nowrap font-display text-base font-bold tracking-wide text-ink group-hover:text-enji sm:text-lg">
+                            {d.label}
+                          </span>
+                          <span className="text-[11px] font-bold text-enji/85">
+                            {d.seasons.length}年分
+                          </span>
+                        </div>
+                        <p className="mt-0.5 truncate text-xs text-nezumi-dark">{d.eraTag}</p>
                       </div>
-                      <span
-                        className={cn(
-                          "mt-1 line-clamp-1 text-[11px]",
-                          isDecadeActive ? "text-white/85" : "text-nezumi-dark",
-                        )}
-                      >
-                        {d.eraTag}
-                      </span>
-                      <span
-                        className={cn(
-                          "mt-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold",
-                          isDecadeActive
-                            ? "bg-white/20 text-white"
-                            : "bg-white/85 text-enji dark:bg-black/25",
-                        )}
-                      >
-                        {d.seasons.length}年分の記録
-                      </span>
+                      <ChevronDown
+                        className="h-4 w-4 shrink-0 text-nezumi transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-enji"
+                        aria-hidden
+                      />
                     </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* STEP 2: 選択した年代の中の具体的な年バナー */}
-            {selectedDecade && (
-              <div className="mt-5 animate-[fadeIn_0.25s_ease] rounded-2xl border border-enji/20 bg-paper/80 p-4 sm:p-5 dark:bg-white/[0.04]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-ink">
-                    <span className="inline-grid h-5 w-5 place-items-center rounded-full bg-enji font-display text-[11px] text-white">
-                      2
-                    </span>
-                    <span>
-                      {selectedDecade.label}の記録（{selectedDecade.seasons.length}年分）— 年を選択
-                    </span>
-                  </p>
-                  <span className="text-[11px] text-nezumi">
-                    ★＝入賞・優勝・準決勝進出などの記録あり
-                  </span>
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {selectedDecade.seasons.map((s) => {
-                    const isYearSelected = selectedArchiveYear === s.year;
-                    const hasStar = seasonHasHighlight(s);
-                    return (
-                      <button
-                        key={s.year}
-                        type="button"
-                        onClick={() => handleSelectArchiveYear(s.year)}
-                        aria-pressed={isYearSelected}
-                        className={cn(
-                          "inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 font-display text-sm font-bold tracking-wider transition-all active:scale-95 sm:px-4 sm:py-2.5 sm:text-base",
-                          isYearSelected
-                            ? "border-enji bg-enji text-white shadow-md shadow-enji/25"
-                            : "border-black/10 bg-white text-ink hover:border-enji hover:text-enji dark:border-white/12 dark:bg-[#222632]",
-                        )}
-                      >
-                        <span>
-                          {s.year}
-                          <span className="ml-0.5 font-sans text-xs font-medium">年</span>
-                        </span>
-                        {hasStar && (
-                          <Star
-                            className={cn(
-                              "h-3 w-3 fill-current",
-                              isYearSelected ? "text-[#ffe6a8]" : "text-enji",
-                            )}
-                            aria-hidden
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
-            )}
+            ) : (
+              /* 年代選択後：他の年代は消え、選んだ年代の四角タグ＋真下に「年を選択」が直結 */
+              <div className="mt-5 animate-[fadeIn_0.25s_ease]">
+                {/* 選択中年代の四角タグ（他の年代は非表示） */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-enji bg-enji px-4 py-3.5 text-white shadow-[0_10px_22px_-12px_rgba(122,35,50,0.65)] sm:px-5">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-display text-lg font-bold tracking-wide sm:text-xl">
+                      {selectedDecade.label}
+                    </span>
+                    <span className="text-xs text-white/85">{selectedDecade.eraTag}</span>
+                    <span className="border-b border-white/40 pb-0.5 text-[11px] font-bold text-white/95">
+                      全{selectedDecade.seasons.length}年分
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleResetDecade}
+                    className="inline-flex cursor-pointer items-center gap-1.5 border-b border-white/65 px-2 py-1 text-xs font-bold text-white transition hover:border-white hover:bg-white/12"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+                    他の年代を選ぶ
+                  </button>
+                </div>
 
-            {/* まだ年が選択されていない時のガイド */}
-            {!activeArchiveSeason && (
-              <p className="mt-4 text-center text-xs text-nezumi">
-                {selectedDecade
-                  ? `上の「${selectedDecade.label}」からご覧になりたい年をクリックすると、下に戦績が表示されます。`
-                  : "まずは上の年代バナー（例：1970年代・1990年代など）をクリックして絞り込んでください。"}
-              </p>
+                {/* 真下に直結する STEP 2: 年を選択（横棒区切り＋影ボタン） */}
+                <div className="border-b border-black/12 bg-[#fdfbf7]/75 px-3.5 py-4 shadow-[0_8px_20px_-14px_rgba(31,41,55,0.28)] sm:px-5 dark:border-white/12 dark:bg-[#1b1f2a]/85">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
+                    <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-ink">
+                      <span className="inline-grid h-5 w-5 place-items-center bg-enji font-display text-[11px] text-white">
+                        2
+                      </span>
+                      年を選択
+                    </p>
+                    <span className="text-[11px] text-nezumi">
+                      ★＝入賞・優勝・準決勝進出などの記録あり
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-x-3 gap-y-2.5 border-t border-black/10 pt-3 dark:border-white/10">
+                    {selectedDecade.seasons.map((s) => {
+                      const isYearSelected = selectedArchiveYear === s.year;
+                      const hasStar = seasonHasHighlight(s);
+                      return (
+                        <button
+                          key={s.year}
+                          type="button"
+                          onClick={() => setSelectedArchiveYear(s.year)}
+                          aria-pressed={isYearSelected}
+                          className={cn(
+                            "inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 font-display text-sm font-bold tracking-wider transition-all duration-200 active:translate-y-0 sm:px-5 sm:py-2.5 sm:text-base",
+                            isYearSelected
+                              ? "border-b-[3px] border-enji bg-white text-enji shadow-[0_8px_18px_-8px_rgba(122,35,50,0.48)] dark:bg-[#262b38] dark:text-[#f092a3]"
+                              : "border-b-2 border-black/15 bg-paper/70 text-ink shadow-[0_5px_12px_-9px_rgba(31,41,55,0.4)] hover:-translate-y-0.5 hover:border-enji hover:bg-white hover:text-enji hover:shadow-[0_8px_16px_-9px_rgba(122,35,50,0.38)] dark:border-white/18 dark:bg-[#222632]/70 dark:text-[#f2ede5] dark:hover:border-enji dark:hover:bg-[#282d3c]",
+                          )}
+                        >
+                          <span>
+                            {s.year}
+                            <span className="ml-0.5 font-sans text-xs font-medium">年</span>
+                          </span>
+                          {hasStar && (
+                            <Star
+                              className={cn(
+                                "h-3 w-3 fill-current",
+                                isYearSelected ? "text-enji dark:text-[#f092a3]" : "text-enji/70",
+                              )}
+                              aria-hidden
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         )}
       </div>
 
-      {/* ===== 選択中の年度の大会結果 ===== */}
-      <div ref={resultsBodyRef} className="scroll-mt-32">
+      {/* ===== 選択中の年度の大会結果（年代選択直後からすぐ下に表示） ===== */}
+      <div className="scroll-mt-32">
         {isViewingArchiveYear && activeArchiveSeason && (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-enji/20 bg-enji-light/55 px-5 py-3.5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b-2 border-enji/35 pb-3">
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <span className="rounded-full bg-enji px-2.5 py-0.5 font-display text-[11px] font-bold tracking-wider text-white">
+              <span className="bg-enji px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-white">
                 ARCHIVE
               </span>
               <p className="font-serif text-lg font-bold text-ink sm:text-xl">
@@ -384,14 +362,14 @@ export default function ResultsTabs({
             role="tabpanel"
             id={`panel-${currentSeason.year}`}
             aria-labelledby={!isViewingArchiveYear ? `tab-${currentSeason.year}` : undefined}
-            className={cn("grid animate-[fadeIn_0.45s_ease] gap-6", isViewingArchiveYear ? "mt-5" : "mt-8")}
+            className={cn("grid animate-[fadeIn_0.4s_ease] gap-6", isViewingArchiveYear ? "mt-5" : "mt-8")}
           >
             {currentSeason.competitions.map((c, compIdx) => (
               <article
                 key={`${currentSeason.year}-${c.name}-${compIdx}`}
                 className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_20px_rgba(31,41,55,0.06)] ring-1 ring-black/5"
               >
-                <header className="flex flex-col gap-2 border-b border-black/5 bg-gradient-to-r from-paper to-white px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+                <header className="flex flex-col gap-2 border-b border-black/5 bg-gradient-to-r from-paper to-white px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6 dark:from-[#1e222d] dark:to-[#242936]">
                   <h3 className="flex items-start gap-3 font-bold leading-snug text-ink md:text-lg">
                     <span className="mt-1.5 h-4 w-1 shrink-0 rounded-full bg-enji" aria-hidden />
                     {c.name}

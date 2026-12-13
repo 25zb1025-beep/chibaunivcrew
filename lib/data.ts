@@ -276,6 +276,50 @@ export const recruitNav = { href: "/recruit", label: "入部・見学" } as cons
 
 export const newsCategories: NewsCategory[] = ["大会", "新歓", "活動報告", "ご支援"];
 
+/**
+ * トップページのヒーロー背景用：ボートを漕いでいるシーンのみを厳選した高解像度横長プール。
+ * ページを開くたびにランダムに選出・シャッフル表示されます。
+ */
+const curatedRowingHeroPhotos: HeroSlide[] = [
+  { src: "/images/events/intercollege/01.jpg", alt: "インカレで力漕する男子クォドルプル", position: "center 45%" },
+  { src: "/images/events/intercollege/02.jpg", alt: "インカレのレースに挑む男子ダブルスカル", position: "center 35%" },
+  { src: "/images/events/intercollege/03.jpg", alt: "水面を突き進む男子ダブルスカル", position: "center 40%" },
+  { src: "/images/events/intercollege/07.jpg", alt: "戸田で力漕するエイトクルー", position: "center 42%" },
+  { src: "/images/events/intercollege/08.jpg", alt: "インカレで単艇に挑む男子シングルスカル", position: "center 45%" },
+  { src: "/images/events/shinjin/02.jpg", alt: "東日本新人で息を合わせる男子クォドルプル", position: "center 40%" },
+  { src: "/images/events/shinjin/04.jpg", alt: "水上を滑る男子ダブルスカル", position: "center 40%" },
+  { src: "/images/events/shinjin/05.jpg", alt: "水しぶきを上げて漕ぐ男子シングルスカル", position: "center 35%" },
+  { src: "/images/events/shinjin/06.jpg", alt: "水面を進む女子シングルスカル", position: "center 42%" },
+  { src: "/images/events/ohanami/01.jpg", alt: "お花見レガッタで競り合う男子ダブルスカル", position: "center 42%" },
+  { src: "/images/events/ohanami/02.jpg", alt: "息を合わせて漕ぐ女子ダブルスカル", position: "center 35%" },
+  { src: "/images/events/ohanami/03.jpg", alt: "力強いストロークで進む男子ダブルスカル", position: "center 38%" },
+  { src: "/images/events/ohanami/04.jpg", alt: "朝の水面を進むクォドルプル", position: "center 48%" },
+  { src: "/images/events/rikokei/01.jpg", alt: "理工系レガッタで力漕する女子ダブルスカル", position: "center 42%" },
+  { src: "/images/events/rikokei/02.jpg", alt: "理工系レガッタで挑む男子舵手付きフォア", position: "center 45%" },
+  { src: "/images/events/rikokei/03.jpg", alt: "レース水面を駆け抜ける男子フォア", position: "center 42%" },
+  { src: "/images/events/rikokei/06.jpg", alt: "理工系レガッタで疾走するダブルスカル", position: "center 40%" },
+  { src: "/images/events/rikokei/07.jpg", alt: "戸田ボートコースを漕ぐシングルスカル", position: "center 48%" },
+  { src: "/images/events/ichikawa-cup/06.jpg", alt: "江戸川で息を合わせるエイトクルー", position: "center 38%" },
+  { src: "/images/events/ichikawa-cup/09.jpg", alt: "青空の下、江戸川を進むエイト艇", position: "center 55%" },
+  { src: "/images/events/toda-sprint/03.jpg", alt: "陽光を浴びて漕ぐ男子クォドルプル", position: "center 45%" },
+  { src: "/images/events/toda-sprint/07.jpg", alt: "青い水面を進むダブルスカル", position: "center 45%" },
+  { src: "/images/events/toda-sprint/08.jpg", alt: "冬の戸田を力漕するシングルスカル", position: "center 45%" },
+  { src: "/images/events/toda-sprint/09.jpg", alt: "澄み渡る空の下、コースを進むシングルスカル", position: "center 48%" },
+  { src: "/images/events/hatsukogi/03.jpg", alt: "新年の江戸川を漕ぎ出すエイト艇", position: "center 45%" },
+  { src: "/images/events/event-2-mxlo40zz-pe1l.jpg", alt: "緑の河川敷を背に江戸川を進むエイト艇", position: "center 48%" },
+];
+
+export const heroRowingPool: HeroSlide[] = (() => {
+  const seen = new Set<string>();
+  const merged: HeroSlide[] = [];
+  for (const s of [...site.hero.slides, ...curatedRowingHeroPhotos]) {
+    if (!s.src || seen.has(s.src)) continue;
+    seen.add(s.src);
+    merged.push(s);
+  }
+  return merged;
+})();
+
 /* ---------- ヘルパー ---------- */
 
 export function getSortedNews(): NewsArticle[] {

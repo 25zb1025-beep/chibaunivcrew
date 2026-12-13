@@ -1,38 +1,159 @@
 import type { Metadata } from "next";
-import HighlightCard from "@/components/HighlightCard";
+import { CalendarDays, MapPin, Star } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ResultsTabs from "@/components/ResultsTabs";
 import { RecruitCta } from "@/components/Blocks";
 import { Container, SectionHeading } from "@/components/ui";
-import { archiveResults, highlights, seasonResults } from "@/lib/data";
+import { archiveResults, seasonResults, type Competition, type SeasonResults } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "戦績",
-  description: "千葉大学体育会漕艇部の主な実績と年度別の大会結果。",
+  description: "千葉大学体育会漕艇部の最新のレース結果と年度別の大会結果・歴史戦績アーカイブ。",
 };
 
+/** 大会日付文字列（例: "10/23〜10/25", "11月22日"）から比較用の月日スコアを算出 */
+function parseMonthDayScore(dateStr?: string): number {
+  if (!dateStr) return -1;
+  const match = dateStr.match(/(\d{1,2})\s*[/月]\s*(\d{1,2})?/);
+  if (!match) return -1;
+  const month = Number(match[1]);
+  const day = match[2] ? Number(match[2]) : 1;
+  if (!Number.isFinite(month)) return -1;
+  return month * 100 + (Number.isFinite(day) ? day : 1);
+}
+
+/** 最新シーズンの中で最も新しいレース結果（結果行を持つ最新大会、なければ最新大会）を取得 */
+function getLatestRaceResult(seasons: SeasonResults[]): { year: number; competition: Competition } | null {
+  const sortedSeasons = [...seasons].sort((a, b) => b.year - a.year);
+  for (const season of sortedSeasons) {
+    if (!season.competitions || season.competitions.length === 0) continue;
+    const withEntries = season.competitions
+      .map((c, idx) => ({ c, idx, score: parseMonthDayScore(c.date) }))
+      .filter((x) => x.c.entries && x.c.entries.length > 0);
+    const pool =
+      withEntries.length > 0
+        ? withEntries
+        : season.competitions.map((c, idx) => ({ c, idx, score: parseMonthDayScore(c.date) }));
+    pool.sort((a, b) => (b.score !== a.score ? b.score - a.score : b.idx - a.idx));
+    return { year: season.year, competition: pool[0].c };
+  }
+  return null;
+}
+
 export default function ResultsPage() {
+  const latest = getLatestRaceResult(seasonResults);
+
   return (
     <>
-      <PageHero en="RESULTS" ja="戦績" lead="インカレ準優勝をはじめ、全国・東日本の舞台で挑戦を続けています。" crumbs={[{ label: "戦績" }]} />
+      <PageHero en="RESULTS" ja="戦績" lead="最新のレース結果から、100年余の歴代大会記録まで掲載しています。" crumbs={[{ label: "戦績" }]} />
 
-      <section id="highlights" className="scroll-mt-20 py-20 md:py-24">
-        <Container>
-          <Reveal>
-            <SectionHeading en="HIGHLIGHTS" ja="主な実績" />
-          </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {highlights.map((h, i) => (
-              <Reveal key={`${h.year}-${h.competition}-${h.event}`} delay={(i % 3) * 80}>
-                <HighlightCard item={h} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* ===== 1. 最新のレース結果 ===== */}
+      {latest && (
+        <section id="latest-result" className="scroll-mt-20 py-16 md:py-20">
+          <Container className="max-w-5xl">
+            <Reveal>
+              <SectionHeading en="LATEST RESULT" ja="最新のレース結果" />
+            </Reveal>
 
-      <section id="results-list" className="scroll-mt-20 bg-paper py-20 md:py-24">
+            <Reveal delay={80} className="mt-8">
+              <article className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(31,41,55,0.08)] ring-1 ring-enji/20">
+                <header className="flex flex-col gap-2.5 border-b border-black/5 bg-gradient-to-r from-enji-light/65 via-paper/70 to-white px-5 py-5 md:flex-row md:items-center md:justify-between md:px-7 dark:from-enji/25 dark:via-[#1e222d] dark:to-[#242936]">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center rounded-sm bg-enji px-2 py-0.5 font-display text-[11px] font-bold tracking-[0.2em] text-white">
+                        LATEST
+                      </span>
+                      <span className="font-display text-sm font-bold tracking-wider text-enji">
+                        {latest.year}年シーズン
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-lg font-bold leading-snug text-ink md:text-xl">
+                      {latest.competition.name}
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-nezumi-dark md:justify-end">
+                    {latest.competition.date && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <CalendarDays className="h-3.5 w-3.5 text-enji" aria-hidden />
+                        {latest.year}年 {latest.competition.date}
+                      </span>
+                    )}
+                    {latest.competition.venue && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-enji" aria-hidden />
+                        {latest.competition.venue}
+                      </span>
+                    )}
+                  </div>
+                </header>
+
+                {latest.competition.entries && latest.competition.entries.length > 0 && (
+                  <>
+                    <table className="hidden w-full text-sm md:table">
+                      <thead>
+                        <tr className="text-left text-xs text-nezumi">
+                          <th scope="col" className="w-[24%] px-7 py-3 font-medium">種目</th>
+                          <th scope="col" className="px-7 py-3 font-medium">クルー</th>
+                          <th scope="col" className="w-[34%] px-7 py-3 text-right font-medium">結果</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {latest.competition.entries.map((e, i) => (
+                          <tr key={i} className={cn("border-t border-black/5", e.highlight && "bg-enji-light/40")}>
+                            <td className="px-7 py-4 align-top font-medium">{e.event}</td>
+                            <td className="px-7 py-4 align-top text-nezumi-dark">{e.crew ?? "—"}</td>
+                            <td className="px-7 py-4 text-right align-top">
+                              <span
+                                className={cn(
+                                  "inline-flex items-start justify-end gap-1.5 font-bold",
+                                  e.highlight ? "text-enji" : "text-ink",
+                                )}
+                              >
+                                {e.highlight && <Star className="mt-0.5 h-3.5 w-3.5 shrink-0 fill-current" aria-hidden />}
+                                <span>{e.result}</span>
+                              </span>
+                              {e.time && (
+                                <span className="ml-2 inline-block font-display text-xs text-nezumi">{e.time}</span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+
+                    <ul className="divide-y divide-black/5 md:hidden">
+                      {latest.competition.entries.map((e, i) => (
+                        <li key={i} className={cn("px-5 py-4", e.highlight && "bg-enji-light/40")}>
+                          <div className="flex items-start justify-between gap-3">
+                            <p className="text-sm font-bold">{e.event}</p>
+                            <p className={cn("max-w-[58%] text-right text-sm font-bold", e.highlight ? "text-enji" : "text-ink")}>
+                              {e.highlight && <Star className="mr-1 inline h-3.5 w-3.5 fill-current align-[-2px]" aria-hidden />}
+                              {e.result}
+                              {e.time && <span className="block font-display text-xs font-normal text-nezumi">{e.time}</span>}
+                            </p>
+                          </div>
+                          {e.crew && <p className="mt-1.5 text-xs leading-relaxed text-nezumi-dark">{e.crew}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                {latest.competition.note && (
+                  <p className="border-t border-black/5 px-5 py-4 text-sm leading-relaxed text-nezumi-dark md:px-7">
+                    {latest.competition.note}
+                  </p>
+                )}
+              </article>
+            </Reveal>
+          </Container>
+        </section>
+      )}
+
+      {/* ===== 2. 年度別 大会結果（＋ 過去アーカイブ） ===== */}
+      <section id="results-list" className="scroll-mt-20 bg-paper py-16 md:py-24">
         <Container className="max-w-5xl">
           <Reveal>
             <SectionHeading en="RACE RESULTS" ja="年度別 大会結果" lead="★印は特に好成績を収めたレースです。" />

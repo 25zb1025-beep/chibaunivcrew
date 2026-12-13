@@ -10,7 +10,7 @@ import SmartImage from "@/components/SmartImage";
 import Wave from "@/components/Wave";
 import { Marquee, RecruitCta, SnsCards } from "@/components/Blocks";
 import { ButtonLink, Container, MoreLink, SectionHeading } from "@/components/ui";
-import { getSortedNews, highlights, site, support } from "@/lib/data";
+import { getSortedNews, heroRowingPool, highlights, site, support } from "@/lib/data";
 import { external } from "@/lib/utils";
 
 export default function HomePage() {
@@ -21,7 +21,9 @@ export default function HomePage() {
     <>
       {/* ===== HERO ===== */}
       <HeroSlideshow
-        slides={site.hero.slides}
+        slides={heroRowingPool}
+        randomize
+        displayCount={8}
         className="relative flex flex-col overflow-hidden bg-ink text-white portrait:min-h-0 landscape:min-h-[100svh] landscape:justify-end"
       >
         {/* うっすら重ねる透かし（左：部章／右下：創部100周年記念ロゴ） */}

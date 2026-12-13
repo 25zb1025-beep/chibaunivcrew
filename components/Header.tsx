@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { ArrowRight, ChevronDown, ChevronRight, Mail, Menu, X } from "lucide-react";
 import { navItems, recruitNav, site } from "@/lib/data";
 import { cn, external } from "@/lib/utils";
@@ -70,7 +70,7 @@ const drawerSections: DrawerSection[] = [
     en: "RESULTS",
     subLinks: [
       { href: "/results", label: "戦績 トップ", isTop: true },
-      { href: "/results#highlights", label: "主な実績" },
+      { href: "/results#latest-result", label: "最新のレース結果" },
       { href: "/results#results-list", label: "年度別 大会結果（2022–2026）" },
       { href: "/results#archive", label: "過去の戦績アーカイブ（〜2021）" },
     ],
@@ -114,12 +114,23 @@ const drawerSections: DrawerSection[] = [
   },
 ];
 
+const sectionByHref = Object.fromEntries(drawerSections.map((s) => [s.href, s])) as Record<
+  string,
+  DrawerSection
+>;
+
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [expandedHref, setExpandedHref] = useState<string | null>(null);
+  /** PC・タブレット横向きトップバーの透明ドロップダウンで開いている項目 */
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  const headerRef = useRef<HTMLElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -128,8 +139,35 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // ページ遷移でメニューを閉じる
-  useEffect(() => setOpen(false), [pathname]);
+  // ページ遷移でメニューとドロップダウンを閉じる
+  useEffect(() => {
+    setOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
+
+  // スクロールやフルスクリーンメニュー開閉時にトップバードロップダウンを閉じる
+  useEffect(() => {
+    if (scrolled || open) setOpenDropdown(null);
+  }, [scrolled, open]);
+
+  // 外側タップ／Escape キーでトップバードロップダウンを閉じる
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onOutside = (e: Event) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setOpenDropdown(null);
+    };
+    document.addEventListener("pointerdown", onOutside);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onOutside);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openDropdown]);
 
   // メニューを開いたとき、現在いるページのセクション一覧を自動展開する
   useEffect(() => {
@@ -146,8 +184,51 @@ export default function Header() {
     };
   }, [open]);
 
-  const handleSubLinkClick = (href: string) => {
+  // アンマウント時のタイマークリーンアップ
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const cancelDropdownClose = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleDropdownClose = () => {
+    cancelDropdownClose();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenDropdown(null);
+    }, 180);
+  };
+
+  const handleBarEnter = (href: string) => {
+    if (scrolled || open) return;
+    cancelDropdownClose();
+    setOpenDropdown(href);
+  };
+
+  const handleBarPointerDown = (e: PointerEvent<HTMLAnchorElement>) => {
+    lastPointerTypeRef.current = e.pointerType;
+  };
+
+  /** タブレット横などのタッチ操作時は1回目のタップでドロップダウンを開き、2回目または子項目タップで移動 */
+  const handleBarClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (lastPointerTypeRef.current === "touch" && openDropdown !== href) {
+      e.preventDefault();
+      cancelDropdownClose();
+      setOpenDropdown(href);
+      return;
+    }
+    setOpenDropdown(null);
+  };
+
+  const handleJumpLinkClick = (href: string) => {
     setOpen(false);
+    setOpenDropdown(null);
     document.body.style.overflow = "";
     const [targetPath, hash] = href.split("#");
     const normalizedPath = targetPath || "/";
@@ -155,10 +236,8 @@ export default function Header() {
       window.requestAnimationFrame(() => {
         if (window.location.hash !== `#${hash}`) {
           window.history.replaceState(null, "", `#${hash}`);
-          window.dispatchEvent(new HashChangeEvent("hashchange"));
-        } else {
-          window.dispatchEvent(new HashChangeEvent("hashchange"));
         }
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
         document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
       });
     }
@@ -169,10 +248,10 @@ export default function Header() {
   const dividerColor = solid ? "bg-enji/85" : isHome ? "bg-[#d63b54] shadow-[0_1px_4px_rgba(0,0,0,0.45)]" : "bg-[#f0d89a]/85";
 
   const compactBarItems = [
-    { href: "/about", label: "部について" },
-    { href: "/history", label: "歴史" },
-    { href: "/results", label: "戦績" },
-    { href: "/news", label: "お知らせ" },
+    { href: "/about", label: "部について", emphasis: false },
+    { href: "/history", label: "歴史", emphasis: false },
+    { href: "/results", label: "戦績", emphasis: false },
+    { href: "/news", label: "お知らせ", emphasis: false },
     { href: recruitNav.href, label: recruitNav.label, emphasis: true },
   ];
 
@@ -181,9 +260,65 @@ export default function Header() {
     { ...recruitNav, emphasis: true },
   ];
 
+  /** PC・タブレット横向き用：背景透明＋軽やかなぼかしで写真に直接乗るドロップダウン */
+  const renderBarDropdown = (href: string, alignRight: boolean) => {
+    const section = sectionByHref[href];
+    if (!section) return null;
+    const isDropOpen = openDropdown === href && !scrolled && !open;
+
+    return (
+      <div
+        onMouseEnter={() => handleBarEnter(href)}
+        onMouseLeave={scheduleDropdownClose}
+        className={cn(
+          "absolute top-full z-50 pt-2.5 transition-all duration-200 ease-out",
+          alignRight ? "right-0" : "left-1/2 -translate-x-1/2",
+          isDropOpen
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-1.5 opacity-0",
+        )}
+      >
+        <div
+          className="min-w-[204px] bg-transparent px-3.5 py-2 backdrop-blur-[7px]"
+          style={{
+            WebkitBackdropFilter: "blur(7px)",
+          }}
+        >
+          {/* 上端の極薄アクセントライン */}
+          <div
+            className="mb-1 h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#e8637a]/85 to-transparent"
+            aria-hidden
+          />
+          <ul className="divide-y divide-white/25">
+            {section.subLinks.map((sub) => (
+              <li key={sub.href}>
+                <Link
+                  href={sub.href}
+                  tabIndex={isDropOpen ? undefined : -1}
+                  onClick={() => handleJumpLinkClick(sub.href)}
+                  className={cn(
+                    "group flex items-center justify-between gap-4 whitespace-nowrap py-2 text-[13px] font-bold tracking-wide text-white transition-all [text-shadow:0_1px_10px_rgba(0,0,0,0.92),0_0_4px_rgba(0,0,0,0.75)] hover:translate-x-0.5 hover:text-[#ffe6a8]",
+                    sub.isTop && "text-[#ffe6a8]",
+                  )}
+                >
+                  <span>{sub.label}</span>
+                  <ChevronRight
+                    className="h-3.5 w-3.5 shrink-0 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <>
       <header
+        ref={headerRef}
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
           open
@@ -249,9 +384,9 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* 右側エリア：PCナビ／タブレット5項目バー（スクロールで上へ引っ込む）＋常時使える三本線メニュー */}
+          {/* 右側エリア：PCナビ／タブレット横5項目バー（ホバー・タップで透明ぼかしドロップダウン＋スクロールで引っ込む）＋三本線メニュー */}
           <div className="relative flex items-center gap-1.5 sm:gap-2">
-            {/* PC ナビ（トップ表示時のみ表示。スクロールすると上へ引っ込み、右上の三本線メニューへ切替） */}
+            {/* PC ナビ（>= 1024px） */}
             <nav
               aria-label="メインナビゲーション"
               aria-hidden={scrolled || open}
@@ -264,13 +399,23 @@ export default function Header() {
             >
               {desktopBarItems.map((item, idx) => {
                 const active = isActive(item.href);
+                const isDropOpen = openDropdown === item.href;
+                const alignRight = idx >= desktopBarItems.length - 2;
                 return (
-                  <div key={item.href} className="flex items-center">
+                  <div
+                    key={item.href}
+                    className="relative flex items-center"
+                    onMouseEnter={() => handleBarEnter(item.href)}
+                    onMouseLeave={scheduleDropdownClose}
+                  >
                     {idx > 0 && <span className={cn("h-[18px] w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
                     <Link
                       href={item.href}
                       tabIndex={scrolled || open ? -1 : undefined}
                       aria-current={active ? "page" : undefined}
+                      aria-expanded={isDropOpen}
+                      onPointerDown={handleBarPointerDown}
+                      onClick={(e) => handleBarClick(e, item.href)}
                       className={cn(
                         "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-[15.5px] font-bold tracking-wide transition-all active:translate-y-px xl:px-4.5 xl:text-base",
                         solid
@@ -282,10 +427,10 @@ export default function Header() {
                               ? "bg-[#14213d]/10 text-enji"
                               : "text-[#14213d] hover:bg-[#14213d]/[0.07] hover:text-enji"
                           : item.emphasis
-                            ? active
+                            ? active || isDropOpen
                               ? "bg-white/20 text-[#ffe6a8]"
                               : "text-[#ffe6a8] hover:bg-white/15 hover:text-white"
-                            : active
+                            : active || isDropOpen
                               ? "bg-white/20 text-white"
                               : "text-white hover:bg-white/15",
                       )}
@@ -293,12 +438,13 @@ export default function Header() {
                       {item.label}
                       {item.emphasis && <ArrowRight className="h-3.5 w-3.5" aria-hidden />}
                     </Link>
+                    {renderBarDropdown(item.href, alignRight)}
                   </div>
                 );
               })}
             </nav>
 
-            {/* タブレット5項目バー（トップ表示時のみ表示、スクロールで上へ引っ込む） */}
+            {/* タブレット・横画面5項目バー（540px〜1023px） */}
             <nav
               aria-label="主要ページメニュー"
               aria-hidden={scrolled || open}
@@ -311,13 +457,23 @@ export default function Header() {
             >
               {compactBarItems.map((btn, idx) => {
                 const active = isActive(btn.href);
+                const isDropOpen = openDropdown === btn.href;
+                const alignRight = idx >= compactBarItems.length - 2;
                 return (
-                  <div key={btn.href} className="flex items-center">
+                  <div
+                    key={btn.href}
+                    className="relative flex items-center"
+                    onMouseEnter={() => handleBarEnter(btn.href)}
+                    onMouseLeave={scheduleDropdownClose}
+                  >
                     {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
                     <Link
                       href={btn.href}
                       tabIndex={scrolled || open ? -1 : undefined}
                       aria-current={active ? "page" : undefined}
+                      aria-expanded={isDropOpen}
+                      onPointerDown={handleBarPointerDown}
+                      onClick={(e) => handleBarClick(e, btn.href)}
                       className={cn(
                         "inline-flex items-center justify-center whitespace-nowrap rounded px-2.5 py-2 text-[13px] font-bold tracking-wide transition-all active:translate-y-px sm:px-3.5 sm:text-sm",
                         solid
@@ -329,16 +485,17 @@ export default function Header() {
                               ? "bg-[#14213d]/10 text-enji"
                               : "text-[#14213d] hover:bg-[#14213d]/[0.07] hover:text-enji"
                           : btn.emphasis
-                            ? active
+                            ? active || isDropOpen
                               ? "bg-white/20 text-[#ffe6a8]"
                               : "text-[#ffe6a8] hover:bg-white/15 hover:text-white"
-                            : active
+                            : active || isDropOpen
                               ? "bg-white/20 text-white"
                               : "text-white hover:bg-white/15",
                       )}
                     >
                       {btn.label}
                     </Link>
+                    {renderBarDropdown(btn.href, alignRight)}
                   </div>
                 );
               })}
@@ -420,7 +577,7 @@ export default function Header() {
         )}
       </header>
 
-      {/* フルスクリーンメニュー（各項目をタップするとページ内セクション一覧が展開してダイレクトにジャンプ可能） */}
+      {/* フルスクリーンメニュー（丸枠を使わず、薄い横棒＋柔らかな影でボタン感を演出するスタイリッシュ仕様） */}
       <div
         id="mobile-menu"
         className={cn(
@@ -429,11 +586,11 @@ export default function Header() {
         )}
       >
         <nav className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-5 pb-12 pt-20 sm:px-6 md:pt-24" aria-label="サイトナビゲーション">
-          <p className="mb-3 text-xs tracking-wider text-nezumi">
+          <p className="mb-4 text-xs tracking-wider text-nezumi">
             各項目をタップすると、ページ内の移動先を選べます。
           </p>
 
-          <ul className="space-y-2">
+          <ul className="border-t border-enji/35 dark:border-white/15">
             {drawerSections.map((section, i) => {
               const active = isActive(section.href);
               const isExpanded = expandedHref === section.href;
@@ -441,52 +598,46 @@ export default function Header() {
                 <li
                   key={section.href}
                   className={cn(
-                    "overflow-hidden rounded-2xl border transition-all duration-500",
-                    isExpanded
-                      ? "border-enji/30 bg-paper/75 shadow-xs dark:border-enji/45 dark:bg-white/[0.04]"
-                      : section.emphasis
-                        ? "border-enji/25 bg-enji-light/55 dark:border-enji/35 dark:bg-enji/15"
-                        : "border-black/8 bg-white/85 dark:border-white/10 dark:bg-[#1a1d26]",
+                    "border-b border-black/14 transition-all duration-500 dark:border-white/14",
                     open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0",
                   )}
-                  style={{ transitionDelay: open ? `${60 + i * 35}ms` : "0ms" }}
+                  style={{ transitionDelay: open ? `${55 + i * 32}ms` : "0ms" }}
                 >
                   <button
                     type="button"
                     onClick={() => setExpandedHref((prev) => (prev === section.href ? null : section.href))}
                     aria-expanded={isExpanded}
                     aria-controls={`drawer-sub-${i}`}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors sm:px-5"
+                    className={cn(
+                      "group flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-4 text-left transition-all duration-200 active:translate-y-px",
+                      isExpanded
+                        ? "bg-enji/[0.045] shadow-[0_8px_18px_-12px_rgba(122,35,50,0.45)] dark:bg-enji/15 dark:shadow-[0_8px_18px_-10px_rgba(0,0,0,0.9)]"
+                        : "bg-[#fdfbf7]/80 shadow-[0_4px_12px_-10px_rgba(31,41,55,0.4)] hover:-translate-y-0.5 hover:bg-white/75 hover:shadow-[0_10px_20px_-11px_rgba(122,35,50,0.36)] dark:bg-[#13151b]/80 dark:shadow-[0_5px_14px_-10px_rgba(0,0,0,0.85)] dark:hover:bg-white/[0.04]",
+                    )}
                   >
-                    <div className="flex min-w-0 items-baseline gap-2.5">
+                    <div className="flex min-w-0 items-baseline gap-3">
                       <span
                         className={cn(
-                          "text-base font-bold sm:text-lg",
-                          active || isExpanded || section.emphasis ? "text-enji" : "text-ink",
+                          "text-base font-bold tracking-wide sm:text-lg",
+                          active || isExpanded || section.emphasis ? "text-enji" : "text-ink group-hover:text-enji",
                         )}
                       >
                         {section.label}
                       </span>
-                      <span className="font-display text-[10px] tracking-[0.2em] text-nezumi">
+                      <span className="font-display text-[10px] tracking-[0.22em] text-nezumi">
                         {section.en}
                       </span>
                     </div>
-                    <span
+                    <ChevronDown
                       className={cn(
-                        "grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-all duration-200",
-                        isExpanded
-                          ? "border-enji bg-enji text-white"
-                          : "border-black/10 bg-white/80 text-nezumi-dark dark:border-white/15 dark:bg-white/10",
+                        "h-4 w-4 shrink-0 transition-transform duration-200",
+                        isExpanded ? "rotate-180 text-enji" : "text-nezumi group-hover:text-enji",
                       )}
                       aria-hidden
-                    >
-                      <ChevronDown
-                        className={cn("h-4 w-4 transition-transform duration-200", isExpanded && "rotate-180")}
-                      />
-                    </span>
+                    />
                   </button>
 
-                  {/* 展開されるセクション選択バナー */}
+                  {/* 展開されるミニ項目（薄い横棒のみ＋柔らかな影でボタン感を演出・丸枠なし） */}
                   <div
                     id={`drawer-sub-${i}`}
                     className={cn(
@@ -495,40 +646,37 @@ export default function Header() {
                     )}
                   >
                     <div className="overflow-hidden">
-                      <div className="border-t border-black/6 px-3 pb-3.5 pt-2.5 sm:px-4 dark:border-white/10">
-                        <div className="grid grid-cols-1 gap-1.5 min-[400px]:grid-cols-2">
+                      <div className="pb-3 pl-5 pr-2 pt-0.5">
+                        <ul className="divide-y divide-black/10 border-t border-enji/40 dark:divide-white/10 dark:border-enji/50">
                           {section.subLinks.map((sub) => (
-                            <Link
-                              key={sub.href}
-                              href={sub.href}
-                              tabIndex={isExpanded ? undefined : -1}
-                              onClick={() => handleSubLinkClick(sub.href)}
-                              className={cn(
-                                "group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all sm:text-[13px]",
-                                sub.isTop
-                                  ? "min-[400px]:col-span-2 bg-enji text-white shadow-xs hover:bg-enji-dark"
-                                  : "border border-black/6 bg-white text-ink hover:border-enji/45 hover:text-enji dark:border-white/10 dark:bg-[#222632] dark:text-[#f2ede5] dark:hover:border-enji/60",
-                              )}
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                {!sub.isTop && (
-                                  <span
-                                    className="h-3 w-0.5 shrink-0 rounded-full bg-enji/70 transition-all group-hover:h-3.5 group-hover:bg-enji"
+                            <li key={sub.href}>
+                              <Link
+                                href={sub.href}
+                                tabIndex={isExpanded ? undefined : -1}
+                                onClick={() => handleJumpLinkClick(sub.href)}
+                                className={cn(
+                                  "group flex items-center justify-between gap-3 px-3 py-2.5 text-[13.5px] font-bold tracking-wide transition-all duration-200 shadow-[0_4px_10px_-9px_rgba(31,41,55,0.42)] hover:translate-x-0.5 hover:bg-white/75 hover:shadow-[0_8px_16px_-10px_rgba(122,35,50,0.42)] active:translate-y-px dark:shadow-[0_4px_12px_-9px_rgba(0,0,0,0.85)] dark:hover:bg-white/[0.04]",
+                                  sub.isTop
+                                    ? "text-enji"
+                                    : "text-ink/90 hover:text-enji dark:text-[#f2ede5]",
+                                )}
+                              >
+                                <span className="truncate">{sub.label}</span>
+                                {sub.isTop ? (
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5 shrink-0 text-enji transition-transform group-hover:translate-x-0.5"
+                                    aria-hidden
+                                  />
+                                ) : (
+                                  <ChevronRight
+                                    className="h-3.5 w-3.5 shrink-0 text-nezumi transition-transform group-hover:translate-x-0.5 group-hover:text-enji"
                                     aria-hidden
                                   />
                                 )}
-                                <span className="truncate">{sub.label}</span>
-                              </span>
-                              <ChevronRight
-                                className={cn(
-                                  "h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5",
-                                  sub.isTop ? "text-white/85" : "text-nezumi group-hover:text-enji",
-                                )}
-                                aria-hidden
-                              />
-                            </Link>
+                              </Link>
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
                     </div>
                   </div>
@@ -537,7 +685,7 @@ export default function Header() {
             })}
           </ul>
 
-          <div className="mt-7 grid gap-3">
+          <div className="mt-8 grid gap-3">
             <a href={site.instagram.shinkan.url} {...external} className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-enji to-[#a8344a] p-4 text-white">
               <InstagramIcon className="h-6 w-6" />
               <span className="text-sm">
