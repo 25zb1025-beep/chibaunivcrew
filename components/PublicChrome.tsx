@@ -1,5 +1,6 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import OpeningSplash from "@/components/OpeningSplash";
@@ -30,6 +31,7 @@ export default function PublicChrome({
       {header}
       <main id="main">{children}</main>
       {footer}
+      <Analytics />
     </div>
   );
 }

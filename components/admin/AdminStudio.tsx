@@ -12,6 +12,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  HelpCircle,
   Lock,
   LogOut,
   RefreshCw,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 import type { SiteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import AdminGuideModal from "./AdminGuideModal";
 import MembersEditor from "./MembersEditor";
 import { HistoryEditor, RecruitEditor, ScheduleEditor, SettingsEditor } from "./MoreEditors";
 import NewsEditor from "./NewsEditor";
@@ -68,6 +70,7 @@ export default function AdminStudio() {
   const [stagedImages, setStagedImages] = useState<StagedUpload[]>([]);
   const [loadingData, setLoadingData] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
   const [banner, setBanner] = useState<{ type: "success" | "error"; text: string; url?: string } | null>(
     null,
   );
@@ -369,6 +372,15 @@ export default function AdminStudio() {
 
             <button
               type="button"
+              onClick={() => setShowGuide(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-enji/30 bg-enji-light/50 px-3 py-2 text-xs font-bold text-enji transition hover:bg-enji hover:text-white"
+            >
+              <HelpCircle className="h-3.5 w-3.5" aria-hidden />
+              <span>使い方ガイド</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => {
                 if (dirty && !window.confirm("未公開の変更を破棄して最新データを読み込み直しますか？")) return;
                 void loadContent();
@@ -554,6 +566,8 @@ export default function AdminStudio() {
           </>
         )}
       </main>
+
+      <AdminGuideModal open={showGuide} onClose={() => setShowGuide(false)} />
     </div>
   );
 }

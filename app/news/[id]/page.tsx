@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, ExternalLink } from "lucide-react";
 import NewsCard, { CategoryBadge } from "@/components/NewsCard";
 import { NewsHeroGallery, NewsInlineGallery } from "@/components/NewsPhotoGallery";
+import ShareBar from "@/components/ShareBar";
 import Wave from "@/components/Wave";
 import { Container } from "@/components/ui";
 import { getArticleGallery, getNewsById, getSortedNews, news, type NewsBlock } from "@/lib/data";
+import { getSiteUrl } from "@/lib/site-url";
 import { external, formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ id: string }> };
@@ -19,7 +21,24 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   const article = getNewsById(id);
   if (!article) return { title: "お知らせが見つかりません" };
-  return { title: article.title, description: article.excerpt };
+  const ogImage = article.image?.src || "/images/ogp-official-v2.png";
+  return {
+    title: article.title,
+    description: article.excerpt,
+    openGraph: {
+      title: `${article.title}｜千葉大学体育会漕艇部`,
+      description: article.excerpt,
+      type: "article",
+      url: `/news/${article.id}`,
+      images: [{ url: ogImage, alt: article.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${article.title}｜千葉大学体育会漕艇部`,
+      description: article.excerpt,
+      images: [ogImage],
+    },
+  };
 }
 
 function Block({ block }: { block: NewsBlock }) {
@@ -88,6 +107,7 @@ export default async function NewsDetailPage({ params }: Params) {
   const others = getSortedNews()
     .filter((n) => n.id !== article.id)
     .slice(0, 3);
+  const articleUrl = `${getSiteUrl()}/news/${article.id}`;
 
   return (
     <>
@@ -103,6 +123,7 @@ export default async function NewsDetailPage({ params }: Params) {
               <CalendarDays className="h-4 w-4" aria-hidden />
               {formatDate(article.date)}
             </time>
+            <ShareBar title={article.title} url={articleUrl} variant="compact" className="ml-auto" />
           </div>
           <h1 className="mt-4 font-serif text-2xl font-bold leading-snug md:text-4xl">{article.title}</h1>
         </Container>
@@ -119,7 +140,10 @@ export default async function NewsDetailPage({ params }: Params) {
               <Block key={i} block={b} />
             ))}
           </div>
-          <div className="mx-auto mt-16 max-w-3xl border-t border-black/10 pt-10 text-center">
+          <div className="mx-auto mt-14 max-w-3xl">
+            <ShareBar title={article.title} url={articleUrl} variant="card" />
+          </div>
+          <div className="mx-auto mt-12 max-w-3xl border-t border-black/10 pt-10 text-center">
             <Link href="/news" className="group inline-flex items-center gap-2 rounded-full border border-nezumi/40 px-8 py-4 font-bold transition-colors hover:border-enji hover:text-enji">
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden />
               お知らせ一覧に戻る

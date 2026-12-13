@@ -5,6 +5,7 @@ import { navItems, recruitNav, site } from "@/lib/data";
 import { external } from "@/lib/utils";
 import CopyButton from "./CopyButton";
 import InstagramIcon from "./InstagramIcon";
+import ShareBar from "./ShareBar";
 
 export default function Footer() {
   return (
@@ -74,6 +75,7 @@ export default function Footer() {
                 {site.instagram.shinkan.handle}
               </span>
             </a>
+            <ShareBar variant="footer" className="pt-1" />
           </div>
         </div>
       </div>
