@@ -63,9 +63,30 @@ export default function Header() {
               : "bg-transparent [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]",
         )}
       >
-        <div className="relative mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20 md:px-8">
-          <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label={`${site.name} ホーム`}>
-            <Image src="/images/logo.png" alt="" width={48} height={48} className="h-11 w-11 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] md:h-12 md:w-12" priority />
+        <div className="relative mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-[88px] md:px-8">
+          <Link
+            href="/"
+            className={cn(
+              "group flex shrink-0 items-center gap-2 transition-all duration-300 sm:gap-3",
+              scrolled && !open
+                ? "rounded-full bg-white/75 py-1 pl-1.5 pr-3.5 shadow-xs ring-1 ring-black/5 backdrop-blur-sm sm:py-1.5 sm:pl-2 sm:pr-5"
+                : "",
+            )}
+            aria-label={`${site.name} ホーム`}
+          >
+            <Image
+              src="/images/logo.png"
+              alt=""
+              width={56}
+              height={56}
+              className={cn(
+                "drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300",
+                scrolled && !open
+                  ? "h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
+                  : "h-11 w-11 md:h-12 md:w-12 lg:h-[54px] lg:w-[54px]",
+              )}
+              priority
+            />
             <span className="flex flex-col leading-none">
               <span className="sr-only">千葉大学体育会漕艇部</span>
               <Image
@@ -75,13 +96,24 @@ export default function Header() {
                 height={156}
                 priority
                 className={cn(
-                  "h-[27px] w-auto transition-all duration-300 min-[390px]:h-[30px] md:h-[32px]",
+                  "w-auto transition-all duration-300",
+                  scrolled && !open
+                    ? "h-[23px] sm:h-[26px] lg:h-[30px]"
+                    : "h-[27px] min-[390px]:h-[30px] md:h-[34px] lg:h-[38px]",
                   solid
-                    ? "drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
+                    ? ""
                     : "brightness-0 invert drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]",
                 )}
               />
-              <span className={cn("mt-0.5 whitespace-nowrap font-display text-[10px] tracking-[0.2em] min-[390px]:text-[11px] sm:tracking-[0.22em]", solid ? "text-[#14213d]/75" : "text-white/90")}>
+              <span
+                className={cn(
+                  "mt-0.5 whitespace-nowrap font-display transition-all duration-300",
+                  scrolled && !open
+                    ? "text-[9px] tracking-[0.18em] sm:text-[10px] lg:text-[11px]"
+                    : "text-[10px] tracking-[0.2em] min-[390px]:text-[11px] sm:tracking-[0.22em] lg:text-xs lg:tracking-[0.24em]",
+                  solid ? "text-[#14213d]/80" : "text-white/90",
+                )}
+              >
                 CHIBA UNIV. ROWING CLUB
               </span>
             </span>
@@ -104,13 +136,13 @@ export default function Header() {
                 const active = isActive(item.href);
                 return (
                   <div key={item.href} className="flex items-center">
-                    {idx > 0 && <span className={cn("h-4 w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
+                    {idx > 0 && <span className={cn("h-[18px] w-[2px] shrink-0 rounded-full", dividerColor)} aria-hidden />}
                     <Link
                       href={item.href}
                       tabIndex={scrolled || open ? -1 : undefined}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-[15px] font-bold tracking-wide transition-all active:translate-y-px",
+                        "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-[15.5px] font-bold tracking-wide transition-all active:translate-y-px xl:px-4.5 xl:text-base",
                         solid
                           ? item.emphasis
                             ? active
@@ -193,7 +225,7 @@ export default function Header() {
                 open
                   ? "text-[#14213d] hover:bg-[#14213d]/[0.08]"
                   : solid
-                    ? "bg-white/70 text-[#14213d] shadow-xs ring-1 ring-black/5 backdrop-blur-sm hover:bg-white"
+                    ? "bg-white/75 text-[#14213d] shadow-xs ring-1 ring-black/5 backdrop-blur-sm hover:bg-white"
                     : "text-white hover:bg-white/15",
                 scrolled || open
                   ? "lg:pointer-events-auto lg:scale-100 lg:opacity-100"

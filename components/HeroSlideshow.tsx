@@ -275,9 +275,10 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
             );
           })}
 
-          {/* 横長画面：左側の文字とヘッダーの視認性をそっと守る軽やかなベール */}
+          {/* 横長画面：上部ヘッダーの視認性と左側テキストをそっと守る軽やかなベール */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/48 via-black/15 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/36 via-transparent via-45% to-black/36" />
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/38 via-black/14 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 via-black/14 to-transparent" />
         </div>
       )}
 
@@ -305,7 +306,7 @@ export default function HeroSlideshow({ slides, intervalMs = 5500, className, ch
       {/* さりげないスライドインジケーター（手動切替も可） */}
       {count > 1 && (
         <div
-          className="absolute z-20 flex items-center gap-1.5 portrait:right-4 portrait:top-[300px] portrait:sm:right-6 portrait:sm:top-[420px] landscape:bottom-14 landscape:right-5 md:landscape:bottom-24 md:landscape:right-8 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
+          className="absolute z-20 flex items-center gap-1.5 portrait:right-4 portrait:top-[300px] portrait:sm:right-6 portrait:sm:top-[420px] landscape:bottom-12 landscape:right-5 md:landscape:bottom-[72px] md:landscape:right-10 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
           role="tablist"
           aria-label="背景スライドの切り替え"
         >

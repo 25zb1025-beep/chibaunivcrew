@@ -45,7 +45,7 @@ export default function HomePage() {
           />
         </div>
         <div
-          className="pointer-events-none absolute z-[5] select-none portrait:right-2 portrait:top-[290px] portrait:sm:right-4 portrait:sm:top-[385px] landscape:bottom-14 landscape:right-4 lg:landscape:bottom-16 lg:landscape:right-8"
+          className="pointer-events-none absolute z-[5] select-none portrait:right-2 portrait:top-[290px] portrait:sm:right-4 portrait:sm:top-[385px] landscape:bottom-20 landscape:right-4 md:landscape:bottom-[104px] md:landscape:right-9 lg:landscape:bottom-[108px] lg:landscape:right-10"
           aria-hidden
         >
           <Image
@@ -54,7 +54,7 @@ export default function HomePage() {
             width={920}
             height={567}
             priority
-            className="h-auto invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:w-[130px] portrait:opacity-[0.17] portrait:sm:w-[180px] landscape:w-[205px] landscape:opacity-[0.15] lg:landscape:w-[285px]"
+            className="h-auto invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] portrait:w-[130px] portrait:opacity-[0.17] portrait:sm:w-[180px] landscape:w-[190px] landscape:opacity-[0.16] lg:landscape:w-[270px]"
           />
         </div>
 
@@ -121,7 +121,7 @@ export default function HomePage() {
       {/* ===== STATS（4項目全体は統一ベージュ #e6dccb。その直下から下へ行くほど間隔が狭まり色が近づくベージュの波層で最新のお知らせへ直結） ===== */}
       <section id="stats" className="relative overflow-hidden bg-[#e6dccb]">
         <Container className="relative z-10">
-          <dl className="grid grid-cols-2 gap-y-5 portrait:pb-4 portrait:pt-5 portrait:sm:pb-6 portrait:sm:pt-7 landscape:gap-y-8 landscape:pb-8 landscape:pt-10 md:landscape:grid-cols-4 md:landscape:divide-x md:landscape:divide-enji/10 md:landscape:pb-10 md:landscape:pt-14">
+          <dl className="grid grid-cols-2 gap-y-5 portrait:pb-4 portrait:pt-5 portrait:sm:pb-6 portrait:sm:pt-7 landscape:gap-y-8 landscape:pb-7 landscape:pt-10 md:landscape:grid-cols-4 md:landscape:pb-9 md:landscape:pt-12">
             {statsItems.map((s, i) => (
               <Reveal key={s.label} delay={i * 100} className="text-center">
                 <dt className="text-xs font-medium text-nezumi-dark md:text-sm">{s.label}</dt>
@@ -137,10 +137,10 @@ export default function HomePage() {
         </Container>
 
         {/* 4項目（部員数・インカレ準優勝）の直下から始まる段階的ベージュ波グラデーション（下ほど間隔が狭く・色が近く最新のお知らせへ直結） */}
-        <div className="pointer-events-none relative h-[52px] w-full sm:h-[64px]" aria-hidden>
+        <div className="pointer-events-none relative h-[52px] w-full sm:h-[64px] lg:h-[82px]" aria-hidden>
           {/* 第2層（0%〜）：間隔いちばん広め・#eee7db */}
           <div className="absolute inset-x-0 bottom-0 top-0 flex flex-col">
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block h-3.5 w-full shrink-0 sm:h-4">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block h-3.5 w-full shrink-0 sm:h-4 lg:h-5">
               <path d="M0 28 C 260 4, 540 48, 840 22 C 1100 0, 1290 36, 1440 18 V48 H0 Z" fill="#eee7db" />
             </svg>
             <div className="-mt-px flex-1 bg-[#eee7db]" />
@@ -148,7 +148,7 @@ export default function HomePage() {
 
           {/* 第3層（44%〜）：間隔を一段狭く・#f4f1ea */}
           <div className="absolute inset-x-0 bottom-0 top-[44%] flex flex-col">
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block h-3 w-full shrink-0 sm:h-3.5">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block h-3 w-full shrink-0 sm:h-3.5 lg:h-4">
               <path d="M0 20 C 310 44, 610 6, 940 28 C 1160 42, 1330 16, 1440 24 V48 H0 Z" fill="#f4f1ea" />
             </svg>
             <div className="-mt-px flex-1 bg-[#f4f1ea]" />
@@ -156,21 +156,21 @@ export default function HomePage() {
 
           {/* 第4層（72%〜）：さらに間隔を狭め #f8f9fa に近づける・#f7f6f4 */}
           <div className="absolute inset-x-0 bottom-0 top-[72%] flex flex-col">
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block h-2.5 w-full shrink-0 sm:h-3">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block h-2.5 w-full shrink-0 sm:h-3 lg:h-3.5">
               <path d="M0 26 C 280 8, 600 42, 920 20 C 1160 4, 1320 34, 1440 20 V48 H0 Z" fill="#f7f6f4" />
             </svg>
             <div className="-mt-px flex-1 bg-[#f7f6f4]" />
           </div>
 
           {/* 最終波（最下部）：最短間隔で下の「最新のお知らせ（#f8f9fa）」へ完全接続 */}
-          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px block h-2.5 w-full sm:h-3">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px block h-2.5 w-full sm:h-3 lg:h-3.5">
             <path d="M0 18 C 320 40, 660 8, 980 28 C 1200 40, 1350 22, 1440 16 V48 H0 Z" fill="#f8f9fa" />
           </svg>
         </div>
       </section>
 
       {/* ===== NEWS ===== */}
-      <section className="bg-paper pb-20 pt-10 portrait:pt-6 md:pb-28 md:pt-16">
+      <section className="bg-paper pb-20 pt-10 portrait:pt-6 md:pb-24 md:pt-12">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal>
