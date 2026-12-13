@@ -162,7 +162,7 @@ body {
   .public-site .bg-enji-light {
     background-color: var(--surface-enji-tint);
   }
-  .public-site :is(section, footer).bg-ink {
+  .public-site section.bg-ink {
     background-color: #0e1015;
   }
   .public-site .bg-white\/90 {
