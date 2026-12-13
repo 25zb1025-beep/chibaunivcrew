@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Link2, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 /** LINE 公式風の吹き出しアイコン */
 function LineIcon({ className }: { className?: string }) {
@@ -38,7 +39,13 @@ export default function ShareBar({
   variant?: "compact" | "card" | "footer";
   className?: string;
 }) {
+  const { isEn } = useLang();
   const [copied, setCopied] = useState(false);
+
+  const siteLabel = isEn ? "Chiba University Rowing Club" : "千葉大学体育会漕艇部";
+  const defaultTitle = isEn
+    ? "Chiba University Rowing Club Official Website"
+    : "千葉大学体育会漕艇部（ボート部）公式ホームページ";
 
   const getShareUrl = () => {
     if (typeof window !== "undefined") {
@@ -49,9 +56,9 @@ export default function ShareBar({
   };
 
   const getShareTitle = () => {
-    if (title) return `${title}｜千葉大学体育会漕艇部`;
+    if (title) return `${title} | ${siteLabel}`;
     if (typeof document !== "undefined" && document.title) return document.title;
-    return "千葉大学体育会漕艇部（ボート部）公式ホームページ";
+    return defaultTitle;
   };
 
   const copyUrl = async () => {
@@ -83,7 +90,6 @@ export default function ShareBar({
         });
         return;
       } catch (err) {
-        // ユーザーがキャンセルした場合は何もしない
         if (err instanceof DOMException && err.name === "AbortError") return;
       }
     }
@@ -92,9 +98,7 @@ export default function ShareBar({
 
   const shareBaseUrl = url ?? "https://chibaunivcrew.vercel.app/";
   const encodedUrl = encodeURIComponent(shareBaseUrl);
-  const encodedText = encodeURIComponent(
-    title ? `${title}｜千葉大学体育会漕艇部` : "千葉大学体育会漕艇部（ボート部）公式ホームページ",
-  );
+  const encodedText = encodeURIComponent(title ? `${title} | ${siteLabel}` : defaultTitle);
   const lineHref = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
   const xHref = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
 
@@ -109,12 +113,12 @@ export default function ShareBar({
           {copied ? (
             <>
               <Check className="h-4 w-4 text-[#f2db9f]" aria-hidden />
-              URLをコピーしました
+              {isEn ? "URL Copied" : "URLをコピーしました"}
             </>
           ) : (
             <>
               <Share2 className="h-4 w-4" aria-hidden />
-              このページを共有
+              {isEn ? "Share this page" : "このページを共有"}
             </>
           )}
         </button>
@@ -127,8 +131,8 @@ export default function ShareBar({
               "noopener,noreferrer",
             )
           }
-          aria-label="LINEで送る"
-          title="LINEで送る"
+          aria-label={isEn ? "Share on LINE" : "LINEで送る"}
+          title={isEn ? "Share on LINE" : "LINEで送る"}
           className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[#06C755] px-3.5 text-xs font-bold text-white transition hover:brightness-95"
         >
           <LineIcon className="h-4 w-4" />
@@ -143,7 +147,7 @@ export default function ShareBar({
       <button
         type="button"
         onClick={() => void handleNativeShare()}
-        aria-label="この記事を共有する"
+        aria-label={isEn ? "Share this article" : "この記事を共有する"}
         className={cn(
           "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-white/12 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs transition hover:bg-white/22",
           className,
@@ -152,12 +156,12 @@ export default function ShareBar({
         {copied ? (
           <>
             <Check className="h-3.5 w-3.5 text-[#f2db9f]" aria-hidden />
-            URLコピー済み
+            {isEn ? "Copied" : "URLコピー済み"}
           </>
         ) : (
           <>
             <Share2 className="h-3.5 w-3.5" aria-hidden />
-            共有
+            {isEn ? "Share" : "共有"}
           </>
         )}
       </button>
@@ -177,7 +181,9 @@ export default function ShareBar({
           SHARE THIS ARTICLE
         </div>
         <p className="text-xs text-nezumi-dark sm:text-sm">
-          この記事を部員・OB/OG・保護者の方やご友人へワンタップで共有できます。
+          {isEn
+            ? "Share this article with teammates, alumni, family, and friends in one tap."
+            : "この記事を部員・OB/OG・保護者の方やご友人へワンタップで共有できます。"}
         </p>
 
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2.5">
@@ -188,7 +194,7 @@ export default function ShareBar({
             className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-enji px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-enji/20 transition hover:bg-enji-dark sm:text-sm"
           >
             <Share2 className="h-4 w-4" aria-hidden />
-            共有する
+            {isEn ? "Share" : "共有する"}
           </button>
 
           {/* LINEで送る */}
@@ -199,7 +205,7 @@ export default function ShareBar({
             className="inline-flex items-center gap-2 rounded-full bg-[#06C755] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-95 sm:text-sm"
           >
             <LineIcon className="h-4 w-4" />
-            LINEで送る
+            {isEn ? "Share on LINE" : "LINEで送る"}
           </a>
 
           {/* Xでシェア */}
@@ -210,7 +216,7 @@ export default function ShareBar({
             className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-black sm:text-sm"
           >
             <XIcon className="h-3.5 w-3.5" />
-            Xでシェア
+            {isEn ? "Share on X" : "Xでシェア"}
           </a>
 
           {/* URLコピー */}
@@ -227,12 +233,12 @@ export default function ShareBar({
             {copied ? (
               <>
                 <Check className="h-4 w-4" aria-hidden />
-                URLをコピーしました
+                {isEn ? "URL Copied" : "URLをコピーしました"}
               </>
             ) : (
               <>
                 <Link2 className="h-4 w-4" aria-hidden />
-                URLをコピー
+                {isEn ? "Copy URL" : "URLをコピー"}
               </>
             )}
           </button>

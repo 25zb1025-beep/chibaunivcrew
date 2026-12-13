@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useLang } from "./LanguageProvider";
 import Wave from "./Wave";
 
 type Props = {
@@ -14,6 +17,7 @@ type Props = {
 
 /** 下層ページ共通のページヘッダー */
 export default function PageHero({ en, ja, lead, crumbs = [], bgImage }: Props) {
+  const { isEn } = useLang();
   return (
     <section className="hero-gradient relative overflow-hidden pb-24 pt-32 text-white md:pb-32 md:pt-44">
       {bgImage && (
@@ -38,9 +42,12 @@ export default function PageHero({ en, ja, lead, crumbs = [], bgImage }: Props) 
         aria-hidden
       />
       <div className="relative mx-auto max-w-7xl px-4 md:px-8">
-        <nav aria-label="パンくずリスト" className="mb-6 flex flex-wrap items-center gap-1 text-xs text-white/80">
+        <nav
+          aria-label={isEn ? "Breadcrumb" : "パンくずリスト"}
+          className="mb-6 flex flex-wrap items-center gap-1 text-xs text-white/80"
+        >
           <Link href="/" className="hover:text-white">
-            ホーム
+            {isEn ? "Home" : "ホーム"}
           </Link>
           {crumbs.map((c) => (
             <span key={c.label} className="flex items-center gap-1">

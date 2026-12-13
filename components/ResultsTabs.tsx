@@ -4,34 +4,111 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { Archive, CalendarDays, ChevronDown, History, MapPin, RotateCcw, Star } from "lucide-react";
 import type { SeasonResults } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 type DecadeGroup = {
   id: string;
   label: string;
+  labelEn: string;
   range: string;
   eraTag: string;
+  eraTagEn: string;
   seasons: SeasonResults[];
 };
 
 function groupArchiveByDecade(archiveSeasons: SeasonResults[]): DecadeGroup[] {
   const sorted = [...archiveSeasons].sort((a, b) => b.year - a.year);
-  const defs: { id: string; label: string; range: string; eraTag: string; match: (y: number) => boolean }[] = [
-    { id: "2020s", label: "2020〜21年", range: "2020–2021", eraTag: "コロナ禍の挑戦", match: (y) => y >= 2020 && y <= 2021 },
-    { id: "2010s", label: "2010年代", range: "2010–2019", eraTag: "少数精鋭・インカレ表彰台", match: (y) => y >= 2010 && y <= 2019 },
-    { id: "2000s", label: "2000年代", range: "2000–2009", eraTag: "少数危機と再生", match: (y) => y >= 2000 && y <= 2009 },
-    { id: "1990s", label: "1990年代", range: "1990–1999", eraTag: "フォア・ペアでインカレへ", match: (y) => y >= 1990 && y <= 1999 },
-    { id: "1980s", label: "1980年代", range: "1980–1989", eraTag: "エイト・女子部再興", match: (y) => y >= 1980 && y <= 1989 },
-    { id: "1970s", label: "1970年代", range: "1970–1979", eraTag: "OX盾参戦・女子部創設", match: (y) => y >= 1970 && y <= 1979 },
-    { id: "1960s", label: "1960年代", range: "1960–1969", eraTag: "漕艇部再興・相模湖初優勝", match: (y) => y >= 1960 && y <= 1969 },
-    { id: "pre1950s", label: "1920〜40年代", range: "1925–1949", eraTag: "創部・戦前・隅田川時代", match: (y) => y < 1960 },
+  const defs: {
+    id: string;
+    label: string;
+    labelEn: string;
+    range: string;
+    eraTag: string;
+    eraTagEn: string;
+    match: (y: number) => boolean;
+  }[] = [
+    {
+      id: "2020s",
+      label: "2020〜21年",
+      labelEn: "2020–2021",
+      range: "2020–2021",
+      eraTag: "コロナ禍の挑戦",
+      eraTagEn: "Challenges Through the Pandemic",
+      match: (y) => y >= 2020 && y <= 2021,
+    },
+    {
+      id: "2010s",
+      label: "2010年代",
+      labelEn: "2010s",
+      range: "2010–2019",
+      eraTag: "少数精鋭・インカレ表彰台",
+      eraTagEn: "Small Squad, Intercollegiate Podiums",
+      match: (y) => y >= 2010 && y <= 2019,
+    },
+    {
+      id: "2000s",
+      label: "2000年代",
+      labelEn: "2000s",
+      range: "2000–2009",
+      eraTag: "少数危機と再生",
+      eraTagEn: "Small-Squad Crisis & Renewal",
+      match: (y) => y >= 2000 && y <= 2009,
+    },
+    {
+      id: "1990s",
+      label: "1990年代",
+      labelEn: "1990s",
+      range: "1990–1999",
+      eraTag: "フォア・ペアでインカレへ",
+      eraTagEn: "Fours & Pairs at Intercollegiates",
+      match: (y) => y >= 1990 && y <= 1999,
+    },
+    {
+      id: "1980s",
+      label: "1980年代",
+      labelEn: "1980s",
+      range: "1980–1989",
+      eraTag: "エイト・女子部再興",
+      eraTagEn: "Eights & Women's Rowing Revival",
+      match: (y) => y >= 1980 && y <= 1989,
+    },
+    {
+      id: "1970s",
+      label: "1970年代",
+      labelEn: "1970s",
+      range: "1970–1979",
+      eraTag: "OX盾参戦・女子部創設",
+      eraTagEn: "Oxford Shield & Women's Squad Founded",
+      match: (y) => y >= 1970 && y <= 1979,
+    },
+    {
+      id: "1960s",
+      label: "1960年代",
+      labelEn: "1960s",
+      range: "1960–1969",
+      eraTag: "漕艇部再興・相模湖初優勝",
+      eraTagEn: "Club Revival & First Lake Sagami Title",
+      match: (y) => y >= 1960 && y <= 1969,
+    },
+    {
+      id: "pre1950s",
+      label: "1920〜40年代",
+      labelEn: "1920s–1940s",
+      range: "1925–1949",
+      eraTag: "創部・戦前・隅田川時代",
+      eraTagEn: "Founding & Prewar Sumida River Era",
+      match: (y) => y < 1960,
+    },
   ];
 
   return defs
     .map((d) => ({
       id: d.id,
       label: d.label,
+      labelEn: d.labelEn,
       range: d.range,
       eraTag: d.eraTag,
+      eraTagEn: d.eraTagEn,
       seasons: sorted.filter((s) => d.match(s.year)),
     }))
     .filter((g) => g.seasons.length > 0);
@@ -49,6 +126,7 @@ export default function ResultsTabs({
   seasons: SeasonResults[];
   archiveSeasons?: SeasonResults[];
 }) {
+  const { isEn } = useLang();
   const [activeRecent, setActiveRecent] = useState(0);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [selectedDecadeId, setSelectedDecadeId] = useState<string | null>(null);
@@ -127,7 +205,7 @@ export default function ResultsTabs({
       {/* ===== デフォルト年度タブ（2026〜2022）＋ 端の過去アーカイブ切替ボタン ===== */}
       <div
         role="tablist"
-        aria-label="年度"
+        aria-label={isEn ? "Season" : "年度"}
         onKeyDown={onKey}
         className="sticky top-[62px] z-20 -mx-4 flex flex-wrap items-center justify-center gap-2 bg-paper/95 px-4 py-3 backdrop-blur md:top-[84px] md:mx-0 md:rounded-full md:bg-[#fdfbf7] md:p-1.5 md:shadow-sm md:ring-1 md:ring-black/5 dark:md:bg-[#222632] dark:md:ring-white/10"
       >
@@ -153,7 +231,7 @@ export default function ResultsTabs({
               )}
             >
               {s.year}
-              <span className="ml-0.5 text-xs">年</span>
+              {!isEn && <span className="ml-0.5 text-xs">年</span>}
             </button>
           );
         })}
@@ -174,9 +252,9 @@ export default function ResultsTabs({
               )}
             >
               <History className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
-              <span>過去の戦績</span>
+              <span>{isEn ? "Past Archive" : "過去の戦績"}</span>
               <span className="hidden font-display text-[11px] opacity-80 sm:inline">
-                〜{latestArchiveYear}
+                {isEn ? `–${latestArchiveYear}` : `〜${latestArchiveYear}`}
               </span>
               <ChevronDown
                 className={cn("h-3.5 w-3.5 transition-transform duration-200", archiveOpen && "rotate-180")}
@@ -202,7 +280,9 @@ export default function ResultsTabs({
                   HISTORICAL ARCHIVE
                 </p>
                 <h3 className="mt-1 font-serif text-lg font-bold text-ink sm:text-xl">
-                  過去の試合実績（{earliestYear}年〜{latestArchiveYear}年・全{archiveSeasons.length}年分）
+                  {isEn
+                    ? `Historical Race Records (${earliestYear}–${latestArchiveYear} · ${archiveSeasons.length} Seasons)`
+                    : `過去の試合実績（${earliestYear}年〜${latestArchiveYear}年・全${archiveSeasons.length}年分）`}
                 </h3>
               </div>
               <button
@@ -211,7 +291,7 @@ export default function ResultsTabs({
                 className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start border-b-2 border-black/20 bg-white/75 px-3.5 py-2 text-xs font-bold text-ink shadow-[0_6px_14px_-10px_rgba(31,41,55,0.45)] transition hover:-translate-y-0.5 hover:border-enji hover:text-enji hover:shadow-[0_8px_18px_-10px_rgba(122,35,50,0.45)] sm:self-auto dark:border-white/25 dark:bg-[#222632] dark:text-[#f2ede5]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                最新の戦績（2022〜2026）へ戻る
+                {isEn ? "Back to Recent Seasons (2022–2026)" : "最新の戦績（2022〜2026）へ戻る"}
               </button>
             </div>
 
@@ -222,7 +302,7 @@ export default function ResultsTabs({
                   <span className="inline-grid h-5 w-5 place-items-center bg-enji font-display text-[11px] text-white">
                     1
                   </span>
-                  年代を選択してください
+                  {isEn ? "Select an Era / Decade" : "年代を選択してください"}
                 </p>
 
                 <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
@@ -236,13 +316,15 @@ export default function ResultsTabs({
                       <div className="min-w-0">
                         <div className="flex items-baseline gap-2.5">
                           <span className="whitespace-nowrap font-display text-base font-bold tracking-wide text-ink group-hover:text-enji sm:text-lg">
-                            {d.label}
+                            {isEn ? d.labelEn : d.label}
                           </span>
                           <span className="text-[11px] font-bold text-enji/85">
-                            {d.seasons.length}年分
+                            {isEn ? `${d.seasons.length} yrs` : `${d.seasons.length}年分`}
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-nezumi-dark">{d.eraTag}</p>
+                        <p className="mt-0.5 truncate text-xs text-nezumi-dark">
+                          {isEn ? d.eraTagEn : d.eraTag}
+                        </p>
                       </div>
                       <ChevronDown
                         className="h-4 w-4 shrink-0 text-nezumi transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-enji"
@@ -259,11 +341,13 @@ export default function ResultsTabs({
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-enji bg-enji px-4 py-3.5 text-white shadow-[0_10px_22px_-12px_rgba(122,35,50,0.65)] sm:px-5">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="font-display text-lg font-bold tracking-wide sm:text-xl">
-                      {selectedDecade.label}
+                      {isEn ? selectedDecade.labelEn : selectedDecade.label}
                     </span>
-                    <span className="text-xs text-white/85">{selectedDecade.eraTag}</span>
+                    <span className="text-xs text-white/85">
+                      {isEn ? selectedDecade.eraTagEn : selectedDecade.eraTag}
+                    </span>
                     <span className="border-b border-white/40 pb-0.5 text-[11px] font-bold text-white/95">
-                      全{selectedDecade.seasons.length}年分
+                      {isEn ? `${selectedDecade.seasons.length} Seasons` : `全${selectedDecade.seasons.length}年分`}
                     </span>
                   </div>
                   <button
@@ -272,7 +356,7 @@ export default function ResultsTabs({
                     className="inline-flex cursor-pointer items-center gap-1.5 border-b border-white/65 px-2 py-1 text-xs font-bold text-white transition hover:border-white hover:bg-white/12"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                    他の年代を選ぶ
+                    {isEn ? "Choose Another Era" : "他の年代を選ぶ"}
                   </button>
                 </div>
 
@@ -283,10 +367,12 @@ export default function ResultsTabs({
                       <span className="inline-grid h-5 w-5 place-items-center bg-enji font-display text-[11px] text-white">
                         2
                       </span>
-                      年を選択
+                      {isEn ? "Select a Year" : "年を選択"}
                     </p>
                     <span className="text-[11px] text-nezumi">
-                      ★＝入賞・優勝・準決勝進出などの記録あり
+                      {isEn
+                        ? "★ = Podium, title, or notable finish"
+                        : "★＝入賞・優勝・準決勝進出などの記録あり"}
                     </span>
                   </div>
 
@@ -309,7 +395,7 @@ export default function ResultsTabs({
                         >
                           <span>
                             {s.year}
-                            <span className="ml-0.5 font-sans text-xs font-medium">年</span>
+                            {!isEn && <span className="ml-0.5 font-sans text-xs font-medium">年</span>}
                           </span>
                           {hasStar && (
                             <Star
@@ -340,10 +426,14 @@ export default function ResultsTabs({
                 ARCHIVE
               </span>
               <p className="font-serif text-lg font-bold text-ink sm:text-xl">
-                {activeArchiveSeason.year}年度の大会結果
+                {isEn
+                  ? `${activeArchiveSeason.year} Season Results`
+                  : `${activeArchiveSeason.year}年度の大会結果`}
               </p>
               <span className="text-xs text-nezumi-dark">
-                （{activeArchiveSeason.competitions.length}大会収録）
+                {isEn
+                  ? `(${activeArchiveSeason.competitions.length} ${activeArchiveSeason.competitions.length === 1 ? "regatta" : "regattas"})`
+                  : `（${activeArchiveSeason.competitions.length}大会収録）`}
               </span>
             </div>
             <button
@@ -351,7 +441,7 @@ export default function ResultsTabs({
               onClick={() => setArchiveOpen(false)}
               className="cursor-pointer text-xs font-bold text-enji underline-offset-4 hover:underline"
             >
-              最新年度（2022〜2026年）へ戻る
+              {isEn ? "Back to Recent Seasons (2022–2026)" : "最新年度（2022〜2026年）へ戻る"}
             </button>
           </div>
         )}
@@ -396,9 +486,15 @@ export default function ResultsTabs({
                     <table className="hidden w-full text-sm md:table">
                       <thead>
                         <tr className="text-left text-xs text-nezumi">
-                          <th scope="col" className="w-[24%] px-6 py-3 font-medium">種目</th>
-                          <th scope="col" className="px-6 py-3 font-medium">クルー</th>
-                          <th scope="col" className="w-[34%] px-6 py-3 text-right font-medium">結果</th>
+                          <th scope="col" className="w-[24%] px-6 py-3 font-medium">
+                            {isEn ? "Event" : "種目"}
+                          </th>
+                          <th scope="col" className="px-6 py-3 font-medium">
+                            {isEn ? "Crew" : "クルー"}
+                          </th>
+                          <th scope="col" className="w-[34%] px-6 py-3 text-right font-medium">
+                            {isEn ? "Result" : "結果"}
+                          </th>
                         </tr>
                       </thead>
                       <tbody>

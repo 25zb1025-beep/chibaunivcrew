@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { MousePointerClick } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 type Motto = {
   en: string;
@@ -23,6 +24,7 @@ const hotspots: Record<string, { left: string; top: string; width: string; heigh
  * その言葉の意味が表示されるインタラクティブコンポーネント
  */
 export default function CrestSpirit({ mottos }: { mottos: readonly Motto[] }) {
+  const { isEn } = useLang();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const active = selectedIndex !== null ? mottos[selectedIndex] : null;
 
@@ -34,7 +36,11 @@ export default function CrestSpirit({ mottos }: { mottos: readonly Motto[] }) {
           <div className="pointer-events-none absolute inset-6 rounded-full bg-enji/30 blur-3xl" aria-hidden />
           <Image
             src="/images/logo.png"
-            alt="千葉大学体育会漕艇部の部章（JUSTICE・FORTITUDE・LOVE）"
+            alt={
+              isEn
+                ? "Chiba University Rowing Club Crest (JUSTICE, FORTITUDE, LOVE)"
+                : "千葉大学体育会漕艇部の部章（JUSTICE・FORTITUDE・LOVE）"
+            }
             fill
             sizes="(min-width: 1024px) 400px, 340px"
             className="object-contain drop-shadow-[0_14px_32px_rgba(0,0,0,0.45)]"
@@ -51,7 +57,11 @@ export default function CrestSpirit({ mottos }: { mottos: readonly Motto[] }) {
                 type="button"
                 onClick={() => setSelectedIndex(idx)}
                 aria-pressed={isSelected}
-                aria-label={`部章の「${m.en}（${m.ja}）」の意味を見る`}
+                aria-label={
+                  isEn
+                    ? `View meaning of ${m.en} (${m.ja})`
+                    : `部章の「${m.en}（${m.ja}）」の意味を見る`
+                }
                 style={box}
                 className={cn(
                   "group absolute cursor-pointer rounded-md transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white",
@@ -74,14 +84,20 @@ export default function CrestSpirit({ mottos }: { mottos: readonly Motto[] }) {
 
         <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs text-white/80">
           <MousePointerClick className="h-3.5 w-3.5 text-[#e9cf8f]" aria-hidden />
-          部章の「JUSTICE」「FORTITUDE」「LOVE」をクリック
+          {isEn
+            ? "Click JUSTICE, FORTITUDE, or LOVE on the crest"
+            : "部章の「JUSTICE」「FORTITUDE」「LOVE」をクリック"}
         </p>
       </div>
 
       {/* 右側：選択した言葉の意味表示 */}
       <div className="lg:col-span-6">
         {/* 言葉切り替えボタン（部章クリックと連動） */}
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="部章の言葉を選択">
+        <div
+          className="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label={isEn ? "Select a word from the crest" : "部章の言葉を選択"}
+        >
           {mottos.map((m, idx) => {
             const isSelected = selectedIndex === idx;
             return (
@@ -125,10 +141,12 @@ export default function CrestSpirit({ mottos }: { mottos: readonly Motto[] }) {
             <div className="flex h-full min-h-[140px] flex-col items-start justify-center">
               <p className="font-display text-xs tracking-[0.3em] text-[#e9cf8f]">SELECT A WORD</p>
               <p className="mt-3 font-serif text-xl font-bold text-white md:text-2xl">
-                部章に刻まれた言葉をクリックしてください
+                {isEn ? "Click a word inscribed on the crest" : "部章に刻まれた言葉をクリックしてください"}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
-                左の部章の中にある「JUSTICE」「FORTITUDE」「LOVE」の書物をクリックすると、それぞれに込められた意味が表示されます。
+                {isEn
+                  ? "Select JUSTICE, FORTITUDE, or LOVE on the club crest to discover the spirit behind each word."
+                  : "左の部章の中にある「JUSTICE」「FORTITUDE」「LOVE」の書物をクリックすると、それぞれに込められた意味が表示されます。"}
               </p>
             </div>
           )}

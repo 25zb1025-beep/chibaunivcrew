@@ -14,17 +14,23 @@ import {
 } from "lucide-react";
 import type { Member } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
-type FilterKey = "all" | "officer" | "3年" | "2年" | "1年";
+type FilterKey = "all" | "officer" | "3" | "2" | "1";
+
+function matchesGrade(grade: string, yearDigit: "3" | "2" | "1"): boolean {
+  return grade.trim().startsWith(yearDigit);
+}
 
 export default function MembersSection({ members }: { members: Member[] }) {
+  const { isEn } = useLang();
   const [filter, setFilter] = useState<FilterKey>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const filtered = useMemo(() => {
     if (filter === "all") return members;
     if (filter === "officer") return members.filter((m) => m.officer);
-    return members.filter((m) => m.grade === filter);
+    return members.filter((m) => matchesGrade(m.grade, filter));
   }, [filter, members]);
 
   const activeMember = activeIndex !== null ? filtered[activeIndex] ?? null : null;
@@ -49,11 +55,11 @@ export default function MembersSection({ members }: { members: Member[] }) {
   }, [activeIndex, filtered.length]);
 
   const tabs: { key: FilterKey; label: string; count: number }[] = [
-    { key: "all", label: "全員", count: members.length },
-    { key: "officer", label: "幹部", count: members.filter((m) => m.officer).length },
-    { key: "3年", label: "3年", count: members.filter((m) => m.grade === "3年").length },
-    { key: "2年", label: "2年", count: members.filter((m) => m.grade === "2年").length },
-    { key: "1年", label: "1年", count: members.filter((m) => m.grade === "1年").length },
+    { key: "all", label: isEn ? "All" : "全員", count: members.length },
+    { key: "officer", label: isEn ? "Officers" : "幹部", count: members.filter((m) => m.officer).length },
+    { key: "3", label: isEn ? "3rd Year" : "3年", count: members.filter((m) => matchesGrade(m.grade, "3")).length },
+    { key: "2", label: isEn ? "2nd Year" : "2年", count: members.filter((m) => matchesGrade(m.grade, "2")).length },
+    { key: "1", label: isEn ? "1st Year" : "1年", count: members.filter((m) => matchesGrade(m.grade, "1")).length },
   ];
 
   return (
@@ -80,7 +86,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
           </button>
         ))}
         <span className="ml-auto hidden text-xs text-nezumi sm:inline">
-          各部員をクリックすると詳細プロフィールを表示します
+          {isEn ? "Click any member to view their full profile" : "各部員をクリックすると詳細プロフィールを表示します"}
         </span>
       </div>
 
@@ -136,7 +142,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
 
               {/* ホバー時の「詳細を見る」ピル */}
               <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold text-white opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
-                詳しく見る →
+                {isEn ? "View Profile →" : "詳しく見る →"}
               </span>
             </div>
 
@@ -162,7 +168,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${activeMember.name}の詳細プロフィール`}
+          aria-label={isEn ? `${activeMember.name} profile` : `${activeMember.name}の詳細プロフィール`}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
           onClick={() => setActiveIndex(null)}
         >
@@ -174,7 +180,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
-              aria-label="閉じる"
+              aria-label={isEn ? "Close" : "閉じる"}
               className="absolute right-3.5 top-3.5 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-full bg-black/55 text-white backdrop-blur-xs transition hover:bg-enji md:bg-paper md:text-ink md:hover:bg-enji md:hover:text-white"
             >
               <X className="h-5 w-5" />
@@ -209,7 +215,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
                         i === null ? 0 : (i - 1 + filtered.length) % filtered.length,
                       )
                     }
-                    aria-label="前の部員を見る"
+                    aria-label={isEn ? "Previous member" : "前の部員を見る"}
                     className="absolute left-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/55 text-white ring-1 ring-white/20 backdrop-blur-xs transition hover:bg-enji"
                   >
                     <ChevronLeft className="h-5 w-5" />
@@ -219,7 +225,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
                     onClick={() =>
                       setActiveIndex((i) => (i === null ? 0 : (i + 1) % filtered.length))
                     }
-                    aria-label="次の部員を見る"
+                    aria-label={isEn ? "Next member" : "次の部員を見る"}
                     className="absolute right-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/55 text-white ring-1 ring-white/20 backdrop-blur-xs transition hover:bg-enji"
                   >
                     <ChevronRight className="h-5 w-5" />
@@ -262,9 +268,9 @@ export default function MembersSection({ members }: { members: Member[] }) {
               {/* 属性リスト */}
               <dl className="mt-5 space-y-3 border-y border-black/8 py-5 text-sm">
                 <div className="flex items-start gap-3">
-                  <dt className="flex w-24 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
+                  <dt className="flex w-28 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
                     <GraduationCap className="h-4 w-4 text-enji" aria-hidden />
-                    所属
+                    {isEn ? "Department" : "所属"}
                   </dt>
                   <dd className="flex-1 font-medium text-ink">
                     {activeMember.department ?? activeMember.faculty}
@@ -273,9 +279,9 @@ export default function MembersSection({ members }: { members: Member[] }) {
 
                 {activeMember.highSchool && (
                   <div className="flex items-start gap-3">
-                    <dt className="flex w-24 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
+                    <dt className="flex w-28 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
                       <School className="h-4 w-4 text-enji" aria-hidden />
-                      出身高校
+                      {isEn ? "High School" : "出身高校"}
                     </dt>
                     <dd className="flex-1 font-medium text-ink">{activeMember.highSchool}</dd>
                   </div>
@@ -283,9 +289,9 @@ export default function MembersSection({ members }: { members: Member[] }) {
 
                 {activeMember.sportsHistory && (
                   <div className="flex items-start gap-3">
-                    <dt className="flex w-24 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
+                    <dt className="flex w-28 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
                       <Dumbbell className="h-4 w-4 text-enji" aria-hidden />
-                      出身部活
+                      {isEn ? "Past Sports" : "出身部活"}
                     </dt>
                     <dd className="flex-1 font-medium text-ink">{activeMember.sportsHistory}</dd>
                   </div>
@@ -293,9 +299,9 @@ export default function MembersSection({ members }: { members: Member[] }) {
 
                 {activeMember.hobbies && (
                   <div className="flex items-start gap-3">
-                    <dt className="flex w-24 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
+                    <dt className="flex w-28 shrink-0 items-center gap-1.5 text-xs font-bold text-nezumi-dark">
                       <Heart className="h-4 w-4 text-enji" aria-hidden />
-                      趣味・好物
+                      {isEn ? "Hobbies" : "趣味・好物"}
                     </dt>
                     <dd className="flex-1 font-medium text-ink">{activeMember.hobbies}</dd>
                   </div>

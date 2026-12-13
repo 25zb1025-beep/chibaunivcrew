@@ -4,21 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Mail, Menu, X } from "lucide-react";
-import { navItems, recruitNav, site } from "@/lib/data";
+import { ArrowRight, ChevronDown, ChevronRight, Globe, Mail, Menu, X } from "lucide-react";
+import { site } from "@/lib/data";
 import { cn, external } from "@/lib/utils";
 import CopyButton from "./CopyButton";
 import InstagramIcon from "./InstagramIcon";
+import { useLang } from "./LanguageProvider";
 
 type DrawerSubLink = {
   href: string;
   label: string;
+  labelEn: string;
   isTop?: boolean;
 };
 
 type DrawerSection = {
   href: string;
   label: string;
+  labelEn: string;
   en: string;
   emphasis?: boolean;
   subLinks: DrawerSubLink[];
@@ -28,88 +31,95 @@ const drawerSections: DrawerSection[] = [
   {
     href: "/",
     label: "ホーム",
+    labelEn: "Home",
     en: "HOME",
     subLinks: [
-      { href: "/", label: "ホーム トップ", isTop: true },
-      { href: "/#news", label: "最新のお知らせ" },
-      { href: "/#about", label: "千葉大学漕艇部とは" },
-      { href: "/#highlights", label: "主な実績" },
-      { href: "/#support", label: "応援・ご支援のお願い" },
-      { href: "/#sns", label: "公式SNS" },
+      { href: "/", label: "ホーム トップ", labelEn: "Home Top", isTop: true },
+      { href: "/#news", label: "最新のお知らせ", labelEn: "Latest News" },
+      { href: "/#about", label: "千葉大学漕艇部とは", labelEn: "About Us" },
+      { href: "/#highlights", label: "主な実績", labelEn: "Achievements" },
+      { href: "/#support", label: "応援・ご支援のお願い", labelEn: "Support Us" },
+      { href: "/#sns", label: "公式SNS", labelEn: "Official SNS" },
     ],
   },
   {
     href: "/about",
     label: "部について",
+    labelEn: "About",
     en: "ABOUT US",
     subLinks: [
-      { href: "/about", label: "部について トップ", isTop: true },
-      { href: "/about#intro", label: "部紹介" },
-      { href: "/about#schedule", label: "年間スケジュール" },
-      { href: "/about#members", label: "部員紹介" },
+      { href: "/about", label: "部について トップ", labelEn: "About Top", isTop: true },
+      { href: "/about#intro", label: "部紹介", labelEn: "Introduction" },
+      { href: "/about#schedule", label: "年間スケジュール", labelEn: "Annual Schedule" },
+      { href: "/about#members", label: "部員紹介", labelEn: "Members" },
     ],
   },
   {
     href: "/history",
     label: "歴史",
+    labelEn: "History",
     en: "HISTORY",
     subLinks: [
-      { href: "/history", label: "歴史 トップ", isTop: true },
-      { href: "/history#chronicle", label: "アーカイブ写真ギャラリー" },
-      { href: "/history#ch1", label: "第1章 創部（1924–60）" },
-      { href: "/history#ch2", label: "第2章 再興（1961–71）" },
-      { href: "/history#ch3", label: "第3章 エイト時代（1972–87）" },
-      { href: "/history#ch4", label: "第4章 フォアでインカレへ（1988–99）" },
-      { href: "/history#ch5", label: "第5章 少数危機（2000–12）" },
-      { href: "/history#ch6", label: "第6章 次の100年へ（2013–）" },
+      { href: "/history", label: "歴史 トップ", labelEn: "History Top", isTop: true },
+      { href: "/history#chronicle", label: "アーカイブ写真ギャラリー", labelEn: "Archival Photo Gallery" },
+      { href: "/history#ch1", label: "第1章 創部（1924–60）", labelEn: "Ch.1 Founding (1924–60)" },
+      { href: "/history#ch2", label: "第2章 再興（1961–71）", labelEn: "Ch.2 Revival (1961–71)" },
+      { href: "/history#ch3", label: "第3章 エイト時代（1972–87）", labelEn: "Ch.3 Eight Era (1972–87)" },
+      { href: "/history#ch4", label: "第4章 フォアでインカレへ（1988–99）", labelEn: "Ch.4 Four Era (1988–99)" },
+      { href: "/history#ch5", label: "第5章 少数危機（2000–12）", labelEn: "Ch.5 Small-Squad Era (2000–12)" },
+      { href: "/history#ch6", label: "第6章 次の100年へ（2013–）", labelEn: "Ch.6 Next Century (2013–)" },
     ],
   },
   {
     href: "/results",
     label: "戦績",
+    labelEn: "Results",
     en: "RESULTS",
     subLinks: [
-      { href: "/results", label: "戦績 トップ", isTop: true },
-      { href: "/results#latest-result", label: "最新のレース結果" },
-      { href: "/results#results-list", label: "年度別 大会結果（2022–2026）" },
-      { href: "/results#archive", label: "過去の戦績アーカイブ（〜2021）" },
+      { href: "/results", label: "戦績 トップ", labelEn: "Results Top", isTop: true },
+      { href: "/results#latest-result", label: "最新のレース結果", labelEn: "Latest Race Result" },
+      { href: "/results#results-list", label: "年度別 大会結果（2022–2026）", labelEn: "Season Results (2022–2026)" },
+      { href: "/results#archive", label: "過去の戦績アーカイブ（〜2021）", labelEn: "Historical Archive (–2021)" },
     ],
   },
   {
     href: "/news",
     label: "お知らせ",
+    labelEn: "News",
     en: "NEWS",
     subLinks: [
-      { href: "/news", label: "すべてのお知らせ", isTop: true },
-      { href: "/news?category=大会", label: "大会" },
-      { href: "/news?category=新歓", label: "新歓" },
-      { href: "/news?category=活動報告", label: "活動報告" },
-      { href: "/news?category=ご支援", label: "ご支援" },
+      { href: "/news", label: "すべてのお知らせ", labelEn: "All News", isTop: true },
+      { href: "/news?category=大会", label: "大会", labelEn: "Races" },
+      { href: "/news?category=新歓", label: "新歓", labelEn: "Recruit" },
+      { href: "/news?category=活動報告", label: "活動報告", labelEn: "Reports" },
+      { href: "/news?category=ご支援", label: "ご支援", labelEn: "Support" },
     ],
   },
   {
     href: "/contact",
     label: "お問い合わせ",
+    labelEn: "Contact",
     en: "CONTACT",
     subLinks: [
-      { href: "/contact", label: "お問い合わせ トップ", isTop: true },
-      { href: "/contact#purpose", label: "用途別のお問い合わせ先" },
-      { href: "/contact#email-sns", label: "公式メール・Instagram" },
-      { href: "/contact#access", label: "活動拠点・アクセス" },
+      { href: "/contact", label: "お問い合わせ トップ", labelEn: "Contact Top", isTop: true },
+      { href: "/contact#purpose", label: "用途別のお問い合わせ先", labelEn: "Inquiries by Purpose" },
+      { href: "/contact#email-sns", label: "公式メール・Instagram", labelEn: "Email & Instagram" },
+      { href: "/contact#access", label: "活動拠点・アクセス", labelEn: "Boathouse & Access" },
     ],
   },
   {
     href: "/recruit",
     label: "入部・見学",
+    labelEn: "Join Us",
     en: "JOIN US",
     emphasis: true,
     subLinks: [
-      { href: "/recruit", label: "入部・見学 トップ", isTop: true },
-      { href: "/recruit#message", label: "新入生へのメッセージ" },
-      { href: "/recruit#points", label: "漕艇部の魅力" },
-      { href: "/recruit#flow", label: "見学・試乗会の流れ" },
-      { href: "/recruit#apply", label: "見学・体験の申し込み方法" },
-      { href: "/recruit#faq", label: "よくある質問（FAQ）" },
+      { href: "/recruit", label: "入部・見学 トップ", labelEn: "Join Us Top", isTop: true },
+      { href: "/recruit#message", label: "新入生へのメッセージ", labelEn: "Message for Freshmen" },
+      { href: "/recruit#points", label: "漕艇部の魅力", labelEn: "Why Rowing" },
+      { href: "/recruit#flow", label: "見学・試乗会の流れ", labelEn: "Visit & Trial Flow" },
+      { href: "/recruit#apply", label: "見学・体験の申し込み方法", labelEn: "How to Apply" },
+      { href: "/recruit#faq", label: "よくある質問（FAQ）", labelEn: "FAQ" },
     ],
   },
 ];
@@ -121,6 +131,7 @@ const sectionByHref = Object.fromEntries(drawerSections.map((s) => [s.href, s]))
 
 export default function Header() {
   const pathname = usePathname();
+  const { isEn, setLang } = useLang();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -248,19 +259,20 @@ export default function Header() {
   const dividerColor = solid ? "bg-enji/85" : isHome ? "bg-[#d63b54] shadow-[0_1px_4px_rgba(0,0,0,0.45)]" : "bg-[#f0d89a]/85";
 
   const compactBarItems = [
-    { href: "/about", label: "部について", emphasis: false },
-    { href: "/history", label: "歴史", emphasis: false },
-    { href: "/results", label: "戦績", emphasis: false },
-    { href: "/news", label: "お知らせ", emphasis: false },
-    { href: recruitNav.href, label: recruitNav.label, emphasis: true },
+    { href: "/about", label: isEn ? "About" : "部について", emphasis: false },
+    { href: "/history", label: isEn ? "History" : "歴史", emphasis: false },
+    { href: "/results", label: isEn ? "Results" : "戦績", emphasis: false },
+    { href: "/news", label: isEn ? "News" : "お知らせ", emphasis: false },
+    { href: "/recruit", label: isEn ? "Join Us" : "入部・見学", emphasis: true },
   ];
 
-  const desktopBarItems = [
-    ...navItems.map((it) => ({ ...it, emphasis: false })),
-    { ...recruitNav, emphasis: true },
-  ];
+  const desktopBarItems = drawerSections.map((s) => ({
+    href: s.href,
+    label: isEn ? s.labelEn : s.label,
+    emphasis: Boolean(s.emphasis),
+  }));
 
-  /** PC・タブレット横向き用：背景透明＋軽やかなぼかしで写真に直接乗るドロップダウン */
+  /** PC・タブレット横向き用：背景完全透明で写真に直接乗るドロップダウン（ぼかしなし） */
   const renderBarDropdown = (href: string, alignRight: boolean) => {
     const section = sectionByHref[href];
     if (!section) return null;
@@ -278,12 +290,7 @@ export default function Header() {
             : "pointer-events-none -translate-y-1.5 opacity-0",
         )}
       >
-        <div
-          className="min-w-[204px] bg-transparent px-3.5 py-2 backdrop-blur-[7px]"
-          style={{
-            WebkitBackdropFilter: "blur(7px)",
-          }}
-        >
+        <div className="min-w-[204px] bg-transparent px-3.5 py-2">
           {/* 上端の極薄アクセントライン */}
           <div
             className="mb-1 h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#e8637a]/85 to-transparent"
@@ -301,7 +308,7 @@ export default function Header() {
                     sub.isTop && "text-[#ffe6a8]",
                   )}
                 >
-                  <span>{sub.label}</span>
+                  <span>{isEn ? sub.labelEn : sub.label}</span>
                   <ChevronRight
                     className="h-3.5 w-3.5 shrink-0 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
                     aria-hidden
@@ -314,6 +321,64 @@ export default function Header() {
       </div>
     );
   };
+
+  /** コンパクトな言語切り替え（JP / EN） */
+  const renderLangToggle = (tone: "hero" | "menu", tabIndex?: number) => (
+    <div
+      role="group"
+      aria-label={isEn ? "Language switcher" : "言語切り替え"}
+      className={cn(
+        "inline-flex shrink-0 items-center font-display text-[11px] font-semibold tracking-[0.14em]",
+        tone === "hero"
+          ? "ml-2 gap-0.5 border-l border-white/30 pl-2.5 text-white/75"
+          : "gap-1 border-b border-black/15 pb-0.5 text-nezumi dark:border-white/15",
+      )}
+    >
+      <Globe
+        className={cn("mr-0.5 h-3 w-3 shrink-0", tone === "hero" ? "text-white/80" : "text-enji")}
+        aria-hidden
+      />
+      <button
+        type="button"
+        tabIndex={tabIndex}
+        onClick={() => setLang("ja")}
+        aria-pressed={!isEn}
+        className={cn(
+          "cursor-pointer px-1 py-0.5 transition-colors",
+          tone === "hero"
+            ? !isEn
+              ? "text-white underline decoration-[#ffe6a8] decoration-2 underline-offset-4"
+              : "text-white/60 hover:text-white"
+            : !isEn
+              ? "text-enji underline decoration-2 underline-offset-4"
+              : "text-nezumi hover:text-ink dark:hover:text-white",
+        )}
+      >
+        JP
+      </button>
+      <span className={tone === "hero" ? "text-white/40" : "text-nezumi/45"} aria-hidden>
+        /
+      </span>
+      <button
+        type="button"
+        tabIndex={tabIndex}
+        onClick={() => setLang("en")}
+        aria-pressed={isEn}
+        className={cn(
+          "cursor-pointer px-1 py-0.5 transition-colors",
+          tone === "hero"
+            ? isEn
+              ? "text-[#ffe6a8] underline decoration-[#ffe6a8] decoration-2 underline-offset-4"
+              : "text-white/60 hover:text-white"
+            : isEn
+              ? "text-enji underline decoration-2 underline-offset-4"
+              : "text-nezumi hover:text-ink dark:hover:text-white",
+        )}
+      >
+        EN
+      </button>
+    </div>
+  );
 
   return (
     <>
@@ -337,7 +402,7 @@ export default function Header() {
                 ? "rounded-full bg-white/75 py-1 pl-1.5 pr-3.5 shadow-xs ring-1 ring-black/5 backdrop-blur-sm sm:py-1.5 sm:pl-2 sm:pr-5 dark:bg-[#1a1d26]/75 dark:ring-white/15"
                 : "",
             )}
-            aria-label={`${site.name} ホーム`}
+            aria-label={isEn ? "Chiba University Rowing Club Home" : `${site.name} ホーム`}
           >
             <Image
               src="/images/logo.png"
@@ -353,7 +418,10 @@ export default function Header() {
               priority
             />
             <span className="flex flex-col leading-none">
-              <span className="sr-only">千葉大学体育会漕艇部</span>
+              <span className="sr-only">
+                {isEn ? "Chiba University Rowing Club" : "千葉大学体育会漕艇部"}
+              </span>
+              {/* 実筆「千葉大学漕艇部」は英語モードでもそのまま保持 */}
               <Image
                 src="/images/calligraphy-title.png"
                 alt="千葉大学漕艇部"
@@ -384,11 +452,11 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* 右側エリア：PCナビ／タブレット横5項目バー（ホバー・タップで透明ぼかしドロップダウン＋スクロールで引っ込む）＋三本線メニュー */}
+          {/* 右側エリア：PCナビ／タブレット横5項目バー（ホバー・タップで完全透明ドロップダウン＋スクロールで引っ込む）＋三本線メニュー */}
           <div className="relative flex items-center gap-1.5 sm:gap-2">
             {/* PC ナビ（>= 1024px） */}
             <nav
-              aria-label="メインナビゲーション"
+              aria-label={isEn ? "Main Navigation" : "メインナビゲーション"}
               aria-hidden={scrolled || open}
               className={cn(
                 "hidden items-center transition-all duration-300 ease-out lg:flex",
@@ -417,7 +485,7 @@ export default function Header() {
                       onPointerDown={handleBarPointerDown}
                       onClick={(e) => handleBarClick(e, item.href)}
                       className={cn(
-                        "inline-flex items-center gap-1 whitespace-nowrap rounded px-4 py-2 text-[15.5px] font-bold tracking-wide transition-all active:translate-y-px xl:px-4.5 xl:text-base",
+                        "inline-flex items-center gap-1 whitespace-nowrap rounded px-3.5 py-2 text-[15px] font-bold tracking-wide transition-all active:translate-y-px xl:px-4 xl:text-[15.5px]",
                         solid
                           ? item.emphasis
                             ? active
@@ -442,11 +510,14 @@ export default function Header() {
                   </div>
                 );
               })}
+
+              {/* PCトップメニュー右端の小さな言語切り替え（JP / EN） */}
+              {renderLangToggle("hero", scrolled || open ? -1 : undefined)}
             </nav>
 
             {/* タブレット・横画面5項目バー（540px〜1023px） */}
             <nav
-              aria-label="主要ページメニュー"
+              aria-label={isEn ? "Primary Menu" : "主要ページメニュー"}
               aria-hidden={scrolled || open}
               className={cn(
                 "hidden items-center transition-all duration-300 ease-out min-[540px]:flex lg:hidden",
@@ -506,7 +577,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "メニューを閉じる" : "メニューを開く"}
+              aria-label={isEn ? (open ? "Close menu" : "Open menu") : open ? "メニューを閉じる" : "メニューを開く"}
               className={cn(
                 "grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full transition-all duration-300 lg:absolute lg:right-0",
                 open
@@ -536,7 +607,7 @@ export default function Header() {
             )}
           >
             <nav
-              aria-label="モバイル主要メニュー"
+              aria-label={isEn ? "Mobile Primary Menu" : "モバイル主要メニュー"}
               className="flex items-center justify-between px-2.5 pb-2 pt-0"
             >
               {compactBarItems.map((btn, idx) => {
@@ -549,7 +620,10 @@ export default function Header() {
                       tabIndex={scrolled ? -1 : undefined}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex items-center justify-center whitespace-nowrap rounded px-1 py-1 text-[13.5px] font-bold tracking-wide transition-colors min-[375px]:text-[14.5px] min-[405px]:text-[15px]",
+                        "inline-flex items-center justify-center whitespace-nowrap rounded px-1 py-1 font-bold tracking-wide transition-colors",
+                        isEn
+                          ? "text-[12.5px] min-[375px]:text-[13.5px] min-[405px]:text-[14px]"
+                          : "text-[13.5px] min-[375px]:text-[14.5px] min-[405px]:text-[15px]",
                         solid
                           ? btn.emphasis
                             ? active
@@ -585,10 +659,16 @@ export default function Header() {
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <nav className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-5 pb-12 pt-20 sm:px-6 md:pt-24" aria-label="サイトナビゲーション">
-          <p className="mb-4 text-xs tracking-wider text-nezumi">
-            各項目をタップすると、ページ内の移動先を選べます。
-          </p>
+        <nav
+          className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-5 pb-12 pt-20 sm:px-6 md:pt-24"
+          aria-label={isEn ? "Site Navigation" : "サイトナビゲーション"}
+        >
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs tracking-wider text-nezumi">
+              {isEn ? "Tap any section to jump directly." : "各項目をタップすると、ページ内の移動先を選べます。"}
+            </p>
+            {renderLangToggle("menu", open ? undefined : -1)}
+          </div>
 
           <ul className="border-t border-enji/35 dark:border-white/15">
             {drawerSections.map((section, i) => {
@@ -622,11 +702,13 @@ export default function Header() {
                           active || isExpanded || section.emphasis ? "text-enji" : "text-ink group-hover:text-enji",
                         )}
                       >
-                        {section.label}
+                        {isEn ? section.labelEn : section.label}
                       </span>
-                      <span className="font-display text-[10px] tracking-[0.22em] text-nezumi">
-                        {section.en}
-                      </span>
+                      {!isEn && (
+                        <span className="font-display text-[10px] tracking-[0.22em] text-nezumi">
+                          {section.en}
+                        </span>
+                      )}
                     </div>
                     <ChevronDown
                       className={cn(
@@ -661,7 +743,7 @@ export default function Header() {
                                     : "text-ink/90 hover:text-enji dark:text-[#f2ede5]",
                                 )}
                               >
-                                <span className="truncate">{sub.label}</span>
+                                <span className="truncate">{isEn ? sub.labelEn : sub.label}</span>
                                 {sub.isTop ? (
                                   <ArrowRight
                                     className="h-3.5 w-3.5 shrink-0 text-enji transition-transform group-hover:translate-x-0.5"
@@ -689,14 +771,14 @@ export default function Header() {
             <a href={site.instagram.shinkan.url} {...external} className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-enji to-[#a8344a] p-4 text-white">
               <InstagramIcon className="h-6 w-6" />
               <span className="text-sm">
-                <span className="block text-xs opacity-80">新歓アカウント</span>
+                <span className="block text-xs opacity-80">{isEn ? "Recruitment Account" : "新歓アカウント"}</span>
                 {site.instagram.shinkan.handle}
               </span>
             </a>
             <a href={site.instagram.main.url} {...external} className="flex items-center gap-3 rounded-2xl border border-black/10 p-4 text-ink">
               <InstagramIcon className="h-6 w-6" />
               <span className="text-sm">
-                <span className="block text-xs text-nezumi">公式アカウント</span>
+                <span className="block text-xs text-nezumi">{isEn ? "Official Account" : "公式アカウント"}</span>
                 {site.instagram.main.handle}
               </span>
             </a>
@@ -705,7 +787,7 @@ export default function Header() {
                 <Mail className="h-5 w-5 shrink-0 text-enji" aria-hidden />
                 <span className="break-all text-sm">{site.email}</span>
               </span>
-              <CopyButton text={site.email} label="コピー" className="!px-4 !py-2 !text-xs" />
+              <CopyButton text={site.email} label="コピー" labelEn="Copy" className="!px-4 !py-2 !text-xs" />
             </div>
           </div>
         </nav>

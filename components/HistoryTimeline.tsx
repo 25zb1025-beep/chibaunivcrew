@@ -17,6 +17,7 @@ import {
 import { ButtonLink, Container } from "@/components/ui";
 import type { HistoryChapter, HistoryChapterId, HistoryItem, HistoryPhoto } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 type Props = {
   chapters: HistoryChapter[];
@@ -33,11 +34,19 @@ type LightboxPhoto = {
 };
 
 /** 写真のない大きな節目向けの記念プレート情報 */
-const milestoneCallouts: Record<number, { eyebrow: string; stat: string; note: string }> = {
+const milestoneCalloutsJa: Record<number, { eyebrow: string; stat: string; note: string }> = {
   1964: {
     eyebrow: "REVIVAL",
     stat: "銀ねず復活",
     note: "全学組織「千葉大学漕艇部」第1回総会開催。ナックルフォア MC001・エイト C801 納艇。",
+  },
+};
+
+const milestoneCalloutsEn: Record<number, { eyebrow: string; stat: string; note: string }> = {
+  1964: {
+    eyebrow: "REVIVAL",
+    stat: "Silver Gray Reborn",
+    note: "First general assembly of the university-wide Chiba University Rowing Club. Knuckle four MC001 and eight C801 delivered.",
   },
 };
 
@@ -52,12 +61,14 @@ function getItemPhotos(item: HistoryItem): HistoryPhoto[] {
 }
 
 export default function HistoryTimeline({ chapters, items }: Props) {
+  const { isEn } = useLang();
   const [activeChapter, setActiveChapter] = useState<HistoryChapterId | "all">("all");
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
   const [majorDetailsOpen, setMajorDetailsOpen] = useState<Record<string, boolean>>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const itemKey = (item: HistoryItem) => `${item.year}-${item.title}`;
+  const milestoneCallouts = isEn ? milestoneCalloutsEn : milestoneCalloutsJa;
+  const itemKey = (item: HistoryItem) => `${item.year}-${item.chapter}-${item.yearLabel ?? ""}`;
 
   const visibleItems = useMemo(
     () => (activeChapter === "all" ? items : items.filter((i) => i.chapter === activeChapter)),
@@ -190,7 +201,9 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                 100TH ANNIVERSARY CHRONICLE
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-nezumi-dark">
-                {chapters.length}つの時代と{items.length}の節目を編纂しました。大きな節目は常時表示し、各年代の出来事や当時の写真はクリックで詳しくご覧いただけます。
+                {isEn
+                  ? `Curated across ${chapters.length} eras and ${items.length} milestones. Major milestones are always open; click any other year to read its story and archival photos.`
+                  : `${chapters.length}つの時代と${items.length}の節目を編纂しました。大きな節目は常時表示し、各年代の出来事や当時の写真はクリックで詳しくご覧いただけます。`}
               </p>
             </div>
             <button
@@ -201,12 +214,12 @@ export default function HistoryTimeline({ chapters, items }: Props) {
               {allSecondaryExpanded ? (
                 <>
                   <ChevronsDownUp className="h-3.5 w-3.5" aria-hidden />
-                  主な節目のみ表示
+                  {isEn ? "Show Major Milestones Only" : "主な節目のみ表示"}
                 </>
               ) : (
                 <>
                   <ChevronsUpDown className="h-3.5 w-3.5" aria-hidden />
-                  すべての年を開く
+                  {isEn ? "Expand All Years" : "すべての年を開く"}
                 </>
               )}
             </button>
@@ -217,7 +230,9 @@ export default function HistoryTimeline({ chapters, items }: Props) {
             <div className="mb-2.5 flex items-center justify-between text-[11px] text-nezumi-dark">
               <span className="inline-flex items-center gap-1.5 font-bold tracking-wider text-ink/80">
                 <Camera className="h-3.5 w-3.5 text-enji" aria-hidden />
-                アーカイブ写真ギャラリー（{allPhotos.length}枚・クリックで拡大）
+                {isEn
+                  ? `Archival Photo Gallery (${allPhotos.length} photos · click to enlarge)`
+                  : `アーカイブ写真ギャラリー（${allPhotos.length}枚・クリックで拡大）`}
               </span>
               <span className="hidden font-display tracking-widest text-nezumi sm:inline">
                 1924 → 2026
@@ -230,7 +245,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-ink/10 ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:ring-enji focus-visible:outline-2 focus-visible:outline-enji sm:h-[72px] sm:w-28"
-                  aria-label={`${photo.yearText}年 ${photo.title}の写真を拡大表示`}
+                  aria-label={isEn ? `Enlarge ${photo.yearText} ${photo.title}` : `${photo.yearText}年 ${photo.title}の写真を拡大表示`}
                 >
                   <Image
                     src={photo.src}
@@ -263,7 +278,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                 : "border border-black/10 bg-white text-nezumi-dark hover:border-enji/40 hover:text-enji",
             )}
           >
-            すべて（{items.length}）
+            {isEn ? `All (${items.length})` : `すべて（${items.length}）`}
           </button>
           {chapters.map((ch, idx) => (
             <button
@@ -278,7 +293,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
               )}
             >
               <span className="mr-1 font-display opacity-75">0{idx + 1}</span>
-              {ch.title.split("〜")[0].trim()}
+              {ch.title.split(/[〜—:]/)[0].trim()}
             </button>
           ))}
         </div>
@@ -385,7 +400,15 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                                 aria-expanded={detailsOpen}
                                 className="inline-flex items-center gap-1.5 text-xs font-bold text-enji transition hover:text-enji-dark"
                               >
-                                <span>{detailsOpen ? "詳細を閉じる" : "当時のエピソードを読む"}</span>
+                                <span>
+                                  {isEn
+                                    ? detailsOpen
+                                      ? "Hide Details"
+                                      : "Read Full Story"
+                                    : detailsOpen
+                                      ? "詳細を閉じる"
+                                      : "当時のエピソードを読む"}
+                                </span>
                                 <ChevronDown
                                   className={cn(
                                     "h-3.5 w-3.5 transition-transform duration-200",
@@ -420,7 +443,11 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                                   type="button"
                                   onClick={() => openLightboxBySrc(photo.src!)}
                                   className="relative block w-full overflow-hidden rounded-lg text-left focus-visible:outline-2 focus-visible:outline-enji"
-                                  aria-label={`${yearText}年の写真${itemPhotos.length > 1 ? ` ${pIdx + 1}` : ""}を拡大表示`}
+                                  aria-label={
+                                    isEn
+                                      ? `Enlarge ${yearText} photo${itemPhotos.length > 1 ? ` ${pIdx + 1}` : ""}`
+                                      : `${yearText}年の写真${itemPhotos.length > 1 ? ` ${pIdx + 1}` : ""}を拡大表示`
+                                  }
                                 >
                                   <img
                                     src={photo.src}
@@ -433,7 +460,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                                   />
                                   <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white opacity-90 backdrop-blur-xs transition group-hover:bg-enji">
                                     <Expand className="h-3 w-3" aria-hidden />
-                                    拡大
+                                    {isEn ? "Zoom" : "拡大"}
                                   </span>
                                 </button>
                                 {photo.caption && (
@@ -523,7 +550,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                                 {item.image?.src && (
                                   <span className="inline-flex items-center gap-1 rounded-full bg-enji-light px-2 py-0.5 text-[10px] font-bold text-enji">
                                     <Camera className="h-3 w-3" aria-hidden />
-                                    写真あり
+                                    {isEn ? "Photo" : "写真あり"}
                                   </span>
                                 )}
                               </div>
@@ -580,7 +607,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                                     type="button"
                                     onClick={() => openLightboxBySrc(item.image!.src!)}
                                     className="relative block w-full overflow-hidden rounded-lg"
-                                    aria-label={`${yearText}年の写真を拡大表示`}
+                                    aria-label={isEn ? `Enlarge ${yearText} photo` : `${yearText}年の写真を拡大表示`}
                                   >
                                     <img
                                       src={item.image.src}
@@ -614,7 +641,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                               type="button"
                               onClick={() => openLightboxBySrc(item.image!.src!)}
                               className="relative block w-full overflow-hidden rounded-lg text-left focus-visible:outline-2 focus-visible:outline-enji"
-                              aria-label={`${yearText}年の写真を拡大表示`}
+                              aria-label={isEn ? `Enlarge ${yearText} photo` : `${yearText}年の写真を拡大表示`}
                             >
                               <img
                                 src={item.image.src}
@@ -624,7 +651,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                               />
                               <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white opacity-90 backdrop-blur-xs transition group-hover:bg-enji">
                                 <Expand className="h-3 w-3" aria-hidden />
-                                拡大
+                                {isEn ? "Zoom" : "拡大"}
                               </span>
                             </button>
                             {item.image.caption && (
@@ -650,25 +677,29 @@ export default function HistoryTimeline({ chapters, items }: Props) {
             aria-hidden
           />
           <p className="font-display text-sm tracking-[0.35em] text-enji">AND BEYOND</p>
-          <p className="mt-2 font-serif text-2xl font-bold text-ink md:text-3xl">次の100年へ。</p>
+          <p className="mt-2 font-serif text-2xl font-bold text-ink md:text-3xl">
+            {isEn ? "Toward the Next Century." : "次の100年へ。"}
+          </p>
           <p className="mt-3 text-sm text-nezumi-dark md:text-base">
-            新しい歴史を刻むのは、あなたかもしれません。
+            {isEn
+              ? "The next chapter of our history could be written by you."
+              : "新しい歴史を刻むのは、あなたかもしれません。"}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/recruit">見学・入部について</ButtonLink>
+            <ButtonLink href="/recruit">{isEn ? "Visit & Join Us" : "見学・入部について"}</ButtonLink>
             <ButtonLink href="/results" variant="secondary">
-              近年の戦績を見る
+              {isEn ? "View Race Results" : "近年の戦績を見る"}
             </ButtonLink>
           </div>
           {activeChapter !== "all" && (
             <p className="mt-5 text-xs text-nezumi-dark">
-              現在「{chapterMap[activeChapter].title}」を表示中 —{" "}
+              {isEn ? `Showing "${chapterMap[activeChapter].title}" — ` : `現在「${chapterMap[activeChapter].title}」を表示中 — `}
               <button
                 type="button"
                 onClick={() => setActiveChapter("all")}
                 className="font-bold text-enji underline underline-offset-4"
               >
-                全時代を表示する
+                {isEn ? "Show all eras" : "全時代を表示する"}
               </button>
             </p>
           )}
@@ -680,7 +711,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="歴史写真の拡大表示"
+          aria-label={isEn ? "Archival photo viewer" : "歴史写真の拡大表示"}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm sm:p-6"
           onClick={() => setLightboxIndex(null)}
         >
@@ -701,7 +732,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
-                aria-label="閉じる"
+                aria-label={isEn ? "Close" : "閉じる"}
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-enji"
               >
                 <X className="h-5 w-5" />
@@ -721,7 +752,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                 onClick={() =>
                   setLightboxIndex((i) => (i === null ? 0 : (i - 1 + allPhotos.length) % allPhotos.length))
                 }
-                aria-label="前の写真"
+                aria-label={isEn ? "Previous photo" : "前の写真"}
                 className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/20 transition hover:bg-enji"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -731,7 +762,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                 onClick={() =>
                   setLightboxIndex((i) => (i === null ? 0 : (i + 1) % allPhotos.length))
                 }
-                aria-label="次の写真"
+                aria-label={isEn ? "Next photo" : "次の写真"}
                 className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/20 transition hover:bg-enji"
               >
                 <ChevronRight className="h-5 w-5" />

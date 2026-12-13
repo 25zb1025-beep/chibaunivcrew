@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { RecruitPhoto } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 import SmartImage from "./SmartImage";
 
 /**
@@ -11,6 +12,7 @@ import SmartImage from "./SmartImage";
  * 閲覧者が自由に切り替えられるインタラクティブビューアー
  */
 export default function RecruitPhotoSwitcher({ photos }: { photos: RecruitPhoto[] }) {
+  const { isEn } = useLang();
   const [active, setActive] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
@@ -66,7 +68,7 @@ export default function RecruitPhotoSwitcher({ photos }: { photos: RecruitPhoto[
         <button
           type="button"
           onClick={prev}
-          aria-label="前の写真を見る"
+          aria-label={isEn ? "Previous photo" : "前の写真を見る"}
           className="absolute left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/10 backdrop-blur-sm transition-all hover:bg-enji hover:text-white"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -74,7 +76,7 @@ export default function RecruitPhotoSwitcher({ photos }: { photos: RecruitPhoto[
         <button
           type="button"
           onClick={next}
-          aria-label="次の写真を見る"
+          aria-label={isEn ? "Next photo" : "次の写真を見る"}
           className="absolute right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/10 backdrop-blur-sm transition-all hover:bg-enji hover:text-white"
         >
           <ChevronRight className="h-5 w-5" />
@@ -88,7 +90,11 @@ export default function RecruitPhotoSwitcher({ photos }: { photos: RecruitPhoto[
       </div>
 
       {/* 3枚の切り替えタブ（新歓交流 → ボート体験 → エルゴ体験） */}
-      <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3" role="tablist" aria-label="新歓写真を切り替える">
+      <div
+        className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3"
+        role="tablist"
+        aria-label={isEn ? "Switch recruitment photos" : "新歓写真を切り替える"}
+      >
         {photos.map((item, idx) => {
           const isSelected = idx === active;
           return (

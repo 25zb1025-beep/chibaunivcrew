@@ -1,0 +1,3397 @@
+[
+  {
+    "year": 2021,
+    "competitions": [
+      {
+        "name": "Ohanami Regatta",
+        "entries": [
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "Kitsukawa / Suzuki (Aoyama Gakuin Univ.) / Yoshizawa (Aoyama Gakuin Univ.) / Mitsuhashi",
+            "result": "Final A, 4th Place",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kitsukawa / Mitsuhashi",
+            "result": "Eliminated in Time Trial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2020,
+    "competitions": [
+      {
+        "name": "47th All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Mitsuhashi / Li",
+            "result": "Eliminated in Heat"
+          }
+        ],
+        "note": "Held under COVID-19 spectator restrictions, with supporters cheering remotely via YouTube livestream."
+      }
+    ]
+  },
+  {
+    "year": 2019,
+    "competitions": [
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kita / Kayaguchi",
+            "result": "Final B, 4th Place"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Li / Nishi",
+            "result": "Final C, 1st Place"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Mitsuhashi",
+            "result": "Final D, 3rd Place"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Summer Regatta",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "Oshima / Suzuki",
+            "result": "Heat, 3rd Place"
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "Kita / Mitsuhashi / Kasahara / Kayaguchi",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Science & Engineering Regatta",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kita / Kayaguchi",
+            "result": "Final A, 2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kayaguchi / Mitsuhashi",
+            "result": "Final A, 4th Place",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "note": "Canceled due to a direct typhoon strike."
+      },
+      {
+        "name": "All-Japan Freshman Championships",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "Ikeda / Suzuki",
+            "result": "Repechage C, 5th Place"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "competitions": [
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kita / Kasahara",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Ikeda",
+            "result": "Final C, 1st Place"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Nishi / Kayaguchi",
+            "result": "Final C, 3rd Place"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Mitsuhashi",
+            "result": "Final D, 2nd Place"
+          }
+        ]
+      },
+      {
+        "name": "Kanto Science & Engineering Regatta",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Kayaguchi",
+            "result": "Heat, 2nd Place"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kita / Kasahara",
+            "result": "Heat, 3rd Place"
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Nishi / Kayaguchi",
+            "result": "Final, 6th Place",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2017,
+    "competitions": [
+      {
+        "name": "East Japan Summer Regatta",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Hanada",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Hanada",
+            "result": "Eliminated in Heat"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Ando",
+            "result": "Eliminated in Heat"
+          },
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "Kasahara / Li / Kayaguchi / Nagasawa",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kasahara / Kayaguchi",
+            "result": "Final B, 4th Place"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Li / Sato",
+            "result": "Final D, 2nd Place"
+          }
+        ]
+      },
+      {
+        "name": "Sculling Championships",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Ando",
+            "result": "6th Place",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2016,
+    "competitions": [
+      {
+        "name": "East Japan Summer Regatta",
+        "entries": [
+          {
+            "event": "Women's 500m Double Sculls (W2x)",
+            "crew": "Hanada / Someya",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Lightweight Rowing Championships",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Murai",
+            "result": "9th Overall (3rd Among Collegiate Entries)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Varsity Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Murai",
+            "result": "5th Place",
+            "highlight": true
+          },
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "Kimura / Nagasawa / Matsunaga / Ando",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Nagasawa",
+            "result": "4th Place",
+            "highlight": true
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kasahara / Nakahashi",
+            "result": "Final D, 4th Place"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Rumishi",
+            "result": "Final D, 6th Place"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2015,
+    "competitions": [
+      {
+        "name": "All-Japan Lightweight Rowing Championships",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Murai",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Varsity Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Murai",
+            "result": "3rd Place (Podium)",
+            "highlight": true
+          },
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "Kimura / Ando / Matsunaga / Ishii",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Rowing Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Murai",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "Wakayama National Sports Festival",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Murai",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Nagasawa",
+            "result": "4th Place",
+            "highlight": true
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kimura / Matsunaga",
+            "result": "4th Place",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Ozawa",
+            "result": "6th Place",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2014,
+    "competitions": [
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Ishii",
+            "result": "Eliminated in Heat"
+          },
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "Kaneko / Murai / Ando / Higuchi",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Murai / Ando",
+            "result": "5th Place",
+            "highlight": true
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Ishii",
+            "result": "Final B, 3rd Place"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Wada / Kimura",
+            "result": "Final D, 1st Place"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Matsunaga",
+            "result": "Final E, 3rd Place"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2013,
+    "competitions": [
+      {
+        "name": "All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Higuchi",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Freshman Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Higuchi",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kaneko / Higuchi",
+            "result": "Heat, 1st Place"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Ishii",
+            "result": "Heat, 2nd Place"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Yokozawa",
+            "result": "Heat, 5th Place"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Murai / Ando",
+            "result": "Race Voided"
+          }
+        ],
+        "note": "Regatta suspended mid-event due to wind and rain."
+      }
+    ]
+  },
+  {
+    "year": 2012,
+    "competitions": [
+      {
+        "name": "39th All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Kojiro Saito, B: Takashi Sudo",
+            "result": "Semifinal, 4th Place (Heat 2nd, 7:24.68 → Repechage 1st, 7:28.10)",
+            "time": "7:25.84",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2011,
+    "competitions": [
+      {
+        "name": "38th All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Takashi Sudo, B: Kosuke Hirata",
+            "result": "Repechage, 3rd Place (Heat 4th, 7:22.92)",
+            "time": "7:22.92"
+          }
+        ],
+        "note": "Raced in the newly christened shell \"Taiga\"."
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "result": "Entered"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2010,
+    "competitions": [
+      {
+        "name": "East Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Sumire Yaguchi, B: Azusa Iwasaki",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "37th All-Japan Intercollegiate Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "S: Takashi Sudo, 3: Kosuke Hirata, 2: Shinichiro Ishii, B: Shuhei Ando, C: Masaaki Yamamoto",
+            "result": "Repechage, 3rd Place (Heat 4th, 8:12.86)",
+            "time": "7:57.26"
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Freshman Championships",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "result": "Entered (Sophomore Crew)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2009,
+    "competitions": [
+      {
+        "name": "31st All-Japan Lightweight Rowing Championships",
+        "date": "May 22–24, 2009",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "result": "Semifinal, 4th Place (Heat 3rd, 9:11.64 → Repechage 2nd, 8:28.22)",
+            "time": "8:16.25",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Azusa Iwasaki",
+            "result": "Repechage, 4th Place (Heat 5th, 9:44.08)",
+            "time": "9:30.84"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "36th All-Japan Intercollegiate Championships",
+        "date": "Aug 20–23, 2009",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Yamazaki",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          },
+          {
+            "event": "Men's Quadruple Sculls (M4x)",
+            "crew": "S: Shuhei Ando, 3: Takashi Higano, 2: Kenta Watanabe, B: Hideki Numauchi",
+            "result": "Repechage, 3rd Place (Heat 3rd, 7:15)",
+            "time": "6:57"
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "result": "Repechage, 5th Place (Heat 5th, 8:44.54)",
+            "time": "8:20.14"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Azusa Iwasaki",
+            "result": "Repechage, 5th Place (Heat 6th, 9:18.09)",
+            "time": "9:12.67"
+          }
+        ]
+      },
+      {
+        "name": "50th All-Japan Freshman Championships",
+        "date": "Oct 16–18, 2009",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Azusa Iwasaki",
+            "result": "Repechage, 4th Place (Heat 4th, 10:09.14)",
+            "time": "9:58.21"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2008,
+    "competitions": [
+      {
+        "name": "30th All-Japan Lightweight Rowing Championships",
+        "date": "May 16–18, 2008",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Riko Hori, B: Nagisa Gomi",
+            "result": "Semifinal, 4th Place (Heat 4th, 8:31.96 → Repechage 2nd, 8:57.00)",
+            "time": "8:28.49",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "35th All-Japan Intercollegiate Championships",
+        "date": "Aug 21–24, 2008",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Riko Hori, B: Nagisa Gomi",
+            "result": "Semifinal, 3rd Place (Heat 2nd, 8:06.00 → Repechage 2nd, 9:02.22)",
+            "time": "7:53.60",
+            "highlight": true
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Kenta Watanabe / Hideki Numauchi",
+            "result": "Repechage, 3rd Place (Heat 4th, 7:22)",
+            "time": "8:04"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2007,
+    "competitions": [
+      {
+        "name": "East Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Takafumi Endo / Hideki Numauchi",
+            "result": "3rd Place",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Riko Hori",
+            "result": "Advanced to Final",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "29th All-Japan Lightweight Rowing Championships",
+        "date": "Jul 6–8, 2007",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Riko Hori",
+            "result": "Repechage, 2nd Place (Heat 4th, 9:07.19)",
+            "time": "9:35.83"
+          }
+        ]
+      },
+      {
+        "name": "34th All-Japan Intercollegiate Championships",
+        "date": "Aug 23–26, 2007",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Takafumi Endo, B: Hideki Numauchi",
+            "result": "Repechage, 3rd Place (Heat 4th, 7:34.80)",
+            "time": "7:57.34"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Riko Hori",
+            "result": "Repechage, 2nd Place (Heat 4th, 8:39.34)",
+            "time": "9:07.24"
+          }
+        ]
+      },
+      {
+        "name": "48th All-Japan Freshman Championships",
+        "date": "Oct 19–20, 2007",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Riko Hori",
+            "result": "Repechage, 2nd Place (Heat 6th, 9:29.50)",
+            "time": "9:01.21"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2006,
+    "competitions": [
+      {
+        "name": "33rd All-Japan Intercollegiate Championships",
+        "date": "Aug 24–27, 2006",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Chihiro Ohne, B: Nagisa Gomi",
+            "result": "Semifinal, 4th Place (Heat 2nd, 8:16.64 → Repechage 2nd, 8:30.89)",
+            "time": "8:24.44",
+            "highlight": true
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Takafumi Endo, B: Nobuhito Fukunaka",
+            "result": "Repechage, 3rd Place (Heat 5th, 7:45)",
+            "time": "8:04"
+          }
+        ]
+      },
+      {
+        "name": "47th All-Japan Freshman Championships",
+        "date": "Oct 20–22, 2006",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Chihiro Ohne, B: Nagisa Gomi",
+            "result": "Ranking Final, 4th Place (Heat 1st, 8:19.23 → Semifinal 4th, 8:29.67)",
+            "time": "8:20.88",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Riko Hori",
+            "result": "Repechage, 3rd Place (Heat 5th, 8:57.37)",
+            "time": "9:40.35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2005,
+    "competitions": [
+      {
+        "name": "27th All-Japan Lightweight Rowing Championships",
+        "date": "Jul 1–3, 2005",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Haruka Suetake",
+            "result": "Repechage, 3rd Place (Heat 5th, 9:43.19)",
+            "time": "8:54.35"
+          }
+        ]
+      },
+      {
+        "name": "32nd All-Japan Intercollegiate Championships",
+        "date": "Oct 6–9, 2005",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Koji Gunji, B: Nobuhito Fukunaka",
+            "result": "Repechage, 2nd Place (Heat 2nd, 7:27)",
+            "time": "7:36"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Haruka Suetake",
+            "result": "Repechage, 4th Place (Heat 3rd, 9:16.97)",
+            "time": "9:21.56"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2004,
+    "competitions": [
+      {
+        "name": "82nd All-Japan Rowing Championships",
+        "date": "Jun 3–6, 2004",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Yuka Takahashi, B: Haruka Suetake",
+            "result": "Repechage, 5th Place (Heat 6th, 9:13.94)",
+            "time": "8:30.85"
+          }
+        ]
+      },
+      {
+        "name": "31st All-Japan Intercollegiate Championships",
+        "date": "Aug 26–29, 2004",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "S: Junji Ito, 3: Akira Katsuyama, 2: Nobuhito Fukunaka, B: Yoshiro Murase, C: Harutaka Higuchi",
+            "result": "Repechage, 4th Place (Heat 4th, 7:51)",
+            "time": "7:40"
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Yuka Takahashi, B: Haruka Suetake",
+            "result": "Repechage, 4th Place (Heat 5th, 8:35.84)",
+            "time": "8:34.97"
+          }
+        ]
+      },
+      {
+        "name": "45th All-Japan Freshman Championships",
+        "date": "Oct 1–3, 2004",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Hiromi Nishibe (Chiba Univ. B)",
+            "result": "Repechage, 3rd Place",
+            "time": "8:56.14"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Yuka Takahashi (Chiba Univ. A)",
+            "result": "Withdrew in Heat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2003,
+    "competitions": [
+      {
+        "name": "30th All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "S: Koichi Ichihara, 3: Sho Yamamoto, 2: Junji Ito, B: Yoshiro Murase, C: Harutaka Higuchi",
+            "result": "Repechage, 4th Place (Heat 2nd, 7:28)",
+            "time": "7:25"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2002,
+    "competitions": [
+      {
+        "name": "24th All-Japan Lightweight Rowing Championships",
+        "date": "Jul 4–7, 2002",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Tomoko Aitoku",
+            "result": "Repechage, 4th Place (Heat 4th, 9:27.90)",
+            "time": "9:27.62"
+          }
+        ]
+      },
+      {
+        "name": "80th All-Japan Rowing Championships",
+        "date": "Jul 4–7, 2002",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Masako Hayashi",
+            "result": "Repechage, 4th Place (Heat 5th, 8:57.47)",
+            "time": "8:52.10"
+          }
+        ]
+      },
+      {
+        "name": "29th All-Japan Intercollegiate Championships",
+        "date": "Aug 22–25, 2002",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Sho Yamamoto, B: Yoshiro Murase",
+            "result": "Repechage, 3rd Place (Heat 2nd, 7:37.45)",
+            "time": "7:40.56"
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Masako Hayashi, B: Tomoko Aitoku",
+            "result": "Repechage, 3rd Place (Heat 2nd, 8:35.09)",
+            "time": "8:14.89"
+          }
+        ]
+      },
+      {
+        "name": "43rd All-Japan Freshman Championships",
+        "date": "Oct 4–6, 2002",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Masako Hayashi",
+            "result": "Repechage, 3rd Place (Heat 3rd, 8:50.19)",
+            "time": "9:17.66"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2000,
+    "competitions": [
+      {
+        "name": "78th All-Japan Rowing Championships",
+        "date": "Jun 1–4, 2000",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Kayoko Wakisaka",
+            "result": "Repechage, 3rd Place (Heat 3rd, 9:12.96)",
+            "time": "9:00.83"
+          }
+        ]
+      },
+      {
+        "name": "22nd All-Japan Lightweight Rowing Championships",
+        "date": "Jun 30–Jul 2, 2000",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Mari Takano",
+            "result": "Repechage, 5th Place (Heat 6th, 9:56.24)",
+            "time": "10:04.19"
+          }
+        ]
+      },
+      {
+        "name": "27th All-Japan Intercollegiate Championships",
+        "date": "Aug 24–27, 2000",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Hideya Shimizu",
+            "result": "Semifinal, 4th Place (Heat 4th, 8:04.21 → Repechage 1st, 7:55.28)",
+            "time": "8:05.65",
+            "highlight": true
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mari Takano, B: Kayoko Wakisaka",
+            "result": "Repechage, 4th Place (Heat 3rd, 8:57.67)",
+            "time": "8:35.44"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1999,
+    "competitions": [
+      {
+        "name": "All-Japan Rowing Championships",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Kanehiro Okuyama, B: Hidenori Tsunashima",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Shimizu",
+            "result": "Entered"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Kayoko Wakisaka",
+            "result": "Entered"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Men's Single Sculls Div. 2 (M1x)",
+            "crew": "Shimizu",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Kayoko Wakisaka",
+            "result": "Advanced to Final",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "26th All-Japan Intercollegiate Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "Varsity Crew \"Shino\" — S: Kanehiro Okuyama, B: Hidenori Tsunashima",
+            "result": "Ranking Final, 4th Place / 8th Overall (Heat 2nd, 7:27.19 → Repechage 1st, 7:16.85 → Semifinal 2nd, 7:50.61)",
+            "time": "7:24.63",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Kayoko Wakisaka",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Shimizu",
+            "result": "Entered"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Yoshikawa",
+            "result": "3rd Place",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1998,
+    "competitions": [
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Asako Ishida, B: Ryoko Ando",
+            "result": "3rd Place",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "25th All-Japan Intercollegiate Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Pair (M2+)",
+            "crew": "Varsity Crew \"Kazusa\" — S: Kanehiro Okuyama, B: Hidenori Tsunashima, C: Shinichi Kanai",
+            "result": "Ranking Final, 2nd Place / 6th Overall (Heat 4th, 9:02.48 → Repechage 3rd, 8:41.78)",
+            "time": "8:53.51",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1997,
+    "competitions": [
+      {
+        "name": "24th All-Japan Intercollegiate Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Kanehiro Okuyama, 3: Toru Yamashita, 2: Tatsuo Tsuruoka, B: Shigenori Sasaki, C: Shinichi Kanai",
+            "result": "Repechage, 3rd Place (Heat 4th, 7:22.06)",
+            "time": "7:19.58"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1996,
+    "competitions": [
+      {
+        "name": "23rd All-Japan Intercollegiate Championships",
+        "date": "Aug 22–25, 1996",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Wataru Nakamura, 3: Daisuke Sato, 2: Toru Yamashita, B: Sohei Kawaguchi, C: Shinichi Kanai",
+            "result": "Eliminated in Repechage"
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mitsuko Zenke, B: Ai Mizushima",
+            "result": "Entered"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Terumi Kishi",
+            "result": "Entered"
+          }
+        ]
+      },
+      {
+        "name": "Hiroshima National Sports Festival",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Chiba Pref. Crew — S: Nakamura, 3: Yamashita, 2: Nagoshi, B: Nakayama, C: Sasaki",
+            "result": "Entered"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1995,
+    "competitions": [
+      {
+        "name": "22nd All-Japan Intercollegiate Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Wataru Nakamura, 3: Sohei Kawaguchi, 2: Atsushi Sugimura, B: Takashi Asawa, C: Shigenori Sasaki",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "73rd All-Japan Rowing Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Wataru Nakamura, 3: Sohei Kawaguchi, 2: Atsushi Sugimura, B: Takashi Asawa, C: Shigenori Sasaki",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "S: Iwasaki, 3: Hashimoto, 2: Tanaka, B: Sasaki, C: Kanai",
+            "result": "Entered"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1994,
+    "competitions": [
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Men's Coxed Pair (M2+)",
+            "crew": "C: Masayuki Hanaoka, S: Nakamura, B: Sugimura",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          },
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Masaki Takemoto, 3: Takashi Asawa, 2: Osho Nagoshi, B: Tatsuya Kaneko, C: Katsuki Oshihi",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "21st All-Japan Intercollegiate Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Pair (M2+)",
+            "crew": "C: Masayuki Hanaoka, S: Nakamura, B: Sugimura",
+            "result": "3rd Place (Chiba Univ.'s First-Ever Intercollegiate Podium)",
+            "highlight": true
+          },
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Masaki Takemoto, 3: Takashi Asawa, 2: Osho Nagoshi, B: Tatsuya Kaneko, C: Katsuki Oshihi",
+            "result": "5th Place (Ranking Final; All-Time Best Chiba Univ. M4+ Finish)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "72nd All-Japan Rowing Championships",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Satomi\" — S: Masaki Takemoto, 3: Takashi Asawa, 2: Osho Nagoshi, B: Tatsuya Kaneko, C: Katsuki Oshihi",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1993,
+    "competitions": [
+      {
+        "name": "42nd Ohanami Regatta",
+        "date": "Apr 3–4, 1993",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Junko Kaburagi, B: Kaori Takizawa",
+            "result": "Heat, 2nd Place",
+            "time": "4:32.74"
+          }
+        ]
+      },
+      {
+        "name": "43rd Toda Regatta",
+        "date": "May 23, 1993",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "20th All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Coxless Pair (M2-)",
+            "crew": "S: Asawa, B: Nakayama",
+            "result": "5th Place",
+            "highlight": true
+          },
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Crew \"Fusehime\" — S: Yasuaki Takeda, 3: Ryosuke Imai, 2: Osho Nagoshi, B: Masaki Takemoto, C: Masayuki Hanaoka",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Oxford Shield Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "C: Oshihi, S: Hamada, 7: Kawaguchi, 6: Washibe, 5: Sugimura, 4: Yamaoka, 3: Yamada, 2: Maruhashi, B: Utsumi",
+            "result": "Entered"
+          }
+        ],
+        "note": "The last all-Chiba University Men's Eight to race at a national-level regatta (as of that era)."
+      }
+    ]
+  },
+  {
+    "year": 1992,
+    "competitions": [
+      {
+        "name": "41st Ohanami Regatta",
+        "date": "Apr 4–5, 1992",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Naoko Okuwaki, S: Tomoko Miyahara, 3: Ayako Motoyanagi, 2: Junko Kaburagi, B: Kaori Takizawa",
+            "result": "2nd Place (Runner-up — Heat 2nd, 4:09.18 → Repechage 1st, 4:03.91)",
+            "time": "3:55.60",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "14th All-Japan Lightweight Rowing Championships",
+        "date": "May 22, 1992",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "19th All-Japan Intercollegiate Championships",
+        "date": "Aug 20–23, 1992",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Fusehime\" — S: Yasuaki Takeda, 3: Hirofumi Kobayashi, 2: Koji Bonno, B: Ryosuke Imai, C: Hidetaka Kobayashi",
+            "result": "Semifinal, 2nd Place (Heat 2nd, 6:59.50 → Repechage 1st, 7:34.72)",
+            "time": "7:06.42",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "15th Kanto Freshman Rowing Championships",
+        "date": "Oct 25, 1992",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "East Japan Freshman Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "C: Oshihi, S: Washibe, 7: Sugimura, 6: Fujita, 5: Yamada, 4: Yamazaki, 3: Yamaoka, 2: Matsuda, B: Hamada",
+            "result": "Entered"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1991,
+    "competitions": [
+      {
+        "name": "Ohanami Regatta",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Toda Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "result": "Entered (1000m; close race against Nihon Univ. 2nd Eight)",
+            "time": "3:08"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Science & Engineering Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "result": "Did Not Finish (Rudder Cable Malfunction)"
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Small Boat Championships",
+        "date": "Jun 1991",
+        "entries": [
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Hiroshi Sashiyama",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          },
+          {
+            "event": "Men's Coxless Pair (M2-)",
+            "crew": "Hirofumi Kobayashi / Takashi Furukawa",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Suigo Regatta",
+        "note": "The 2nd Four, women's squad, and sculling crews competed, with nearly every entered crew earning a podium finish."
+      },
+      {
+        "name": "East Japan Championships (East Japan Regatta)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Fusehime\" — S: Hirofumi Kobayashi, 3: Takashi Furukawa, 2: Hiroshi Sashiyama, B: Ryosuke Imai, C: Hidetaka Kobayashi",
+            "result": "3rd Place (behind NTT and Tokyo Metropolitan Police)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships (Women)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Miyahara",
+            "result": "2nd Place (Runner-up)",
+            "time": "8:38",
+            "highlight": true
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "Miyahara / Motoyanagi",
+            "result": "2nd Place (Runner-up)",
+            "time": "8:33",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "69th All-Japan Rowing Championships",
+        "date": "Aug 22–25, 1991",
+        "venue": "Toda Olympic Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "result": "Semifinal, 3rd Place (Heat 2nd, 7:01.17 → Repechage 1st, 7:20.03)",
+            "time": "7:33.28",
+            "highlight": true
+          }
+        ],
+        "note": "2nd Four \"Hakuryu\" — C: Motoya Asai, S: Yasuaki Takeda, 3: Yasuo Utsumi, 2: Koji Bonno, B: Hitoshi Naito."
+      },
+      {
+        "name": "18th All-Japan Intercollegiate Championships",
+        "date": "Aug 22–25, 1991",
+        "venue": "Toda Olympic Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Fusehime\" — S: Hirofumi Kobayashi, 3: Takashi Furukawa, 2: Hiroshi Sashiyama, B: Ryosuke Imai, C: Hidetaka Kobayashi",
+            "result": "Advanced to Semifinal (Heat, 1st Place)",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1990,
+    "competitions": [
+      {
+        "name": "39th Ohanami Regatta",
+        "date": "Apr 7–8, 1990",
+        "venue": "Toda Olympic Course",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Mitsuko Kitajima",
+            "result": "Final, 4th Place (Heat 1st, 4:24.02 → Semifinal 1st, 4:35.50)",
+            "time": "4:24.89",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Miyahara",
+            "result": "Repechage, 2nd Place (Heat 2nd, 4:26.59)",
+            "time": "4:32.77"
+          },
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Hakuryu\" — C: Hidetaka Kobayashi, S: Hiroshi Sashiyama, 3: Hiroyuki Kunugi, 2: Tetsuyasu Ishida, B: Hirofumi Kobayashi",
+            "result": "Entered"
+          }
+        ]
+      },
+      {
+        "name": "12th All-Japan Intercollegiate Championships (Women)",
+        "date": "Jun 22–29, 1990",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Mitsuko Kitajima",
+            "result": "Final, 4th Place (Heat 3rd, 9:17.76 → Repechage 2nd, 10:02.70)",
+            "time": "9:24.26",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "40th East Japan Championships",
+        "date": "Jul 14–15, 1990",
+        "venue": "Toda Olympic Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "2nd Four \"Tekona\" — C: Motoya Asai, S: Koji Bonno, 3: Katsunori Kase, 2: Nobumasa Mizutani, B: Hideki Momose",
+            "result": "Entered"
+          }
+        ]
+      },
+      {
+        "name": "17th All-Japan Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Hakuryu\" — C: Hidetaka Kobayashi, S: Takashi Furukawa, 3: Hirofumi Kobayashi, 2: Tetsuyasu Ishida, B: Hiroyuki Kunugi",
+            "result": "Semifinal, 3rd Place (Heat 1st, 7:11.56)",
+            "time": "7:14.40",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "45th National Sports Festival",
+        "venue": "Fukuoka",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "Entered (Time Unrecorded)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1989,
+    "competitions": [
+      {
+        "name": "Ohanami Regatta",
+        "date": "April 1-2",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "3rd Place",
+            "time": "4:48.47",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Intercollegiate Women's Regatta",
+        "date": "May 3",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mitsuko Kitajima, B: Nobuko Endo",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:28.84",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "3rd Place",
+            "time": "4:35.24",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Toda Regatta",
+        "date": "May 27-28",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:46.05",
+            "highlight": true
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mitsuko Kitajima, B: Nobuko Endo",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:33.64",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Intercollegiate Championships (June Schedule)",
+        "date": "June 23-25",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "4th Place",
+            "time": "10:01.59"
+          }
+        ]
+      },
+      {
+        "name": "Kanto Intercollegiate Championships",
+        "date": "July 23",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mitsuko Kitajima, B: Nobuko Endo",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:15.72",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "16th All-Japan Intercollegiate Championships",
+        "date": "August 24-27",
+        "venue": "Toda Olympic Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mitsuko Kitajima, B: Nobuko Endo",
+            "result": "4th Place (Final)",
+            "time": "8:36.90",
+            "highlight": true
+          },
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Hakuryu\": C: Hirofumi Totsuka, S: Hidetoshi Chuma, 3: Hiroyuki Kunugi, 2: Norio Ogawa, B: Kazuhisa Hirano",
+            "result": "4th in Semifinal (Heat 2nd: 7:13.36 -> Repechage 1st: 7:23.90)",
+            "time": "7:16.45",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "30th All-Japan Novice Championships",
+        "date": "October 6-10",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "4th in Semifinal (Heat 3rd: 9:18.50 -> Repechage 2nd: 9:23.52)",
+            "time": "9:25.66",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1988,
+    "competitions": [
+      {
+        "name": "Ohanami Regatta",
+        "date": "April 2",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "2nd Place (Runner-up, Final)",
+            "time": "4:10.08",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "University Women's Regatta",
+        "date": "May 22",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "East Japan Championships",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "8th Sumida River Water Fair Regatta",
+        "date": "August 7",
+        "venue": "Sumida River (1200m)",
+        "entries": [
+          {
+            "event": "Women's Eight (W8+)",
+            "crew": "Chiba Univ. / Ibaraki Univ. Composite Eight (C: Kaoru Saito, S: Yuko Kiguchi, 7: Kaori Uehara, 6: Sumi Miyahara, 5: Mitsuko Sato, 4: Naoko Sumiya, 3: Mitsuko Kitajima, 2: Nobuko Endo, B: Ibaraki University)",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Women's Championships",
+        "date": "August 18-21",
+        "venue": "Kawabe Rowing Course (Gifu Pref., 1500m)",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "3rd in Semifinal (Heat 2nd: 6:47.00)",
+            "time": "6:36.77",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "15th All-Japan Intercollegiate Championships",
+        "date": "From August 25",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four: C: Atsushi Ito, S: Futoshi Shimizu, 3: Yutaka Okazaki, 2: Bon Wakabayashi, B: Kiichi Ueda",
+            "result": "5th in Semifinal",
+            "time": "7:52.80",
+            "highlight": true
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Toyohiko Okumura",
+            "result": "3rd in Repechage"
+          },
+          {
+            "event": "Men's Double Sculls (M2x)",
+            "crew": "S: Shinichiro Mogi, B: Masamitsu Arakawa",
+            "result": "5th in Repechage"
+          }
+        ]
+      },
+      {
+        "name": "66th All-Japan Championships",
+        "date": "From August 25",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "2nd Four: C: Takeshi Yoshida, S: Toshiya Yoda, 3: Hiroyuki Kunugi, 2: Tetsuyasu Ishida, B: Kazuhisa Hirano",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "29th All-Japan Novice Championships",
+        "date": "October 7-9",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Sumi Miyahara",
+            "result": "5th in Semifinal",
+            "time": "9:12.10",
+            "highlight": true
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Mitsuko Kitajima",
+            "result": "3rd in Repechage",
+            "time": "9:21.61"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1987,
+    "competitions": [
+      {
+        "name": "36th Ohanami Regatta",
+        "date": "April 6",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Kaoru Saito, S: Mitsuko Sato, 3: Yoko Takahashi, 2: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:02.76",
+            "highlight": true
+          },
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four & 2nd Four (2 crews)",
+            "result": "Eliminated in Repechage"
+          }
+        ]
+      },
+      {
+        "name": "7th Intercollegiate Women's Regatta",
+        "date": "May 4",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "Tekona II",
+            "result": "1st Place (Champion, Final)",
+            "time": "4:04.50",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Kanto Intercollegiate Championships",
+        "date": "July",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Hakuryu\": C: Atsushi Ito, S: Koichi Miyama, 3: Masamitsu Arakawa, 2: Bon Wakabayashi, B: Isao Ando",
+            "result": "2nd Place (Runner-up)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "37th East Japan Championships",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "Varsity Four \"Hakuryu\": C: Atsushi Ito, S: Koichi Miyama, 3: Masamitsu Arakawa, 2: Bon Wakabayashi, B: Isao Ando",
+            "result": "3rd in Semifinal (Heat 1st: 5:27.76)",
+            "time": "5:18.00",
+            "highlight": true
+          }
+        ],
+        "note": "1500m race."
+      },
+      {
+        "name": "18th All-Japan Women's Championships",
+        "date": "July 25-26",
+        "venue": "Lake Okuise Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Kaoru Saito, S: Naoko Sumiya, 3: Yoko Takahashi, 2: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "3rd in Semifinal (Heat A 3rd: 4:19.62 -> Repechage 1st: 4:07.88)",
+            "time": "3:55.05",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "7th Water Fair Regatta",
+        "date": "August 2",
+        "venue": "Sumida River (1200m)",
+        "entries": [
+          {
+            "event": "Women's Eight (W8+)",
+            "crew": "C: Kaoru Saito, S: Yuko Kiguchi, 7: Yoko Takahashi, 6: Eriko Hibiki, 5: Mitsuko Sato, 4: Yumiko Oiwa, 3: Aya Shibata, 2: Naoko Sumiya, B: Kaori Uehara",
+            "result": "1st Place (Champion)",
+            "time": "5:15.39",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "14th All-Japan Intercollegiate Championships",
+        "date": "August",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "2nd Four: C: Kenichi Tsubamoto, S: Tomoo Takeuchi, 3: Toshiya Yoda, 2: Katsuaki Masuda, B: Ken Ochiai",
+            "result": "5th in Repechage (Heat 5th: 7:22.54)",
+            "time": "7:22.82"
+          },
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "C: Masaru Tokashiki, S: Norio Ogawa, 7: Yutaka Okazaki, 6: Futoshi Shimizu, 5: Shinichiro Mogi, 4: Kiichi Ueda, 3: Kazuhisa Hirano, 2: Takeshi Yoshida, B: Ken Tsukahara",
+            "result": "Competed"
+          },
+          {
+            "event": "Men's Single Sculls (M1x)",
+            "crew": "Toyohiko Okumura",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 8",
+        "venue": "Lake Sagami (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "C: Kaoru Saito, S: Yuko Kiguchi, 3: Aya Shibata, 2: Kuniko Hamada, B: Kaori Uehara",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "5th Women's Eight Open Regatta",
+        "date": "November 15",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Eight (W8+)",
+            "crew": "C: Mihoko Inada, S: Yuko Kiguchi, 7: Yoko Takahashi, 6: Kuniko Hamada, 5: Mitsuko Sato, 4: Naoko Sumiya, 3: Aya Shibata, 2: Kaoru Saito, B: Kaori Uehara",
+            "result": "3rd Place (Final)",
+            "time": "3:51.64",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1986,
+    "competitions": [
+      {
+        "name": "Ohanami Regatta",
+        "date": "April 6",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Mihoko Inada, S: Naoko Sumiya, 3: Yoko Takahashi, 2: Yumiko Oiwa, B: Michiyo Senba",
+            "result": "4th Place",
+            "time": "4:27.83"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "crew": "Mitsuko Sato",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "University Women's Regatta",
+        "date": "May 18",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "Competed"
+          },
+          {
+            "event": "Women's Single Sculls (W1x)",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Championships",
+        "date": "July 26-27",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "Tekona",
+            "result": "2nd Place (Runner-up, Silver Medal)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Sumida River Water Fair Regatta",
+        "date": "August 3",
+        "venue": "Sumida River (1200m)",
+        "entries": [
+          {
+            "event": "Women's Eight (W8+)",
+            "crew": "C: Mihoko Inada, S: Yumiko Oiwa, 7: Yoko Takahashi, 6: Mitsuko Sato, 5: Yuko Kiguchi, 4: Kaoru Saito, 3: Kaori Uehara, 2: Naoko Sumiya, B: Michiyo Senba",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:51.54",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "26th Oxford Shield Regatta",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight \"Katori\" (bowside stroke): C: Kenichi Tsubamoto, S: Isao Ando, 7: Katsuya Fukushima, 6: Kazufumi Ando, 5: Keiichiro Matsuoka, 4: Makoto Kayama, 3: Daisaku Ota, 2: Tatsuro Nakamura, B: Masahiro Akatsuchi",
+            "result": "6th in Repechage (Heat 5th: 7:28.44 -> Repechage 6th: 7:16.36)",
+            "time": "7:16.36"
+          }
+        ]
+      },
+      {
+        "name": "Kanto Novice Regatta",
+        "date": "October 5",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Kaoru Saito, S: Mitsuko Sato, 3: Yoko Takahashi, 2: Yuko Kiguchi, B: Kaori Uehara",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:10.91",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "27th All-Japan Novice Championships",
+        "date": "October 10-12",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 18-19",
+        "venue": "Lake Sagami (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "result": "1st Place (Champion)",
+            "time": "4:33.19",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Women's Eight Regatta",
+        "date": "November 9",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Women's Eight (W8+)",
+            "crew": "C: Mihoko Inada, S: Mitsuko Sato, 7: Yoko Takahashi, 6: Yuko Kiguchi, 5: Kaori Uehara, 4: Yumiko Oiwa, 3: Kaoru Saito, 2: Naoko Sumiya, B: Michiyo Senba",
+            "result": "3rd Place",
+            "time": "3:52.48",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1985,
+    "competitions": [
+      {
+        "name": "34th Ohanami Regatta",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:43.09",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "5th University Women's Regatta",
+        "date": "May 6",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:28.88",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "5th Water Fair Regatta",
+        "date": "August 4",
+        "venue": "Sumida River Course (1200m)",
+        "entries": [
+          {
+            "event": "Women's Eight (W8+)",
+            "crew": "C: Mihoko Inada, S: Naoko Sumiya, 7: Ritsuko Seki, 6: Miyuki Nishida, 5: Yoko Takahashi, 4: Yumiko Oiwa, 3: Kaoru Saito, 2: Kaoru Sakuma, B: Michiyo Senba",
+            "result": "3rd Place (First Chiba Univ. standalone Women's Eight entry)",
+            "time": "4:15.32",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "25th Oxford Shield Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight \"Katori\": C: Masato Toita, S: Katsuya Fukushima, 7: Tatsuro Nakamura, 6: Shigeo Itakura, 5: Ken Ochiai, 4: Akira Kobayashi, 3: Makoto Kayama, 2: Shoji Kobayashi, B: Naoki Murakami",
+            "result": "4th in Repechage (Heat 5th: 7:06.95 -> Repechage 4th: 6:37.63)",
+            "time": "6:37.63"
+          }
+        ],
+        "note": "The 2nd Eight also competed."
+      },
+      {
+        "name": "26th All-Japan Novice Championships",
+        "date": "October 11-13",
+        "venue": "Toda Rowing Course (2000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "4th Place",
+            "time": "9:15.26"
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 19-20",
+        "venue": "Lake Sagami (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "Kanto Novice Championships",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "result": "Competed"
+          },
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "S: Mitsuko Sato, B: Kaoru Saito",
+            "result": "Competed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1984,
+    "competitions": [
+      {
+        "name": "4th Water Fair Regatta",
+        "date": "August 5",
+        "venue": "Sumida River (1200m)",
+        "entries": [
+          {
+            "event": "Women's Eight (Composite, W8+)",
+            "crew": "Kamome (5-University Composite: Aoyama Gakuin, Chiba, Hosei, Tokyo Univ. of Mercantile Marine, Seikei)",
+            "result": "1st Place (Champion)",
+            "highlight": true
+          },
+          {
+            "event": "Women's Eight (Composite, W8+)",
+            "crew": "Sakura (3-University Composite: Kyoritsu Women's, Chiba, Daito Bunka)",
+            "result": "3rd Place",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "24th Oxford Shield Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight \"Katori\": S: Mitsutoshi Sugawara, 7: Mitsuru Fujita, 6: Motofumi Wada, 5: Naoki Murakami, 4: Hitoshi Kimura, 3: Shinichi Namekata, 2: Sotetsu Kondo, B: Wataru Hattori, C: Jun Uekusa",
+            "result": "3rd in Repechage (Heat 4th: 7:22 -> Repechage 3rd: 8:04)",
+            "time": "8:04"
+          }
+        ],
+        "note": "The all-sophomore 2nd Eight \"Yagiri\" and all-freshman 3rd Eight \"C801\" also competed."
+      },
+      {
+        "name": "7th Kanto Novice Regatta",
+        "date": "October 10",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Ritsuko Seki, S: Naoko Sumiya, 3: Mihoko Inada, 2: Yumiko Oiwa, B: Michiyo Senba",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "28th Lake Sagami Regatta",
+        "venue": "Lake Sagami (1000m)",
+        "entries": [
+          {
+            "event": "Women's Coxed Four (W4+)",
+            "crew": "C: Mihoko Inada, S: Naoko Sumiya, 3: Yumiko Oiwa, 2: Kaoru Sakuma, B: Ritsuko Seki",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "2nd Women's Eight Open Regatta",
+        "date": "November 11",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Eight (Composite, W8+)",
+            "crew": "Collegiate Composite C (Hosei 1, Aoyama Gakuin 1, Seikei 1, Chiba 5)",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1983,
+    "competitions": [
+      {
+        "name": "3rd Intercollegiate Women's Regatta",
+        "date": "May 21",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "result": "2nd Place (Runner-up)",
+            "time": "5:07.6",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "33rd East Japan Championships",
+        "date": "July 31",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University B",
+            "result": "3rd Place, Final (Bronze Medal; Heat A 2nd: 4:52.42)",
+            "time": "5:00.89",
+            "highlight": true
+          },
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University A",
+            "result": "3rd in Heat B",
+            "time": "5:36.92"
+          }
+        ]
+      },
+      {
+        "name": "23rd Oxford Shield Regatta",
+        "date": "Summer",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight \"Katori\": S: Yasushi Fujisawa, 7: Mitsuru Fujita, 6: Nobuyuki Sawatani, 5: Eiichiro Shimizu, 4: Sotetsu Kondo, 3: Hiroki Kawaguchi, 2: Mitsutoshi Sugawara, B: Shinichi Namekata, C: Hidetomo Shinji",
+            "result": "3rd in Repechage (Heat 4th: 7:34 -> Repechage 3rd: 7:57)",
+            "time": "7:57"
+          }
+        ]
+      },
+      {
+        "name": "3rd Water Fair Regatta",
+        "date": "August",
+        "venue": "Sumida River",
+        "entries": [
+          {
+            "event": "Women's Eight (Composite, W8+)",
+            "crew": "Composite Eight (Chiba, Keio, Tokyo Univ. of Foreign Studies, Daito Bunka)",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 16",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "2 crews entered",
+            "result": "3rd Place",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1982,
+    "competitions": [
+      {
+        "name": "Kanto Intercollegiate Championships",
+        "date": "April",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight",
+            "result": "Competed"
+          }
+        ]
+      },
+      {
+        "name": "East Japan Championships",
+        "date": "July 25",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "S: Miyuki Nishida, 3: Ayami Ide, 2: Yoshiko Watanabe, B: Yuko Ando, C: Yuko Shiina",
+            "result": "2nd Place (Runner-up)",
+            "time": "5:08.48",
+            "highlight": true
+          }
+        ],
+        "note": "Raced by a freshman crew following the revival of the women's squad after a 6-year hiatus."
+      },
+      {
+        "name": "22nd Oxford Shield Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight \"Katori\": S: Atsushi Kawamura, 7: Hiroki Kawaguchi, 6: Nobuyuki Sawatani, 5: Eiichiro Yashima, 4: Osamu Shiraishi, 3: Wataru Hattori, 2: Manabu Ono, B: Mitsuru Fujita, C: Hidetomo Shinji",
+            "result": "3rd in Repechage (Heat 3rd: 7:30 -> Repechage 3rd: 6:53)",
+            "time": "6:53"
+          },
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "2nd Eight \"Yagiri\": S: Yasushi Fujisawa, 7: Eiichi Hayasaka, 6: Sotetsu Kondo, 5: Eiichiro Shimizu, 4: Mitsutoshi Sugawara, 3: Shinichi Namekata, 2: Motofumi Wada, B: Jun Honjo, C: Kazumi Kawata",
+            "result": "6th in Heat",
+            "time": "8:39"
+          }
+        ],
+        "note": "A tight three-boat finish in the repechage: 1st Waseda Univ. Science & Engineering (6:52), 2nd Osaka Prefecture Univ. (6:53), 3rd Chiba Univ. \"Katori\" (6:53)."
+      },
+      {
+        "name": "All-Japan Novice Championships",
+        "date": "Autumn",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "2nd Eight (all-sophomore crew; Stroke: Motofumi Wada)",
+            "result": "Come-from-behind victory over University of Tokyo past 1500m",
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1981,
+    "competitions": [
+      {
+        "name": "21st Oxford Shield Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Kazuaki Itani, 7: Shinichi Dai, 6: Atsushi Kawamura, 5: Hiroyuki Kanauchi, 4: Osamu Shiraishi, 3: Nobuo Odajima, 2: Hisao Ikegai, B: Hiroki Kawaguchi, C: Tsukasa Fukui [Shell: Katori]",
+            "result": "2nd in Semifinal (Heat 1st: 6:48 -> Semifinal 2nd: 6:29)",
+            "time": "6:29",
+            "highlight": true
+          }
+        ],
+        "note": "Won the heat ahead of Waseda Univ. Science & Engineering, Chubu Electric Power, and Meiji Univ. Placed a strong 2nd in the semifinal behind University of Tokyo \"Akatsuki\" (6:22)."
+      }
+    ]
+  },
+  {
+    "year": 1980,
+    "competitions": [
+      {
+        "name": "Kanto Intercollegiate Championships",
+        "date": "April",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight [Shell: Katori]",
+            "result": "Advanced from Heat",
+            "time": "3:08"
+          }
+        ]
+      },
+      {
+        "name": "Tokyo Metropolitan University Dual Regatta",
+        "date": "June",
+        "venue": "Edogawa River (3000m Temporary Course)",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "Varsity Eight [Shell: Katori]",
+            "result": "Victory (2nd consecutive decisive win)",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "20th Oxford Shield Regatta",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Kazuaki Itani, 7: Nobuo Odajima, 6: Akiyoshi Akimoto, 5: Takakiyo Wada, 4: Hisao Ikegai, 3: Hiroyuki Kanauchi, 2: Takayuki Saito, B: Toshiyuki Hatanaka, C: Tsukasa Fukui [Shell: Katori]",
+            "result": "3rd in Semifinal (Heat 4th: 6:48 -> Repechage 2nd: 6:45 -> Semifinal: 6:50)",
+            "time": "6:45",
+            "highlight": true
+          }
+        ],
+        "note": "Reached the semifinals for the first time in 4 years in the new shell \"Katori\"."
+      }
+    ]
+  },
+  {
+    "year": 1979,
+    "competitions": [
+      {
+        "name": "Tokyo Metropolitan University Dual Regatta",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "result": "Victory (decisive win by 5+ lengths)",
+            "highlight": true
+          }
+        ],
+        "note": "Decisive win avenging the previous year's defeat."
+      },
+      {
+        "name": "19th Oxford Shield Regatta",
+        "date": "August 24-26",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Junichi Takahashi, 7: Ryoichi Nagayama, 6: Hisao Ikegai, 5: Hiroyuki Kanauchi, 4: Masao Kikuchi, 3: Koji Mikami, 2: Kazuaki Itani, B: Toshiyuki Hatanaka, C: Tomozo Ebisawa [Shell: Yagiri]",
+            "result": "Heat 5th (7:07.00) -> Repechage 3rd (6:39.83)",
+            "time": "6:39.83"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1978,
+    "competitions": [
+      {
+        "name": "Ohanami Regatta",
+        "date": "April 10",
+        "entries": [
+          {
+            "event": "Women's Double Sculls (W2x)",
+            "crew": "Masumi Sasaki, Yuko Miyata",
+            "result": "1st Place (Champion)",
+            "time": "4:36.6",
+            "highlight": true
+          }
+        ],
+        "note": "2nd Place: Kyoritsu Women's University."
+      },
+      {
+        "name": "18th Oxford Shield Regatta",
+        "date": "August 25-27",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Junichi Takahashi, 7: Ryoichi Nagayama, 6: Nobuyoshi Honjo, 5: Shigeru Nakamizo, 4: Hideki Inomoto, 3: Shigeo Suga, 2: Masao Kikuchi, B: Osamu Okada, C: Kenji Onda [Shell: Yagiri]",
+            "result": "Heat 3rd (7:18.24) -> Repechage 4th (7:02.93)",
+            "time": "7:02.93"
+          }
+        ]
+      },
+      {
+        "name": "5th All-Japan Intercollegiate Championships",
+        "date": "August",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "result": "Competed (no detailed record)"
+          }
+        ],
+        "note": "Also fielded a Coxed Four crew for the All-Japan Intercollegiate Championships."
+      }
+    ]
+  },
+  {
+    "year": 1977,
+    "competitions": [
+      {
+        "name": "4th All-Japan Intercollegiate Championships",
+        "date": "August 27-28",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (M4+)",
+            "crew": "S: Toguchi, 3: Shigeru Nakamizo, 2: Keiji Arai, B: Ryoichi Nagayama, C: Kenji Onda [Shell: Hakuryu]",
+            "result": "Heat 3rd (7:28.21) -> Repechage 3rd (7:23.73)",
+            "time": "7:23.73"
+          }
+        ],
+        "note": "Due to a shortage of rowers, entered the All-Japan Intercollegiate Championships in a Coxed Four for the first time."
+      }
+    ]
+  },
+  {
+    "year": 1976,
+    "competitions": [
+      {
+        "name": "16th Oxford Shield Regatta",
+        "date": "August 28-29",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Keiji Arai, 7: Shinsuke Motooka, 6: Akira Abe, 5: Osamu Okada, 4: Nobuyoshi Honjo, 3: Tetsuya Asano, 2: Nobuyuki Aoyagi, B: Ryoichi Nagayama, C: Yoichi Yamazaki [Shell: Yagiri]",
+            "result": "5th in Semifinal (Heat 4th: 6:55.0 -> Repechage 2nd: 7:04.0 -> Semifinal: 7:10.1)",
+            "time": "6:55.0",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "result": "Competed (place and time unrecorded)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1975,
+    "competitions": [
+      {
+        "name": "Kanto Women's Intercollegiate Championships",
+        "date": "August 10",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University",
+            "result": "3rd Place",
+            "time": "5:12.9",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Kyoritsu Women's Univ. (4:52.9), 2nd: Daito Bunka Univ. (5:07.6)."
+      },
+      {
+        "name": "15th Oxford Shield Regatta",
+        "date": "August 31-September 1",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Koji Watanabe, 7: Keiji Arai, 6: Akira Abe, 5: Katsuyuki Yanai, 4: Akira Fukuda, 3: Shinsuke Motooka, 2: Kazuyuki Kurosawa, B: Osamu Akitsu, C: Kazuharu Yamamoto [Shell: Yagiri]",
+            "result": "Heat 4th (6:45.1) -> Repechage 3rd (7:17.0)",
+            "time": "6:45.1"
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 19",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University",
+            "result": "3rd Place",
+            "time": "4:46.1",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Ibaraki Univ. (4:37.0), 2nd: Kyoritsu Women's Univ. (4:41.2)."
+      }
+    ]
+  },
+  {
+    "year": 1974,
+    "competitions": [
+      {
+        "name": "Kanto Women's Intercollegiate Championships",
+        "date": "August 11",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:58.0",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Kyoritsu Women's Univ. (4:39.1), 3rd: Daito Bunka Univ. (5:11.3)."
+      },
+      {
+        "name": "14th Oxford Shield Regatta",
+        "date": "August 31-September 1",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Shintaro Hoshi, 7: Michio Momose, 6: Koji Watanabe, 5: Katsuyuki Yanai, 4: Akira Fukuda, 3: Shinsuke Motooka, 2: Kazuyuki Kurosawa, B: Yoshifumi Yamada, C: Moritaka Sato [Shell: Yagiri]",
+            "result": "2nd in Semifinal (Heat 1st: 7:13.6 -> Semifinal 2nd: 7:42.0; Final cancelled)",
+            "time": "7:13.6",
+            "highlight": true
+          }
+        ],
+        "note": "Won the heat ahead of Doshisha Univ. and others. Semifinal: 1st Univ. of Tokyo (7:30.3), 3rd Hitotsubashi Univ. (7:42.2). The final was cancelled due to a course sluice gate failure."
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 20",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University",
+            "result": "2nd Place (Runner-up)",
+            "time": "5:16.9",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Kyoritsu Women's Univ. B (4:59.6), 3rd: Kyoritsu Women's Univ. A (5:20.5)."
+      }
+    ]
+  },
+  {
+    "year": 1973,
+    "competitions": [
+      {
+        "name": "13th Oxford Shield Regatta",
+        "date": "August 25-26",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Hiroshi Otsuki, 7: Michio Momose, 6: Koji Watanabe, 5: Katsuyuki Yanai, 4: Shintaro Hoshi, 3: Shigeru Otsuka, 2: Kazuyuki Kurosawa, B: Takeo Shinbo, C: Moritaka Sato [Shell: Yagiri]",
+            "result": "3rd in Semifinal (Heat 2nd: 6:54.3 -> Repechage 1st: 6:56.6)",
+            "time": "6:47.3",
+            "highlight": true
+          }
+        ],
+        "note": "Semifinal: 1st Doshisha Univ. (6:30.8), 2nd Meiji Univ. (6:39.5)."
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October 20-21",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University",
+            "result": "1st Place (Champion)",
+            "time": "4:50.2",
+            "highlight": true
+          }
+        ],
+        "note": "2nd: Kyoritsu Women's Univ. (4:52.2). A photo caption notes \"Men's and Women's Champions at Lake Sagami Regatta\"."
+      }
+    ]
+  },
+  {
+    "year": 1972,
+    "competitions": [
+      {
+        "name": "18th Kanto Women's Intercollegiate Championships",
+        "date": "August 13",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University B",
+            "result": "2nd Place (Runner-up)",
+            "time": "4:44.9",
+            "highlight": true
+          },
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University A",
+            "result": "3rd Place",
+            "time": "4:48.9",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Kyoritsu Women's Univ. (4:37.4), 4th: Daito Bunka Univ."
+      },
+      {
+        "name": "12th Oxford Shield Regatta",
+        "date": "August 26-27",
+        "venue": "Toda Olympic Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Eight (M8+)",
+            "crew": "S: Masahito Mori, 7: Yoshiro Hatakeyama, 6: Hiroshi Otsuki, 5: Michio Momose, 4: Shintaro Hoshi, 3: Shinsuke Motooka, 2: Jiro Nishikawa, B: Yoshifumi Yamada, C: Kazuo Hayakawa [Shell: C801]",
+            "result": "Heat 3rd (7:05.3) -> Repechage 3rd (7:12.0)",
+            "time": "7:05.3"
+          }
+        ],
+        "note": "First-ever Men's Eight entry as Chiba University Rowing Club."
+      },
+      {
+        "name": "16th Lake Sagami Regatta",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "Chiba University",
+            "result": "3rd Place",
+            "time": "5:34.3",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Kyoritsu Women's Univ. A (5:03.1), 2nd: Kyoritsu Women's Univ. B (5:13.2)."
+      }
+    ]
+  },
+  {
+    "year": 1971,
+    "competitions": [
+      {
+        "name": "Triangular Regatta vs. Nihon Univ. School of Medicine & Nippon Medical School",
+        "date": "June",
+        "entries": [
+          {
+            "event": "Men's Shell Coxed Four (4+)",
+            "crew": "C: Morihisa Hamada, S: Yusuke Yotsumoto, 3: Etsujiro Komaki, 2: Hiroyuki Karami, B: Kazuo Murooka",
+            "result": "Narrow loss"
+          }
+        ],
+        "note": "First postwar shell four race (in \"Hakuryu\"). Lost narrowly after a neck-and-neck battle to the finish line."
+      },
+      {
+        "name": "National & Public Universities Regatta",
+        "date": "July 25",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four (Chiba Univ. A)",
+            "crew": "C: Mitsue Yamamoto, S: Takako Sano, 3: Harue Shimizu, 2: Ayako Tsukada, B: Kazumi Fukasawa",
+            "result": "2nd Place",
+            "time": "5:14.4",
+            "highlight": true
+          },
+          {
+            "event": "Women's Knuckle Four (Chiba Univ. B)",
+            "result": "4th Place",
+            "time": "5:29.0"
+          }
+        ],
+        "note": "1st: Tokyo Univ. of Foreign Studies / Tokyo Metropolitan Univ. Composite (5:12.7), 3rd: Tokyo Medical and Dental Univ. (5:23.2)."
+      },
+      {
+        "name": "Japan-Korea Friendship Regatta",
+        "date": "August 14",
+        "venue": "Toda Rowing Course (1000m)",
+        "entries": [
+          {
+            "event": "Women's Eight (8+, Kanto University Women's RC Composite)",
+            "result": "2nd Place",
+            "time": "4:54.6",
+            "highlight": true
+          }
+        ],
+        "note": "Competed as Kanto University Women's Rowing Club (composite including Chiba University). 1st: Dong Seoul Commercial High School (4:41.6), 3rd: Chuncheon Girls' High School (5:10.0)."
+      },
+      {
+        "name": "14th All-Japan Women's Intercollegiate Championships",
+        "date": "August 29",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four",
+            "crew": "C: Mitsue Yamamoto, S: Takako Sano, 3: Harue Shimizu, 2: Ayako Tsukada, B: Kazumi Fukasawa",
+            "result": "3rd Place",
+            "time": "5:18.8",
+            "highlight": true
+          }
+        ],
+        "note": "1st: Chukyo Univ. (4:58.9), 2nd: Morioka Junior College (5:03.2)."
+      },
+      {
+        "name": "17th Kanto Women's Intercollegiate Knuckle Four Regatta",
+        "entries": [
+          {
+            "event": "Women's Knuckle Four (Chiba Univ. A)",
+            "crew": "C: Mitsue Yamamoto, S: Takako Sano, 3: Harue Shimizu, 2: Ayako Tsukada, B: Kazumi Fukasawa",
+            "result": "2nd Place (Runner-up, Final)",
+            "time": "4:44.0",
+            "highlight": true
+          }
+        ],
+        "note": "Final: 1st Kyoritsu Women's Univ. (4:40.0), 3rd Daito Bunka Univ. (4:45.0), 4th Musashino Women's Univ. (4:45.0)."
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "Autumn",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Morihisa Hamada, S: Yusuke Yotsumoto, 3: Etsujiro Komaki, 2: Hiroyuki Karami, B: Kazuo Murooka",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      },
+      {
+        "name": "All-Japan Championships",
+        "date": "Autumn",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Morihisa Hamada, S: Yusuke Yotsumoto, 3: Etsujiro Komaki, 2: Hiroyuki Karami, B: Kazuo Murooka",
+            "result": "Eliminated in Heat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1970,
+    "competitions": [
+      {
+        "name": "Lake Sagami Regatta",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four",
+            "crew": "C: Hideaki Kusaka, S: Yusuke Kobayashi, 3: Akira Oyamada, 2: Ryuichi Ishikawa, B: Kazuo Hayakawa",
+            "result": "Eliminated in Heat (lost to Chuo Univ. B by a canvas)",
+            "time": "4:00"
+          }
+        ],
+        "note": "Led by 2 lengths through 700m in the heat before being overtaken by Chuo Univ. B by a canvas at the finish."
+      }
+    ]
+  },
+  {
+    "year": 1969,
+    "competitions": [
+      {
+        "name": "Lake Sagami Regatta (concurrently All-Japan Intercollegiate Knuckle Four Championships)",
+        "date": "October",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four (Crew A)",
+            "crew": "C: Satoshi Ishikawa, S: Tsutomu Hayashi, 3: Masao Nemoto, 2: Yasuo Kawakami, B: Satoru Kotani",
+            "result": "4th Place (Final)",
+            "time": "3:56",
+            "highlight": true
+          }
+        ],
+        "note": "1st in Heat, 1st in Semifinal (3:56, first sub-4-minute time). Finished 4th in the four-boat final against Chukyo Univ., Waseda Univ., and Shizuoka Univ."
+      }
+    ]
+  },
+  {
+    "year": 1968,
+    "competitions": [
+      {
+        "name": "Edogawa River Regatta",
+        "date": "May",
+        "venue": "Edogawa River (Satomi Park)",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four",
+            "crew": "C: Hideaki Kusaka, S: Junji Kasanuki, 3: Fuminori Hayakawa, 2: Yoneo Haraguchi, B: Fumimaro Hatori",
+            "result": "3rd Place (Final)",
+            "highlight": true
+          }
+        ],
+        "note": "7 teams and 11 crews competed (including Tokyo Medical and Dental Univ., Nippon Dental Univ., Omigawa High School, and Goi Thermal Power Station)."
+      },
+      {
+        "name": "1st Dual Regatta vs. Ibaraki University",
+        "date": "September",
+        "venue": "Itako",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four (3 Crews)",
+            "result": "Swept all 3 races (3-0)",
+            "time": "4:23",
+            "highlight": true
+          }
+        ],
+        "note": "Entered 3 Knuckle Four crews and won all 3 races. Time listed is the best 1000m mark (4:23)."
+      },
+      {
+        "name": "11th East Japan Medical Students' Athletic Games (Toitai)",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four",
+            "crew": "C: Ishikawa",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "name": "Lake Sagami Regatta",
+        "date": "October",
+        "venue": "Lake Sagami",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four (Crew A)",
+            "crew": "C: Hideaki Kusaka, S: Junji Kasanuki, 3: Fuminori Hayakawa, 2: Yoneo Haraguchi, B: Fumimaro Hatori",
+            "result": "1st Place (First Championship Title)",
+            "time": "4:02",
+            "highlight": true
+          },
+          {
+            "event": "Men's Knuckle Four (Crew B)",
+            "result": "Advanced to Semifinal",
+            "highlight": true
+          }
+        ],
+        "note": "Entered 3 crews, with 2 reaching the semifinals. Crew A placed 2nd in Heat (4:04), 1st in Semifinal (4:01), and 1st in the Final (4:02) ahead of Tokai Univ., Tokyo Metropolitan Univ., and Chuo Univ. for the club's first title."
+      }
+    ]
+  },
+  {
+    "year": 1967,
+    "competitions": [
+      {
+        "name": "1st Annual Dual Regatta vs. Nihon University School of Medicine",
+        "date": "June",
+        "venue": "Arakawa River",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four (3 Crews)",
+            "crew": "C: Akihiko Dogo, S: Junji Kasanuki, 3: Toshikazu Morita, 2: Tetsuo Yokoyama, B: Fumimaro Hatori",
+            "result": "All crews defeated"
+          }
+        ],
+        "note": "Inaugural dual regatta with Nihon University School of Medicine. Three Knuckle Four crews competed (varsity lineup listed above)."
+      }
+    ]
+  },
+  {
+    "year": 1966,
+    "competitions": [
+      {
+        "name": "9th East Japan Medical Students' Athletic Games (Toitai)",
+        "date": "Around July 20",
+        "venue": "Toda Rowing Course",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four",
+            "crew": "C: Akihiko Dogo, S: Yoichi Takase, 3: Toshikazu Morita, 2: Junji Kasanuki, B: Yusuke Kobayashi",
+            "result": "Eliminated in Heat & Repechage"
+          }
+        ],
+        "note": "Escaped last place for the first time, finishing ahead of one crew."
+      }
+    ]
+  },
+  {
+    "year": 1965,
+    "competitions": [
+      {
+        "name": "8th East Japan Medical Students' Athletic Games (Toitai)",
+        "date": "July 22",
+        "venue": "Ominato (Aomori Pref.)",
+        "entries": [
+          {
+            "event": "Men's Knuckle Four",
+            "crew": "C: Hideshige Moriya, S: Takehide Asano, 3: Takeshi Ichikawa, 2: Kunio Onishi, B: Takashi Kadoi",
+            "result": "Eliminated in Heat & Repechage"
+          }
+        ],
+        "note": "Postwar revival debut regatta (hosted by Hirosaki University). Borrowed oars from Fukushima Medical University, but struggled to sync catches and was eliminated."
+      }
+    ]
+  },
+  {
+    "year": 1941,
+    "competitions": [
+      {
+        "name": "21st Kanto Intercollegiate Championships",
+        "venue": "Sumida River, Kototoi Bridge to Shirahige Bridge (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Masami Iizuka, S: Taro Kobayashi, 3: Minoru Ino, 2: Chiharu Kondo, B: Yukio Fukuda",
+            "result": "1st Place (Champion, Final)",
+            "highlight": true
+          }
+        ],
+        "note": "Coxed Four final (3 schools: Waseda Univ., Takushoku Univ., and Chiba). Waseda Univ. and Takushoku Univ. collided just before the finish line and were both disqualified, awarding the championship to Chiba."
+      }
+    ]
+  },
+  {
+    "year": 1940,
+    "competitions": [
+      {
+        "name": "20th Kanto Intercollegiate Championships",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Itaru Asaoka, S: Seiji Shindo, 3: Tadashi Koji, 2: Toshio Suzuki, B: Chiharu Kondo",
+            "result": "2nd in Heat (margin unknown)"
+          }
+        ],
+        "note": "Coxed Four heat. 1st: Waseda Univ. (time unknown). Competed in a shell borrowed from Meiji University."
+      }
+    ]
+  },
+  {
+    "year": 1939,
+    "competitions": [
+      {
+        "name": "Ogu Races",
+        "venue": "Sumida River, Ogu (1000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Chiharu Kondo, 4: Seiji Shindo, 3: Tadashi Koji, 2: Takashi Koizumi, B: Toshio Suzuki",
+            "result": "2nd Place (by 2/3 length)"
+          }
+        ],
+        "note": "1st: Okura Higher Commercial School (3:09.8)."
+      },
+      {
+        "name": "19th Kanto Intercollegiate Championships",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Chiharu Kondo, 4: Seiji Shindo, 3: Tadashi Koji, 2: Takashi Koizumi, B: Toshio Suzuki",
+            "result": "2nd in 1st Heat (by 24 seconds)"
+          }
+        ],
+        "note": "1st: Tokyo University of Commerce (6:28.5)."
+      }
+    ]
+  },
+  {
+    "year": 1938,
+    "competitions": [
+      {
+        "name": "Ogu Races",
+        "venue": "Sumida River, Ogu (1000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Chiharu Kondo, 4: Seiji Shindo, 3: Tadashi Koji, 2: Takashi Koizumi, B: Toshio Suzuki",
+            "result": "2nd Place (by 1/3 length)"
+          }
+        ],
+        "note": "1st: Tokyo University of Foreign Studies (3:18.8)."
+      },
+      {
+        "name": "18th Kanto Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Chiharu Kondo, 4: Seiji Shindo, 3: Tadashi Koji, 2: Takashi Koizumi, B: Toshio Suzuki",
+            "result": "Quarterfinalist (2nd in Quarterfinal by 3 lengths)",
+            "time": "5:58.6"
+          }
+        ],
+        "note": "1st in Heat in 5:58.6 (2nd: Tokyo Univ. of Literature and Science by 20 seconds). Eliminated in the quarterfinal by 3 lengths behind 1st-place Waseda Univ. (5:53.2)."
+      }
+    ]
+  },
+  {
+    "year": 1937,
+    "competitions": [
+      {
+        "name": "Ogu Races",
+        "venue": "Sumida River, Ogu (1000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Tadashi Koji, 4: Seiji Shindo, 3: Toshio Suzuki, 2: Toyosaku Okabe, B: Taichu Aizawa",
+            "result": "1st Place (defeated Tokyo Institute of Technology)",
+            "time": "3:28.4"
+          },
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Tadashi Koji, 4: Seiji Shindo, 3: Toshio Suzuki, 2: Toyosaku Okabe, B: Taichu Aizawa",
+            "result": "2nd Place (by 1/2 length)"
+          }
+        ],
+        "note": "Race 1: 2nd Tokyo Institute of Technology (margin unknown). Race 2: 1st Okura Higher Commercial School (3:15)."
+      },
+      {
+        "name": "17th Kanto Intercollegiate Championships",
+        "date": "September",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Itaru Asaoka, S: Shozo Masuda, 7: Tomio Koga, 6: Toshio Maruyama, 5: Tadashi Koji, 4: Seiji Shindo, 3: Toshio Suzuki, 2: Toyosaku Okabe, B: Taichu Aizawa",
+            "result": "Quarterfinalist (2nd in 2nd Heat by 4 lengths)",
+            "time": "7:55"
+          }
+        ],
+        "note": "1st in 1st Heat in 7:55 (2nd: Tokyo Institute of Technology by 4 lengths). Eliminated in the 2nd Heat (quarterfinal) by 4 lengths behind 1st-place Tokyo University of Commerce (5:54)."
+      }
+    ]
+  },
+  {
+    "year": 1936,
+    "competitions": [
+      {
+        "name": "16th Kanto Intercollegiate Championships",
+        "date": "September",
+        "venue": "Sumida River, Ogu (Odai Bridge to Otake Bridge, 2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Shizuo Shirahata, S: Shozo Masuda, 7: Takashi Mori, 6: Takao Tomioka, 5: Goro Matsubara, 4: Toshio Maruyama, 3: Tomio Koga, 2: Toyosaku Okabe, B: Taichu Aizawa",
+            "result": "2nd in 1st Heat (by 2.5 lengths)"
+          }
+        ],
+        "note": "1st: Waseda Univ. (6:29.8)."
+      }
+    ]
+  },
+  {
+    "year": 1935,
+    "competitions": [
+      {
+        "name": "15th Kanto Intercollegiate Championships",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Shizuo Shirahata, S: Toyosaku Okabe, 7: Goro Enomoto, 6: Goro Matsubara, 5: Hideo Hasegawa, 4: Mitsuo Nomura, 3: Taichu Aizawa, 2: Takao Tomioka, B: Takashi Mori",
+            "result": "Semifinalist (2nd in Semifinal by 6 lengths)",
+            "time": "6:43.6",
+            "highlight": true
+          }
+        ],
+        "note": "1st in 1st Heat (row-over), 1st in 2nd Heat in 6:43.6 (2nd: Tokyo Institute of Technology by 1/2 length). Eliminated in the semifinal by 6 lengths behind 1st-place Waseda Univ. (6:12)."
+      }
+    ]
+  },
+  {
+    "year": 1934,
+    "competitions": [
+      {
+        "name": "14th Kanto Intercollegiate Championships",
+        "date": "September",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Shizuo Shirahata, S: Toyosaku Okabe, 3: Taichu Aizawa, 2: Tatsuya Ozawa, B: Juichi Suzuki",
+            "result": "2nd in Heat (by 26 seconds)"
+          }
+        ],
+        "note": "1st: Nippon Medical School (7:34.5; club records list Keio Univ., while Japan Rowing Association journal \"Sotei\" Issue 7 records Nippon Medical School)."
+      }
+    ]
+  },
+  {
+    "year": 1933,
+    "competitions": [
+      {
+        "name": "5th Ogu Regatta",
+        "venue": "Sumida River, Ogu (1000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Juichi Suzuki, S: Shigeo Komai, 7: Yoshizo Nagai, 6: Rokuro Watanabe, 5: Toyokazu Ichikawa, 4: Toichi Kuramoto, 3: Kenichi Terasawa, 2: Matasaburo Saito, B: Yoshio Oshima",
+            "result": "2nd Place (Morning Race)",
+            "time": "3:10.4"
+          },
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Juichi Suzuki, S: Shigeo Komai, 7: Yoshizo Nagai, 6: Rokuro Watanabe, 5: Toyokazu Ichikawa, 4: Toichi Kuramoto, 3: Kenichi Terasawa, 2: Matasaburo Saito, B: Yoshio Oshima",
+            "result": "2nd Place (Afternoon Race)",
+            "time": "3:06.2"
+          }
+        ],
+        "note": "Morning race: 1st Tokyo Imperial Univ. (2:45.6). Afternoon race: 1st Okura Higher Commercial School (2:59)."
+      },
+      {
+        "name": "13th Kanto Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Juichi Suzuki, S: Shigeo Komai, 7: Yoshizo Nagai, 6: Rokuro Watanabe, 5: Toyokazu Ichikawa, 4: Toichi Kuramoto, 3: Kenichi Terasawa, 2: Matasaburo Saito, B: Yoshio Oshima",
+            "result": "2nd in Heat (by 17 seconds)"
+          }
+        ],
+        "note": "1st: Waseda Univ. (5:57.8)."
+      }
+    ]
+  },
+  {
+    "year": 1932,
+    "competitions": [
+      {
+        "name": "12th Kanto University & Technical College Championships",
+        "venue": "Sumida River, Sumida Park Course (2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Juichi Suzuki, S: Shigeo Komai, 7: Yoshizo Nagai, 6: Rokuro Watanabe, 5: Toyokazu Ichikawa, 4: Toichi Kuramoto, 3: Kenichi Terasawa, 2: Matasaburo Saito, B: Yoshio Oshima",
+            "result": "2nd in 1st Heat (by 22.4 seconds)"
+          }
+        ],
+        "note": "1st: Nihon University (5:46). Led by 1/2 length to Shirahige Bridge in heavy rain before being overtaken."
+      }
+    ]
+  },
+  {
+    "year": 1931,
+    "competitions": [
+      {
+        "name": "All-Japan Championships (Los Angeles Olympics Selection Regatta)",
+        "venue": "Sumida River, Azuma Bridge to Shirahige Bridge (1800m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Juichi Suzuki, S: Toichi Kuramoto, 7: Yoshizo Nagai, 6: Shigeo Komai, 5: Toyokazu Ichikawa, 4: Rokuro Watanabe, 3: Hideo Hasegawa, 2: Toshio Tamura, B: Kenichi Terasawa",
+            "result": "2nd in 1st Heat (by 3.5 lengths)"
+          }
+        ],
+        "note": "1st: Tokyo University of Commerce (Hitotsubashi) (7:11)."
+      }
+    ]
+  },
+  {
+    "year": 1930,
+    "competitions": [
+      {
+        "name": "3rd Ogu Regatta",
+        "venue": "Sumida River, Ogu (1000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Nakazo Ozeki, S: Tamotsu Kaiho, 3: Toshio Tamura, 2: Toichi Kuramoto, B: Kenichi Terasawa",
+            "result": "1st Place, Race 1 (by 3 shaku / ~90 cm)",
+            "time": "3:25"
+          },
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Nakazo Ozeki, S: Tamotsu Kaiho, 3: Toshio Tamura, 2: Toichi Kuramoto, B: Kenichi Terasawa",
+            "result": "2nd Place, Race 2 (by 3 lengths)"
+          }
+        ],
+        "note": "Race 1: 2nd Tokyo Univ. of Literature and Science (by 3 shaku / ~90 cm). Race 2: 1st Waseda Univ. (2:58)."
+      },
+      {
+        "name": "Kanto Championships",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Nakazo Ozeki, S: Tamotsu Kaiho, 3: Toshio Tamura, 2: Toichi Kuramoto, B: Kenichi Terasawa",
+            "result": "Semifinalist (2nd in Semifinal by 3 lengths)",
+            "time": "7:32",
+            "highlight": true
+          }
+        ],
+        "note": "1st in Heat in 7:32 (2nd: YARC by 2.5 lengths). Eliminated in the semifinal by 3 lengths behind 1st-place Keio Univ. \"Dragon\" (7:34)."
+      }
+    ]
+  },
+  {
+    "year": 1929,
+    "competitions": [
+      {
+        "name": "5th Meiji Jingu Athletic Games",
+        "venue": "Sumida River, Ogu (2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Nakazo Ozeki, S: Masayoshi Kawana, 7: Tosuke Okada, 6: Kiyoshi Yoshino, 5: Tatsui Nakajima, 4: Toshio Tamura, 3: Seiichi Ishikawa, 2: Masao Sato, B: Tamotsu Kaiho",
+            "result": "2nd in 2nd Heat (by 4.5 lengths)"
+          }
+        ],
+        "note": "1st in 1st Heat (row-over). Eliminated in the 2nd Heat by 4.5 lengths behind 1st-place Keio Univ. (6:10)."
+      }
+    ]
+  },
+  {
+    "year": 1927,
+    "competitions": [
+      {
+        "name": "4th Meiji Jingu Athletic Games",
+        "venue": "Sumida River, Suijin Ohashi to Takeya Ferry (2000m)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Tadao Asaoka, S: Kazuyoshi Morimoto, 7: Torao Kin, 6: Masayoshi Kawana, 5: Tatsui Nakajima, 4: Eisuke Kobayashi, 3: Atsushi Sato, 2: Tosuke Okada, B: Ken Sato",
+            "result": "Excluded in Heat"
+          }
+        ],
+        "note": "1st in Heat: Takushoku Univ."
+      },
+      {
+        "name": "7th Kanto Intercollegiate Championships",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Tadao Asaoka, S: Kazuyoshi Morimoto, 7: Torao Kin, 6: Masayoshi Kawana, 5: Tatsui Nakajima, 4: Eisuke Kobayashi, 3: Atsushi Sato, 2: Tosuke Okada, B: Ken Sato",
+            "result": "2nd in Heat (time unrecorded)"
+          }
+        ],
+        "note": "First Intercollegiate Championships entry in an Eight. 1st: Tokyo Higher Technical School (Tokyo Tech), 3rd: Tokyo Higher Normal School (later Tokyo Univ. of Literature and Science). Near Shirahige Bridge, the rudder caught on driftwood and the shell collided with Tokyo Higher Normal School."
+      }
+    ]
+  },
+  {
+    "year": 1926,
+    "competitions": [
+      {
+        "name": "3rd Meiji Jingu Athletic Games",
+        "venue": "Sumida River, Kanegafuchi to Mimeguri (1 4/5 miles)",
+        "entries": [
+          {
+            "event": "Men's Eight (8+)",
+            "crew": "C: Tadao Asaoka, S: Kazuyoshi Morimoto, 7: Ken Sato, 6: Masayoshi Kawana, 5: Tomoo Araki, 4: Eisuke Kobayashi, 3: Torao Kin, 2: Tadashi Hoshiko, B: Tosuke Okada",
+            "result": "2nd in Heat (by 2 lengths)"
+          }
+        ],
+        "note": "First-ever race in an Eight. 1st: Tokyo Higher Normal School (later Tokyo Univ. of Literature and Science / Tokyo Univ. of Education) (9:23.6), 3rd: Tokyo Higher Technical School (by 1/2 length). Near Shirahige Bridge, the No. 7 seat came off its tracks."
+      }
+    ]
+  },
+  {
+    "year": 1925,
+    "competitions": [
+      {
+        "name": "2nd Meiji Jingu Athletic Games",
+        "venue": "Sumida River, Azuma Bridge to Suijin Ohashi (3200m)",
+        "entries": [
+          {
+            "event": "Men's Coxed Four (4+)",
+            "crew": "C: Tadao Asaoka, S: Kazuyoshi Morimoto, 3: Torao Kin, 2: Eisuke Kobayashi, B: Ken Sato",
+            "result": "2nd Place (Runner-up, Final; by 1 shaku / ~30 cm)",
+            "highlight": true
+          }
+        ],
+        "note": "1st in Heat (2nd: Nihon Univ. by 1 shaku / ~30 cm), 2nd in Final (1st: Tokyo Higher Technical School by 1 shaku / ~30 cm). Narrowly edged out after an oar struck a bridge pier at Shirahige Bridge, yet this strong showing led to the formal founding of the Chiba Medical College Rowing Club."
+      }
+    ]
+  }
+]

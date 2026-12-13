@@ -13,6 +13,7 @@ import {
   setArticleLikedLocally,
 } from "@/lib/likes-client";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 /**
  * お知らせ記事の「いいね」ボタン（記事詳細のヒーロー上部・記事末尾）
@@ -27,6 +28,7 @@ export default function NewsLikeButton({
   variant?: "hero" | "card";
   className?: string;
 }) {
+  const { isEn } = useLang();
   const [liked, setLiked] = useState(false);
   const [count, setCount] = useState<number | null>(null);
   const [popping, setPopping] = useState(false);
@@ -88,7 +90,7 @@ export default function NewsLikeButton({
     }
   };
 
-  const displayCount = count === null ? "—" : count.toLocaleString("ja-JP");
+  const displayCount = count === null ? "—" : count.toLocaleString(isEn ? "en-US" : "ja-JP");
 
   if (variant === "hero") {
     return (
@@ -96,7 +98,15 @@ export default function NewsLikeButton({
         type="button"
         onClick={() => void handleToggle()}
         aria-pressed={liked}
-        aria-label={liked ? "この記事のいいねを取り消す" : "この記事にいいねする"}
+        aria-label={
+          isEn
+            ? liked
+              ? "Unlike this article"
+              : "Like this article"
+            : liked
+              ? "この記事のいいねを取り消す"
+              : "この記事にいいねする"
+        }
         className={cn(
           "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold backdrop-blur-xs transition-all active:scale-95",
           liked
@@ -113,7 +123,7 @@ export default function NewsLikeButton({
           )}
           aria-hidden
         />
-        <span>いいね</span>
+        <span>{isEn ? "Like" : "いいね"}</span>
         <span className="font-display text-xs tracking-wider tabular-nums opacity-95">{displayCount}</span>
       </button>
     );
@@ -132,10 +142,21 @@ export default function NewsLikeButton({
             CHEER THIS ARTICLE
           </p>
           <p className="mt-1 text-sm font-bold text-ink sm:text-base">
-            この記事が良かったら「いいね」で応援！
+            {isEn
+              ? "Enjoyed this article? Tap Like to cheer us on!"
+              : "この記事が良かったら「いいね」で応援！"}
           </p>
           <p className="mt-0.5 text-xs text-nezumi-dark">
-            合計 <span className="font-display text-sm font-bold text-enji tabular-nums">{displayCount}</span> 件のいいねが届いています
+            {isEn ? (
+              <>
+                <span className="font-display text-sm font-bold text-enji tabular-nums">{displayCount}</span>{" "}
+                {count === 1 ? "like so far" : "total likes"}
+              </>
+            ) : (
+              <>
+                合計 <span className="font-display text-sm font-bold text-enji tabular-nums">{displayCount}</span> 件のいいねが届いています
+              </>
+            )}
           </p>
         </div>
 
@@ -143,7 +164,15 @@ export default function NewsLikeButton({
           type="button"
           onClick={() => void handleToggle()}
           aria-pressed={liked}
-          aria-label={liked ? "この記事のいいねを取り消す" : "この記事にいいねする"}
+          aria-label={
+            isEn
+              ? liked
+                ? "Unlike this article"
+                : "Like this article"
+              : liked
+                ? "この記事のいいねを取り消す"
+                : "この記事にいいねする"
+          }
           className={cn(
             "group inline-flex min-w-[168px] shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-6 py-3.5 text-sm font-bold transition-all active:scale-95",
             liked
@@ -159,7 +188,7 @@ export default function NewsLikeButton({
             )}
             aria-hidden
           />
-          <span>{liked ? "いいね済み" : "いいね！"}</span>
+          <span>{isEn ? (liked ? "Liked" : "Like") : liked ? "いいね済み" : "いいね！"}</span>
           <span
             className={cn(
               "ml-0.5 rounded-full px-2.5 py-0.5 font-display text-sm leading-none tracking-wider tabular-nums",
@@ -181,6 +210,7 @@ export default function NewsLikeButton({
  * 同一ページ上の複数カードでも API リクエストは 1 回に自動集約されます。
  */
 export function NewsCardLikeBadge({ articleId }: { articleId: string }) {
+  const { isEn } = useLang();
   const [count, setCount] = useState<number | null>(null);
   const [liked, setLiked] = useState(false);
 
@@ -216,10 +246,10 @@ export function NewsCardLikeBadge({ articleId }: { articleId: string }) {
         "inline-flex items-center gap-1 text-xs font-medium tabular-nums transition-colors",
         liked || count > 0 ? "text-enji" : "text-nezumi",
       )}
-      aria-label={`いいね ${count}件`}
+      aria-label={isEn ? `${count} likes` : `いいね ${count}件`}
     >
       <Heart className={cn("h-3.5 w-3.5", (liked || count > 0) && "fill-current")} aria-hidden />
-      <span className="font-display tracking-wider">{count.toLocaleString("ja-JP")}</span>
+      <span className="font-display tracking-wider">{count.toLocaleString(isEn ? "en-US" : "ja-JP")}</span>
     </span>
   );
 }

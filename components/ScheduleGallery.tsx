@@ -20,16 +20,17 @@ import {
 } from "lucide-react";
 import type { ScheduleItem } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 type KindKey = ScheduleItem["kind"];
 type Filter = "all" | KindKey;
 
-const kindMeta: Record<KindKey, { label: string; Icon: typeof Trophy; cls: string }> = {
-  race: { label: "大会", Icon: Trophy, cls: "bg-enji text-white" },
-  event: { label: "イベント", Icon: Sparkles, cls: "bg-[#c9a961] text-ink" },
-  camp: { label: "合宿", Icon: Tent, cls: "bg-nezumi-dark text-white" },
-  recruit: { label: "新歓", Icon: UserPlus, cls: "bg-enji-light text-enji" },
-  off: { label: "オフ", Icon: Snowflake, cls: "bg-paper text-nezumi-dark ring-1 ring-black/10" },
+const kindMeta: Record<KindKey, { label: string; labelEn: string; Icon: typeof Trophy; cls: string }> = {
+  race: { label: "大会", labelEn: "Races", Icon: Trophy, cls: "bg-enji text-white" },
+  event: { label: "イベント", labelEn: "Events", Icon: Sparkles, cls: "bg-[#c9a961] text-ink" },
+  camp: { label: "合宿", labelEn: "Camps", Icon: Tent, cls: "bg-nezumi-dark text-white" },
+  recruit: { label: "新歓", labelEn: "Recruit", Icon: UserPlus, cls: "bg-enji-light text-enji" },
+  off: { label: "オフ", labelEn: "Off-season", Icon: Snowflake, cls: "bg-paper text-nezumi-dark ring-1 ring-black/10" },
 };
 
 const filterOrder: Filter[] = ["all", "race", "camp", "event", "recruit", "off"];
@@ -39,6 +40,7 @@ const SLIDE_INTERVAL_MS = 4500;
  * 年間スケジュール（各イベントをクリックすると、写真をメインに文字を重ねたフェードスライドショーが開きます）
  */
 export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
+  const { isEn } = useLang();
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -137,7 +139,11 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
   return (
     <>
       {/* フィルタバー */}
-      <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="行事カテゴリで絞り込み">
+      <div
+        className="mt-8 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label={isEn ? "Filter by event category" : "行事カテゴリで絞り込み"}
+      >
         {filterOrder.map((key) => {
           const active = filter === key;
           if (key === "all") {
@@ -154,7 +160,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                     : "bg-white text-nezumi-dark ring-1 ring-black/10 hover:text-enji",
                 )}
               >
-                すべて
+                {isEn ? "All" : "すべて"}
                 <span className={cn("rounded-full px-1.5 text-[10px]", active ? "bg-white/20" : "bg-paper")}>
                   {items.length}
                 </span>
@@ -176,7 +182,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
               )}
             >
               <m.Icon className="h-3.5 w-3.5" aria-hidden />
-              {m.label}
+              {isEn ? m.labelEn : m.label}
             </button>
           );
         })}
@@ -194,7 +200,11 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
               <button
                 type="button"
                 onClick={() => openEvent(s)}
-                aria-label={`${s.month} ${s.title} の写真と詳細（写真${eventPhotos.length}枚）を見る`}
+                aria-label={
+                  isEn
+                    ? `View photos and details for ${s.month} ${s.title} (${eventPhotos.length} photos)`
+                    : `${s.month} ${s.title} の写真と詳細（写真${eventPhotos.length}枚）を見る`
+                }
                 className={cn(
                   "group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl text-left transition-all duration-300 hover:-translate-y-1",
                   s.featured
@@ -220,7 +230,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                     </span>
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm backdrop-blur-sm transition-colors group-hover:bg-enji group-hover:text-white">
                       <Camera className="h-3.5 w-3.5" aria-hidden />
-                      {eventPhotos.length}枚
+                      {isEn ? `${eventPhotos.length} photos` : `${eventPhotos.length}枚`}
                     </span>
                   </div>
                 )}
@@ -234,7 +244,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                       )}
                     >
                       <m.Icon className="h-3 w-3" aria-hidden />
-                      {s.featured ? "最大の目標" : m.label}
+                      {s.featured ? (isEn ? "Main Goal" : "最大の目標") : isEn ? m.labelEn : m.label}
                     </span>
                     {!cover && (
                       <span className={cn("font-display text-base font-semibold", s.featured ? "text-white" : "text-enji")}>
@@ -256,7 +266,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                   >
                     <Images className="h-3.5 w-3.5" aria-hidden />
                     <span className="border-b border-current/30 pb-0.5 transition-colors group-hover:border-current">
-                      写真と詳細を見る
+                      {isEn ? "Photos & Details" : "写真と詳細を見る"}
                     </span>
                     <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </span>
@@ -398,11 +408,21 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                   <button
                     type="button"
                     onClick={() => setIsPlaying((p) => !p)}
-                    aria-label={isPlaying ? "スライドショーを一時停止" : "スライドショーを再生"}
+                    aria-label={
+                      isEn
+                        ? isPlaying
+                          ? "Pause slideshow"
+                          : "Play slideshow"
+                        : isPlaying
+                          ? "スライドショーを一時停止"
+                          : "スライドショーを再生"
+                    }
                     className="inline-flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 text-xs font-medium text-white/95 ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-enji"
                   >
                     {isPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden /> : <Play className="h-3.5 w-3.5" aria-hidden />}
-                    <span className="hidden sm:inline">{isPlaying ? "自動再生中" : "一時停止"}</span>
+                    <span className="hidden sm:inline">
+                      {isEn ? (isPlaying ? "Auto-playing" : "Paused") : isPlaying ? "自動再生中" : "一時停止"}
+                    </span>
                   </button>
                 )}
               </div>
@@ -410,7 +430,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
               <button
                 type="button"
                 onClick={closeModal}
-                aria-label="ギャラリーを閉じる"
+                aria-label={isEn ? "Close gallery" : "ギャラリーを閉じる"}
                 className="grid h-10 w-10 place-items-center rounded-full bg-black/50 text-white ring-1 ring-white/25 backdrop-blur-md transition-colors hover:bg-enji"
               >
                 <X className="h-5 w-5" />
@@ -423,7 +443,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                 <button
                   type="button"
                   onClick={prevPhoto}
-                  aria-label="前の写真"
+                  aria-label={isEn ? "Previous photo" : "前の写真"}
                   className="absolute left-3 top-[40%] z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/25 backdrop-blur-md transition-all hover:scale-105 hover:bg-enji sm:left-5 sm:h-12 sm:w-12"
                 >
                   <ChevronLeft className="h-6 w-6" />
@@ -431,7 +451,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                 <button
                   type="button"
                   onClick={nextPhoto}
-                  aria-label="次の写真"
+                  aria-label={isEn ? "Next photo" : "次の写真"}
                   className="absolute right-3 top-[40%] z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/25 backdrop-blur-md transition-all hover:scale-105 hover:bg-enji sm:right-5 sm:h-12 sm:w-12"
                 >
                   <ChevronRight className="h-6 w-6" />
@@ -456,7 +476,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                       )}
                     >
                       <m.Icon className="h-3 w-3" aria-hidden />
-                      {selectedEvent.featured ? "年間最大の目標" : m.label}
+                      {selectedEvent.featured ? (isEn ? "Season Highlight" : "年間最大の目標") : isEn ? m.labelEn : m.label}
                     </span>
                   </div>
                 );
@@ -510,7 +530,7 @@ export default function ScheduleGallery({ items }: { items: ScheduleItem[] }) {
                           key={p.src}
                           type="button"
                           onClick={() => jumpToPhoto(idx)}
-                          aria-label={`写真 ${idx + 1} を表示`}
+                          aria-label={isEn ? `Show photo ${idx + 1}` : `写真 ${idx + 1} を表示`}
                           aria-current={isCurrent ? "true" : undefined}
                           className={cn(
                             "relative h-10 w-14 shrink-0 overflow-hidden rounded-md transition-all sm:h-11 sm:w-16",

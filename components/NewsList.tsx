@@ -4,11 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { NewsArticle, NewsCategory } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import NewsCard from "./NewsCard";
+import { useLang } from "./LanguageProvider";
+import NewsCard, { categoryLabelEn } from "./NewsCard";
 
 type Filter = "すべて" | NewsCategory;
 
 export default function NewsList({ articles, categories }: { articles: NewsArticle[]; categories: NewsCategory[] }) {
+  const { isEn } = useLang();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
   const initialFilter: Filter =
@@ -33,10 +35,14 @@ export default function NewsList({ articles, categories }: { articles: NewsArtic
   );
 
   const count = (f: Filter) => (f === "すべて" ? articles.length : articles.filter((a) => a.category === f).length);
+  const displayLabel = (f: Filter) => {
+    if (!isEn) return f;
+    return f === "すべて" ? "All" : categoryLabelEn[f];
+  };
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="カテゴリで絞り込み">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={isEn ? "Filter by category" : "カテゴリで絞り込み"}>
         {filters.map((f) => (
           <button
             key={f}
@@ -48,7 +54,7 @@ export default function NewsList({ articles, categories }: { articles: NewsArtic
               filter === f ? "bg-enji text-white shadow-md shadow-enji/20" : "bg-white text-nezumi-dark ring-1 ring-black/10 hover:text-enji hover:ring-enji/40",
             )}
           >
-            {f}
+            {displayLabel(f)}
             <span className={cn("rounded-full px-1.5 text-[10px]", filter === f ? "bg-white/20" : "bg-paper")}>{count(f)}</span>
           </button>
         ))}
@@ -61,7 +67,9 @@ export default function NewsList({ articles, categories }: { articles: NewsArtic
           ))}
         </div>
       ) : (
-        <p className="mt-10 rounded-2xl bg-white p-10 text-center text-nezumi ring-1 ring-black/5">このカテゴリのお知らせはまだありません。</p>
+        <p className="mt-10 rounded-2xl bg-white p-10 text-center text-nezumi ring-1 ring-black/5">
+          {isEn ? "No articles in this category yet." : "このカテゴリのお知らせはまだありません。"}
+        </p>
       )}
     </div>
   );

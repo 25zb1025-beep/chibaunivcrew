@@ -3,17 +3,23 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 type Props = {
   text: string;
   label?: string;
+  labelEn?: string;
   className?: string;
   variant?: "primary" | "light" | "dark" | "outline";
 };
 
 /** ワンクリックでテキスト（メールアドレス等）をコピーするボタン */
-export default function CopyButton({ text, label = "アドレスをコピー", className, variant = "outline" }: Props) {
+export default function CopyButton({ text, label, labelEn, className, variant = "outline" }: Props) {
+  const { isEn } = useLang();
   const [copied, setCopied] = useState(false);
+
+  const displayLabel = isEn ? (labelEn ?? "Copy Email") : (label ?? "アドレスをコピー");
+  const copiedLabel = isEn ? "Copied!" : "コピーしました";
 
   const copy = async () => {
     try {
@@ -53,7 +59,7 @@ export default function CopyButton({ text, label = "アドレスをコピー", c
       )}
     >
       {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-      {copied ? "コピーしました" : label}
+      {copied ? copiedLabel : displayLabel}
     </button>
   );
 }

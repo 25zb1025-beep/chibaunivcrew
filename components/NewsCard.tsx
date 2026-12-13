@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Camera } from "lucide-react";
 import { countArticlePhotos, type NewsArticle, type NewsCategory } from "@/lib/data";
 import { cn, formatDate } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 import { NewsCardLikeBadge } from "./NewsLikeButton";
 import SmartImage from "./SmartImage";
 
@@ -12,10 +15,18 @@ export const categoryStyle: Record<NewsCategory, string> = {
   ご支援: "bg-enji-light text-enji",
 };
 
+export const categoryLabelEn: Record<NewsCategory, string> = {
+  大会: "Races",
+  新歓: "Recruit",
+  活動報告: "Reports",
+  ご支援: "Support",
+};
+
 export function CategoryBadge({ category, className }: { category: NewsCategory; className?: string }) {
+  const { isEn } = useLang();
   return (
     <span className={cn("inline-block rounded-full px-3 py-0.5 text-[11px] font-bold tracking-wide", categoryStyle[category], className)}>
-      {category}
+      {isEn ? categoryLabelEn[category] : category}
     </span>
   );
 }

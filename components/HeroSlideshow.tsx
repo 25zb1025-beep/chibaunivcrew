@@ -12,6 +12,7 @@ import {
   type TouchEvent,
 } from "react";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 
 export type HeroSlide = {
   src: string;
@@ -76,6 +77,7 @@ export default function HeroSlideshow({
   className,
   children,
 }: Props) {
+  const { isEn } = useLang();
   const [visibleSlides, setVisibleSlides] = useState<HeroSlide[]>(() =>
     displayCount ? slides.slice(0, displayCount) : slides,
   );
@@ -87,9 +89,17 @@ export default function HeroSlideshow({
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const mouseStartRef = useRef<{ x: number; y: number } | null>(null);
+  const initializedRef = useRef(false);
 
   // 開くたびに漕艇写真プールからランダム選出＆ランダム順でセット（直前と1枚目が重複しない）
+  // 言語切替などで alt だけ変わった場合は現在の写真順・表示中スライドを維持
   useEffect(() => {
+    if (initializedRef.current) {
+      const bySrc = new Map(slides.map((s) => [s.src, s]));
+      setVisibleSlides((prev) => prev.map((s) => bySrc.get(s.src) ?? s));
+      return;
+    }
+    initializedRef.current = true;
     if (!randomize || slides.length === 0) {
       setVisibleSlides(displayCount ? slides.slice(0, displayCount) : slides);
       setReady(true);
@@ -216,7 +226,7 @@ export default function HeroSlideshow({
       onMouseUp={onMouseUp}
       onKeyDown={onKeyDown}
       aria-roledescription="carousel"
-      aria-label="千葉大学体育会漕艇部 メインビジュアル"
+      aria-label={isEn ? "Chiba University Rowing Club Hero Visual" : "千葉大学体育会漕艇部 メインビジュアル"}
     >
       {/* ===== スマホ縦画面：シームレス一体型フォト背景（元写真そのまま＋上下の極薄自然な連続背景） ===== */}
       {count > 0 && (
@@ -354,13 +364,13 @@ export default function HeroSlideshow({
           <button
             type="button"
             onClick={goPrev}
-            aria-label="前の写真へ"
+            aria-label={isEn ? "Previous photo" : "前の写真へ"}
             className="absolute left-0 z-[15] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 portrait:top-[92px] portrait:h-[230px] portrait:w-[24%] landscape:bottom-24 landscape:top-24 landscape:w-[15%] lg:landscape:w-[18%]"
           />
           <button
             type="button"
             onClick={goNext}
-            aria-label="次の写真へ"
+            aria-label={isEn ? "Next photo" : "次の写真へ"}
             className="absolute right-0 z-[15] cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 portrait:top-[92px] portrait:h-[230px] portrait:w-[24%] landscape:bottom-24 landscape:top-24 landscape:w-[15%] lg:landscape:w-[18%]"
           />
         </>
@@ -371,7 +381,7 @@ export default function HeroSlideshow({
         <div
           className="absolute z-20 flex items-center gap-1.5 portrait:right-4 portrait:top-[300px] portrait:sm:right-6 portrait:sm:top-[420px] landscape:bottom-12 landscape:right-5 md:landscape:bottom-[72px] md:landscape:right-10 [@media(orientation:landscape)_and_(max-height:520px)]:bottom-8"
           role="tablist"
-          aria-label="背景スライドの切り替え"
+          aria-label={isEn ? "Switch background slide" : "背景スライドの切り替え"}
         >
           {visibleSlides.map((slide, idx) => {
             const isCurrent = idx === active;
@@ -381,7 +391,7 @@ export default function HeroSlideshow({
                 type="button"
                 role="tab"
                 aria-selected={isCurrent}
-                aria-label={`背景写真 ${idx + 1}（${slide.alt}）`}
+                aria-label={isEn ? `Background photo ${idx + 1}` : `背景写真 ${idx + 1}（${slide.alt}）`}
                 onClick={() => goTo(idx)}
                 className="group cursor-pointer py-1.5 focus:outline-none"
               >

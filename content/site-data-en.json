@@ -1,0 +1,2849 @@
+{
+  "site": {
+    "name": "Chiba University Rowing Club",
+    "nameEn": "Chiba University Rowing Club",
+    "founded": 1924,
+    "email": "chiba-rowing@hotmail.co.jp",
+    "instagram": {
+      "main": {
+        "handle": "@chibauniv.crew",
+        "url": "https://www.instagram.com/chibauniv.crew"
+      },
+      "shinkan": {
+        "handle": "@chibarowing_shinkan2027",
+        "url": "https://www.instagram.com/chibarowing_shinkan2027"
+      }
+    },
+    "boathouse": {
+      "name": "Chiba University Matsudo Boathouse",
+      "postal": "271-0061",
+      "address": "5-1310 Sakaecho-nishi, Matsudo, Chiba 271-0061, Japan",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E6%9D%BE%E6%88%B8%E5%B8%82%E6%A0%84%E7%94%BA%E8%A5%BF5%E4%B8%81%E7%9B%AE1310",
+      "mapEmbed": "https://www.google.com/maps?q=%E5%8D%83%E8%91%89%E7%9C%8C%E6%9D%BE%E6%88%B8%E5%B8%82%E6%A0%84%E7%94%BA%E8%A5%BF5%E4%B8%81%E7%9B%AE1310&output=embed"
+    },
+    "hero": {
+      "catchcopy": [
+        "ONE STROKE",
+        "ONE SOUL"
+      ],
+      "sub": "Chiba University Rowing Club — Since 1924",
+      "slides": [
+        {
+          "src": "/images/events/intercollege/01.jpg",
+          "alt": "Men's quadruple sculls powering down the course at the All-Japan Intercollegiate Rowing Championships",
+          "position": "center 45%"
+        },
+        {
+          "src": "/images/events/shinjin/05.jpg",
+          "alt": "Men's single sculler driving through the water with spray flying",
+          "position": "center 35%"
+        },
+        {
+          "src": "/images/events/ohanami/02.jpg",
+          "alt": "Women's double sculls rowing in sync",
+          "position": "center 35%"
+        },
+        {
+          "src": "/images/events/intercollege/02.jpg",
+          "alt": "Men's double sculls racing at the All-Japan Intercollegiate Rowing Championships",
+          "position": "center 35%"
+        },
+        {
+          "src": "/images/events/shinjin/06.jpg",
+          "alt": "Women's single sculler gliding across the water",
+          "position": "center 42%"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/09.jpg",
+          "alt": "Eight rowing down the Edo River under a clear blue sky",
+          "position": "center 55%"
+        },
+        {
+          "src": "/images/events/rikokei/06.jpg",
+          "alt": "Double sculls sprinting at the Kanto Science & Engineering Regatta",
+          "position": "center 40%"
+        },
+        {
+          "src": "/images/events/intercollege/08.jpg",
+          "alt": "Men's single sculler competing at the All-Japan Intercollegiate Rowing Championships",
+          "position": "center 45%"
+        }
+      ]
+    }
+  },
+  "clubProfile": {
+    "members": 16,
+    "captain": "Ryota Kurosaki",
+    "practiceDays": "Saturdays & Sundays (5 days/week during summer break)",
+    "goal": "Top-8 Finish at the All-Japan Intercollegiate Rowing Championships",
+    "intro": [
+      "Founded in 1924, the Chiba University Rowing Club carries a proud century-long tradition. Originally established as the Chiba Medical College Boat Club (later the Chiba Medical College Rowing Club), the team was revived after the war as the university-wide Chiba University Rowing Club and celebrated its 100th anniversary in 2024.",
+      "Today, our squad of 16 trains on the Edo River out of the Matsudo Boathouse, competing in regattas year-round with our sights set on a top-8 finish at the summer All-Japan Intercollegiate Rowing Championships.",
+      "Most collegiate rowers pick up an oar for the very first time in university. One of rowing's greatest appeals is that even complete beginners can work their way onto the national stage. We welcome new rowers and team managers of any gender and academic year!"
+    ],
+    "mottos": [
+      {
+        "en": "JUSTICE",
+        "ja": "Fair Play & Integrity",
+        "text": "Respect the rules and our teammates, and approach the sport with unwavering integrity."
+      },
+      {
+        "en": "FORTITUDE",
+        "ja": "Unbreakable Resolve",
+        "text": "Never yield to the pain of 2,000 meters—give everything down to the very last stroke."
+      },
+      {
+        "en": "LOVE",
+        "ja": "Bonds & Gratitude",
+        "text": "Draw strength from gratitude for our crews, our alumni, and everyone who supports us."
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "year": 2025,
+      "competition": "All-Japan Intercollegiate Rowing Championships (52nd)",
+      "event": "Men's Single Sculls",
+      "result": "2nd Place (Runner-up)",
+      "athlete": "Naoki Haga",
+      "rank": "silver"
+    },
+    {
+      "year": 2025,
+      "competition": "East Japan Rowing Championships",
+      "event": "Men's Single Sculls",
+      "result": "1st Place (Champion)",
+      "athlete": "Naoki Haga",
+      "rank": "gold"
+    },
+    {
+      "year": 2024,
+      "competition": "East Japan Freshman Regatta",
+      "event": "Women's Single Sculls",
+      "result": "3rd Place",
+      "athlete": "Nae Morihara",
+      "rank": "bronze"
+    }
+  ],
+  "seasonResults": [
+    {
+      "year": 2026,
+      "competitions": [
+        {
+          "name": "Winter 3000m Long Distance Race",
+          "date": "Jan 25, 2026",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Naoki Haga / Ryota Matsuoka",
+              "result": "1st Place",
+              "time": "11:51.5",
+              "highlight": true
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Taisei Watanabe / Keisuke Goto / Yuto Miura / Masaharu Hashiguchi",
+              "result": "1st Place",
+              "time": "13:30.8",
+              "highlight": true
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Kosuke Kawakita",
+              "result": "7th Place",
+              "time": "15:00.6"
+            }
+          ],
+          "note": "Competing in rough conditions with strong winds and high waves, two Chiba University crews took 1st place in the 3000m long-distance race."
+        },
+        {
+          "name": "Ohanami Regatta",
+          "date": "Mar 28–29, 2026",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Ryota Matsuoka / Kosuke Kawakita",
+              "result": "Final C, 1st Place",
+              "time": "3:34.12",
+              "highlight": true
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Keisuke Goto / Yuto Miura / Yuto Watabe / Shogo Ishizaki",
+              "result": "Final, 4th Place",
+              "time": "3:45.64"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. C",
+              "crew": "Shinjo Suzuki / Ryota Kurosaki",
+              "result": "Final C, 4th Place",
+              "time": "3:40.57"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Masaharu Hashiguchi / Taisei Watanabe",
+              "result": "Final E, 6th Place",
+              "time": "3:58.33"
+            }
+          ]
+        },
+        {
+          "name": "Toda Regatta",
+          "date": "May 3–4, 2026",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Taisei Watanabe / Keisuke Goto / Yuto Watabe / Yuto Miura",
+              "result": "Final A, 1st Place (Champion)",
+              "time": "3:30.16",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Ryota Matsuoka / Kosuke Kawakita",
+              "result": "Final A, 1st Place (Champion)",
+              "time": "3:33.26",
+              "highlight": true
+            },
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. B",
+              "crew": "Ryota Kurosaki",
+              "result": "Final B, 1st Place",
+              "time": "3:55.22",
+              "highlight": true
+            },
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. A",
+              "crew": "Shogo Ishizaki",
+              "result": "Final C, 1st Place",
+              "time": "4:04.73",
+              "highlight": true
+            }
+          ],
+          "note": "All four Chiba University crews won their respective finals on Day 2."
+        },
+        {
+          "name": "East Japan Championships",
+          "date": "Jul 4–5, 2026",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Taisei Watanabe / Yuto Watabe / Yuto Miura / Ryota Kurosaki",
+              "result": "Final, 6th Place",
+              "time": "7:08.69"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Ryota Matsuoka / Kosuke Kawakita",
+              "result": "Final C, 1st Place",
+              "time": "7:42.29",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Keisuke Goto / Shinjo Suzuki",
+              "result": "Final C, 5th Place",
+              "time": "8:01.13"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Shogo Ishizaki",
+              "result": "Final E, 5th Place",
+              "time": "8:43.22"
+            }
+          ]
+        },
+        {
+          "name": "53rd All-Japan Intercollegiate Championships",
+          "date": "Aug 26–30, 2026",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Ryota Matsuoka / Kosuke Kawakita",
+              "result": "Final C, 1st Place",
+              "time": "7:18.21",
+              "highlight": true
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Taisei Watanabe / Yuto Watabe / Yuto Miura / Ryota Kurosaki",
+              "result": "Final E, 1st Place",
+              "time": "6:49.42",
+              "highlight": true
+            },
+            {
+              "event": "Men's Coxless Pair (M2-)",
+              "crew": "Shinjo Suzuki / Keisuke Goto",
+              "result": "Final D, 3rd Place",
+              "time": "7:56.25"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Shogo Ishizaki",
+              "result": "Final F, 4th Place",
+              "time": "8:13.33"
+            }
+          ],
+          "note": "The Men's Double Sculls posted a strong 7:10.22 in the quarterfinals before closing out the regatta with a 1st-place finish in Final C."
+        },
+        {
+          "name": "49th East Japan Freshman Regatta",
+          "date": "Oct 10–11, 2026",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Katsuhito Shiina",
+              "result": "Final A, 5th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Masaharu Hashiguchi / Kentaro Nakamura",
+              "result": "Final A, 5th Place"
+            },
+            {
+              "event": "Men's Coxed Four (M4+)",
+              "crew": "Taiyo Honma / Yuto Watabe / Keisuke Goto / Taisei Watanabe / Yuto Miura",
+              "result": "Final A, 6th Place"
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Himari Suzuki",
+              "result": "Final A, Entered"
+            }
+          ],
+          "note": "All four entered crews advanced to Final A."
+        },
+        {
+          "name": "67th All-Japan Freshman Championships",
+          "date": "Oct 23–25, 2026",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Coxed Four (M4+)",
+              "crew": "Taiyo Honma / Yuto Watabe / Yuto Miura / Taisei Watanabe / Keisuke Goto",
+              "result": "Final E, Entered",
+              "time": "7:36.45"
+            }
+          ],
+          "note": "After placing 3rd in Heat 6 (7:52.58), the crew significantly cut their time to cross the line in 4th-place pace in Final E (ruled BUW — Boat Under Weight — at boat weigh-in)."
+        },
+        {
+          "name": "Toda Sprint / Christmas Regatta",
+          "date": "Nov 22, 2026",
+          "note": "Closed out the calendar year by racing in new crew lineups and alternate boat classes."
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "competitions": [
+        {
+          "name": "Ohanami Regatta",
+          "date": "Mar 29–30, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Ryota Matsuoka / Shogo Ishizaki / Naoki Haga / Ryota Kurosaki",
+              "result": "Heat 1st Place, Advanced to Final A",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "name": "Toda Regatta",
+          "date": "May 3–4, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. A",
+              "crew": "Ryota Matsuoka",
+              "result": "Final B, Entered"
+            },
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. C",
+              "crew": "Ryota Kurosaki",
+              "result": "Final B, Entered"
+            },
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. B",
+              "crew": "Shogo Ishizaki",
+              "result": "Final D, Entered"
+            }
+          ]
+        },
+        {
+          "name": "East Japan Summer Regatta",
+          "date": "May 18, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Shogo Ishizaki",
+              "result": "Entered"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Ryota Kurosaki / Fuga Kudo",
+              "result": "Entered"
+            }
+          ]
+        },
+        {
+          "name": "103rd All-Japan Rowing Championships",
+          "date": "May 22–24, 2025",
+          "venue": "Sea Forest Waterway",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Final A, 6th Place",
+              "highlight": true
+            }
+          ],
+          "note": "Advanced to Final A against Japan's top corporate and collegiate rowers, achieving an outstanding 6th-place national finish (2nd among university scullers)."
+        },
+        {
+          "name": "Kanto Science & Engineering Regatta",
+          "date": "Jun 28, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. A",
+              "crew": "Ryota Matsuoka",
+              "result": "Final A, 1st Place (Champion)",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Naoki Haga / Ryunosuke Kitano",
+              "result": "Final A, 1st Place (Champion)",
+              "highlight": true
+            },
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. B",
+              "crew": "Shogo Ishizaki",
+              "result": "Final A, 5th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Kosuke Kawakita / Ryota Kurosaki",
+              "result": "Final B, 2nd Place"
+            },
+            {
+              "event": "Freshman Knuckle Four (N4+) — Chiba Univ.",
+              "crew": "Yuto Watabe / Taisei Watanabe / Kei Yamashita / Yuto Miura",
+              "result": "Heat B, 3rd Place"
+            },
+            {
+              "event": "Freshman Knuckle Four (N4+) — Composite 3",
+              "crew": "Keisuke Goto / Ayaka Ikeda (Composite w/ Univ. of Tokyo Medicine & Chuo Univ. Sci. & Eng.)",
+              "result": "Heat C, 3rd Place"
+            },
+            {
+              "event": "Freshman Knuckle Four (N4+) — Composite 5",
+              "crew": "Masaharu Hashiguchi (Composite w/ Univ. of Tokyo Medicine & Chuo Univ. Sci. & Eng.)",
+              "result": "Heat E, 4th Place"
+            }
+          ],
+          "note": "Marked the debut regatta for the freshman class, highlighted by titles in both Men's Single Sculls and Men's Double Sculls."
+        },
+        {
+          "name": "National Sports Festival — Kanto Regional Qualifier",
+          "date": "Jul 20, 2025",
+          "venue": "Lake Sagami",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Ryota Matsuoka",
+              "result": "Repechage"
+            },
+            {
+              "event": "Men's Coxed Four (M4+)",
+              "result": "Repechage"
+            }
+          ],
+          "note": "Eleven club members also supported the regatta as race operations staff."
+        },
+        {
+          "name": "East Japan Championships",
+          "date": "Jul 26–27, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "1st Place (Champion)",
+              "highlight": true
+            }
+          ],
+          "note": "Won both his heat and semifinal before capturing the Final A title."
+        },
+        {
+          "name": "11th Kanto Collegiate Rowing Federation Time Trial",
+          "date": "Aug 12, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Ryota Matsuoka / Shogo Ishizaki",
+              "result": "5th Place"
+            }
+          ]
+        },
+        {
+          "name": "52nd All-Japan Intercollegiate Championships",
+          "date": "Sep 3–7, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "2nd Place (Runner-up)",
+              "time": "7:15.69",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Ryota Matsuoka / Shogo Ishizaki",
+              "result": "Quarterfinal, 4th Place",
+              "time": "7:43.18"
+            }
+          ],
+          "note": "Naoki Haga won his heat, quarterfinal, and semifinal en route to a national silver medal in Men's Single Sculls. The Men's Double Sculls advanced through the repechage (7:14.14) to reach the quarterfinals."
+        },
+        {
+          "name": "Oxford Shield Regatta",
+          "date": "Sep 4–7, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Eight (M8+) — Composite",
+              "crew": "Ryunosuke Kitano / Yuto Watabe / Yuto Miura / Kei Yamashita / Masaharu Hashiguchi / Fuga Kudo / Saki Sakai (Composite w/ Aoyama Gakuin Univ. & TUMSAT)",
+              "result": "Final B, 3rd Place (9th Overall)",
+              "time": "6:40.74",
+              "highlight": true
+            }
+          ],
+          "note": "Racing as a composite eight with Aoyama Gakuin University and Tokyo University of Marine Science and Technology (including four freshmen), the crew took 1st in the repechage and 3rd in the semifinal to reach finals day and finish 9th overall."
+        },
+        {
+          "name": "East Japan Freshman Regatta",
+          "date": "Oct 11–12, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Coxed Four (M4+)",
+              "crew": "Fuga Kudo / Yuto Watabe / Yuto Miura / Kei Yamashita / Masaharu Hashiguchi",
+              "result": "Final B, 1st Place",
+              "time": "3:44.44",
+              "highlight": true
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Ryota Kurosaki",
+              "result": "Final B, 2nd Place",
+              "time": "4:01.99"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Kosuke Kawakita",
+              "result": "Final B, 3rd Place",
+              "time": "4:06.89"
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Ayaka Ikeda",
+              "result": "Final B, 4th Place",
+              "time": "4:55.05"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Keisuke Goto / Taisei Watanabe",
+              "result": "Final C, 6th Place",
+              "time": "4:23.33"
+            }
+          ]
+        },
+        {
+          "name": "Toda Sprint (formerly Christmas Regatta)",
+          "date": "Nov 16, 2025",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Women's Double Sculls (W2x)",
+              "crew": "Ayaka Ikeda / Koharu Fujii",
+              "result": "Final C, 2nd Place",
+              "time": "2:18.57"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Ryunosuke Kitano / Shogo Ishizaki",
+              "result": "Heat F, 2nd Place",
+              "time": "1:53.40"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Masaharu Hashiguchi",
+              "result": "Heat G, 5th Place",
+              "time": "2:27.93"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "competitions": [
+        {
+          "name": "Ohanami Regatta",
+          "date": "Mar 30–31, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Quadruple Sculls (M4x) — Chiba Univ. A",
+              "crew": "Naoki Haga / Ryota Matsuoka / Naruki Soma / Asahi Isoda",
+              "result": "Final A, 3rd Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x) — Chiba Univ. B",
+              "crew": "Shosei Kobori / Tomu Iwai / Shogo Ishizaki / Saki Sakai",
+              "result": "Final B, 2nd Place"
+            },
+            {
+              "event": "Women's Double Sculls (W2x) — Chiba Univ. A",
+              "crew": "Sakurako Fujimaru / Yui Inami",
+              "result": "Final C, 3rd Place"
+            },
+            {
+              "event": "Women's Double Sculls (W2x) — Chiba Univ. B",
+              "crew": "Miyako Someya (Alumna) / Kana Okada",
+              "result": "Final C, 4th Place"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Shinjo Suzuki",
+              "result": "Final F, 2nd Place"
+            }
+          ],
+          "note": "Men's Quadruple Sculls (Chiba Univ. A) won the bronze medal, kicking off the club's centennial season with momentum."
+        },
+        {
+          "name": "Toda Regatta",
+          "date": "May 3–4, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Jinmyung Kim / Ryunosuke Kitano",
+              "result": "Final A, 4th Place"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Saki Sakai",
+              "result": "Final C, 3rd Place"
+            }
+          ]
+        },
+        {
+          "name": "National Sports Festival — Chiba Prefectural Qualifier",
+          "date": "May 5, 2024",
+          "venue": "Omigawa",
+          "entries": [
+            {
+              "event": "Senior Women's Double Sculls (W2x)",
+              "crew": "Sakurako Fujimaru / Yui Inami",
+              "result": "Final, 1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Senior Men's Double Sculls (M2x)",
+              "crew": "Naoki Haga / Nara",
+              "result": "Final, 1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Senior Men's Double Sculls (M2x)",
+              "crew": "Naruki Soma / Asahi Isoda",
+              "result": "Final, 2nd Place"
+            },
+            {
+              "event": "Senior Men's Double Sculls (M2x)",
+              "crew": "Shogo Ishizaki / Ryota Matsuoka",
+              "result": "Final, 3rd Place"
+            },
+            {
+              "event": "Senior Men's Single Sculls (M1x)",
+              "crew": "Shinjo Suzuki",
+              "result": "Final, 2nd Place"
+            }
+          ],
+          "note": "Naoki Haga qualified for the Saga National Sports Festival main tournament, while the Women's Double Sculls and the Chiba Prefecture Men's Four advanced to the Kanto Regional Qualifier."
+        },
+        {
+          "name": "102nd All-Japan Rowing Championships",
+          "date": "Jun 20–23, 2024",
+          "venue": "Sea Forest Waterway",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Final C, 1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Women's Lightweight Double Sculls (LW2x)",
+              "crew": "Yui Inami / Sakurako Fujimaru",
+              "result": "Final B, Entered"
+            }
+          ],
+          "note": "Two crews competed in this milestone centennial year: Men's Single Sculls won Final C, and Women's Lightweight Double Sculls battled through to Final B on the final day."
+        },
+        {
+          "name": "East Japan Summer Regatta",
+          "date": "Jun 30, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Nae Morihara",
+              "result": "Final A, 5th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Asahi Isoda / Ryota Kurosaki",
+              "result": "Final B, 5th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Ryunosuke Kitano / Jinmyung Kim",
+              "result": "Final C, 3rd Place"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Saki Sakai",
+              "result": "Final C, 4th Place"
+            }
+          ],
+          "note": "Freshman Nae Morihara reached Final A in her collegiate debut."
+        },
+        {
+          "name": "National Sports Festival — Kanto Regional Qualifier",
+          "date": "Jul 12, 2024",
+          "entries": [
+            {
+              "event": "Senior Women's Double Sculls (W2x)",
+              "crew": "Sakurako Fujimaru / Yui Inami",
+              "result": "Repechage, 1st Place"
+            },
+            {
+              "event": "Senior Men's Coxed Four (M4+)",
+              "crew": "Fuga Kudo / Naoki Haga / Naruki Soma / Ryota Matsuoka / Shogo Ishizaki",
+              "result": "Repechage, 3rd Place"
+            }
+          ]
+        },
+        {
+          "name": "Kanto Science & Engineering Regatta",
+          "date": "Jul 13, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Asahi Isoda / Ryota Kurosaki",
+              "result": "Final, 3rd Place",
+              "highlight": true
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Nae Morihara",
+              "result": "Final, 3rd Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Jinmyung Kim / Ryunosuke Kitano",
+              "result": "Final, 5th Place"
+            }
+          ],
+          "note": "All three entered crews advanced to the final, with two finishing on the podium in 3rd place."
+        },
+        {
+          "name": "East Japan Championships",
+          "date": "Jul 27–28, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "2nd Place (Runner-up)",
+              "highlight": true
+            },
+            {
+              "event": "Women's Double Sculls (W2x)",
+              "crew": "Yui Inami / Sakurako Fujimaru",
+              "result": "Final A, Entered"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Asahi Isoda / Ryota Matsuoka",
+              "result": "Entered"
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Ryunosuke Kitano / Naruki Soma / Ryota Kurosaki / Shogo Ishizaki",
+              "result": "Entered"
+            }
+          ]
+        },
+        {
+          "name": "3rd Saitama Rowing Association President's Cup",
+          "date": "Aug 18, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. A",
+              "crew": "Naoki Haga",
+              "result": "Time Trial, Entered"
+            },
+            {
+              "event": "Men's Single Sculls (M1x) — Chiba Univ. B",
+              "crew": "Saki Sakai",
+              "result": "Time Trial, Entered"
+            },
+            {
+              "event": "Women's Double Sculls (W2x)",
+              "crew": "Yui Inami / Sakurako Fujimaru",
+              "result": "Time Trial, Entered"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Asahi Isoda / Ryota Matsuoka",
+              "result": "Time Trial, Entered"
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Shinjo Suzuki / Naruki Soma / Ryunosuke Kitano / Shogo Ishizaki",
+              "result": "Time Trial, Entered"
+            }
+          ],
+          "note": "Finals were canceled due to approaching Typhoon No. 7, and only time trials were held on August 18."
+        },
+        {
+          "name": "51st All-Japan Intercollegiate Championships",
+          "date": "Sep 4–8, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Final A, 6th Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Asahi Isoda / Ryota Matsuoka",
+              "result": "Repechage"
+            },
+            {
+              "event": "Women's Double Sculls (W2x)",
+              "crew": "Yui Inami / Sakurako Fujimaru",
+              "result": "Repechage"
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Shinjo Suzuki / Naruki Soma / Ryunosuke Kitano / Shogo Ishizaki",
+              "result": "Repechage"
+            }
+          ],
+          "note": "Racing the club's centennial commemorative shell, Naoki Haga finished 6th in Final A of the Men's Single Sculls. The Men's Double Sculls also contested a fierce repechage, missing advancement by just 0.38 seconds."
+        },
+        {
+          "name": "National Sports Festival (SAGA 2024)",
+          "date": "Sep 14–15, 2024",
+          "venue": "Saga Prefecture",
+          "entries": [
+            {
+              "event": "Senior Men's Double Sculls (M2x) — Chiba Pref.",
+              "crew": "Naoki Haga / Kotaro Matsuura (Rikkyo Univ.)",
+              "result": "Heat 4th Place, Repechage",
+              "time": "3:12.9"
+            }
+          ]
+        },
+        {
+          "name": "47th East Japan Freshman Regatta",
+          "date": "Sep 28–29, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Nae Morihara",
+              "result": "Final A, 3rd Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Coxed Four (M4+)",
+              "crew": "Ryota Matsuoka / Shogo Ishizaki / Ryota Kurosaki / Shinjo Suzuki / Shinta Uematsu",
+              "result": "Final A, 4th Place",
+              "highlight": true
+            },
+            {
+              "event": "Women's Double Sculls (W2x)",
+              "crew": "Koharu Fujii / Ena Okada",
+              "result": "Final B, 1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Fuga Kudo / Asahi Ishii",
+              "result": "Final C, 2nd Place"
+            }
+          ]
+        },
+        {
+          "name": "65th All-Japan Freshman Championships",
+          "date": "Oct 18–20, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Ryota Matsuoka / Shinjo Suzuki",
+              "result": "Semifinal, 5th Place",
+              "time": "7:56.98",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Ryota Kurosaki / Shogo Ishizaki",
+              "result": "Repechage I, 3rd Place",
+              "time": "7:50.65"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Ryunosuke Kitano",
+              "result": "Repechage B, 3rd Place",
+              "time": "9:48.78"
+            }
+          ],
+          "note": "Men's Double Sculls (Chiba Univ. A) won their repechage in 7:09.22 to reach the semifinals. Men's Single Sculls placed 3rd in Heat G (8:05.84)."
+        },
+        {
+          "name": "Toda Sprint (formerly Christmas Regatta)",
+          "date": "Nov 17, 2024",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Eight (M8+) — Composite",
+              "crew": "Ryota Kurosaki / Jinmyung Kim / Fuga Kudo / Shosei Kobori / Shogo Ishizaki / Yui Inami (Composite w/ Aoyama Gakuin Univ.)",
+              "result": "3rd Place",
+              "time": "1:40.74",
+              "highlight": true
+            }
+          ],
+          "note": "Earned 3rd place in the composite eight \"Thousand Blue\" with Aoyama Gakuin University."
+        },
+        {
+          "name": "Head of the ARA (HOA)",
+          "date": "Nov 23, 2024",
+          "venue": "Arakawa River",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x) — Elite Division",
+              "crew": "Naoki Haga",
+              "result": "Completed 5 km Course",
+              "time": "20:36.20"
+            }
+          ],
+          "note": "Qualified for the elite division by breaking 6:30 on the 2000m ergometer and completed the windy 5 km head race."
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "competitions": [
+        {
+          "name": "National Sports Festival — Chiba Prefectural Qualifier",
+          "date": "May 2023",
+          "entries": [
+            {
+              "event": "Women's Double Sculls (W2x)",
+              "crew": "Miyako Someya (Alumna) / Yui Inami",
+              "result": "1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "2nd Place",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "name": "101st All-Japan Rowing Championships",
+          "date": "May 2023",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Eliminated in Heat"
+            }
+          ]
+        },
+        {
+          "name": "National Sports Festival — Kanto Regional Qualifier",
+          "date": "Jul 8–9, 2023",
+          "entries": [
+            {
+              "event": "Senior Men's Coxed Four (M4+)",
+              "crew": "Naoki Haga et al.",
+              "result": "Advanced to Final (Heat, 3rd Place)"
+            },
+            {
+              "event": "Senior Women's Double Sculls (W2x)",
+              "crew": "Miyako Someya (Alumna) / Yui Inami",
+              "result": "Repechage"
+            }
+          ]
+        },
+        {
+          "name": "2nd Saitama Rowing Association President's Cup",
+          "date": "Jul 22–23, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Final A, 5th Place (5th Overall)",
+              "highlight": true
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Yui Inami",
+              "result": "Final C, 2nd Place (12th Overall)"
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Shinjo Suzuki / Naruki Soma / Jun Kuriyama / Shinta Uematsu",
+              "result": "Final B, 5th Place (10th Overall)"
+            }
+          ],
+          "note": "Men's Single Sculls won his heat to reach Final A and finish 5th overall out of 22 boats. Both the Women's Single Sculls and Men's Quadruple Sculls also completed their first 2000m races."
+        },
+        {
+          "name": "East Japan Time Trial",
+          "date": "Aug 26, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Heat 1st Place (5th Overall)",
+              "highlight": true
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Shinta Uematsu / Naruki Soma / Jun Kuriyama / Shinjo Suzuki",
+              "result": "Heat 3rd Place (6th Overall)"
+            }
+          ],
+          "note": "In this tune-up for the Intercollegiate Championships, Men's Single Sculls placed a strong 5th overall out of 17 entries."
+        },
+        {
+          "name": "East Japan Summer Regatta",
+          "date": "Aug 27, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Yui Inami",
+              "result": "Final, 3rd Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Asahi Isoda / Kantaro Yoneda",
+              "result": "Entered"
+            }
+          ]
+        },
+        {
+          "name": "50th All-Japan Intercollegiate Championships",
+          "date": "Sep 6–9, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Final C, 1st Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Quadruple Sculls (M4x)",
+              "crew": "Shinta Uematsu / Naruki Soma / Jun Kuriyama / Shinjo Suzuki",
+              "result": "Repechage, 3rd Place"
+            }
+          ],
+          "note": "Naoki Haga placed 2nd in his heat (7:56.62) and 1st in the repechage; after quarterfinals were canceled due to rough weather, he went on to win Final C. The Men's Quadruple Sculls also achieved their sub-7-minute goal in the heat (6:58.21, 3rd place)."
+        },
+        {
+          "name": "46th East Japan Freshman Regatta",
+          "date": "Sep 30–Oct 1, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Final A, 2nd Place (2nd Overall)",
+              "time": "3:41.61",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Asahi Isoda / Naruki Soma",
+              "result": "Final A, 2nd Place (2nd Overall)",
+              "time": "3:36.05",
+              "highlight": true
+            },
+            {
+              "event": "Men's Coxed Quadruple Sculls (M4x+) — Chiba Univ. A",
+              "crew": "Shinjo Suzuki / Shosei Kobori / Ryota Matsuoka / Ryoichi Yamamoto / Saki Sakai",
+              "result": "Final A, 5th Place (5th Overall)",
+              "time": "3:44.33"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Kantaro Yoneda",
+              "result": "Final B, 1st Place (7th Overall)",
+              "time": "3:51.53",
+              "highlight": true
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Yui Inami",
+              "result": "Final B, 1st Place (7th Overall)",
+              "time": "4:24.17",
+              "highlight": true
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Sakurako Fujimaru",
+              "result": "Final B, 2nd Place (8th Overall)",
+              "time": "4:31.87"
+            },
+            {
+              "event": "Men's Coxed Quadruple Sculls (M4x+) — Chiba Univ. B",
+              "crew": "Shinta Uematsu / Tomu Iwai / Ryunosuke Kitano / Shogo Ishizaki / Toko Hayafuji",
+              "result": "Final B, 6th Place (11th Overall)",
+              "time": "3:57.29"
+            }
+          ],
+          "note": "Both the Men's Single Sculls and Men's Double Sculls finished 2nd (Runner-up) in Final A. Seven Chiba University crews raced in total, with both Men's and Women's Single Sculls also taking 1st place in Final B."
+        },
+        {
+          "name": "64th All-Japan Freshman Championships",
+          "date": "Oct 13–15, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Semifinal, 5th Place",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Shinta Uematsu / Shinjo Suzuki",
+              "result": "Repechage, 2nd Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Asahi Isoda / Naruki Soma",
+              "result": "Repechage, 3rd Place"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Kantaro Yoneda",
+              "result": "Repechage, 3rd Place"
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Yui Inami",
+              "result": "Repechage, 5th Place"
+            }
+          ],
+          "note": "Naoki Haga won his heat in the Men's Single Sculls to advance to the semifinals."
+        },
+        {
+          "name": "Christmas Regatta (Toda Sprint)",
+          "date": "Nov 12, 2023",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. B",
+              "crew": "Ryunosuke Kitano / Ryota Matsuoka",
+              "result": "Heat A, 3rd Place",
+              "time": "1:58.88"
+            },
+            {
+              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "crew": "Jinmyung Kim / Tomu Iwai",
+              "result": "Heat E, 5th Place",
+              "time": "2:16.01"
+            }
+          ],
+          "note": "Two crews of freshmen and sophomores made their competitive debut in the double sculls."
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "competitions": [
+        {
+          "name": "Ohanami Regatta",
+          "date": "Mar 2022",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Quadruple Sculls (M4x) — Composite",
+              "crew": "Takumi Kitsukawa / Hayato Mitsuhashi / Suzuki (Aoyama Gakuin Univ.) / Yoshizawa (Aoyama Gakuin Univ.)",
+              "result": "Final A, 4th Place",
+              "highlight": true
+            }
+          ],
+          "note": "Finished 4th in Final A racing as a composite crew with Aoyama Gakuin University at the close of the AY 2021 season."
+        },
+        {
+          "name": "Kanto Science & Engineering Regatta",
+          "date": "Jun 2022",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Freshman Knuckle Four (N4+)",
+              "crew": "Yukina Usui / Naoki Haga / Chihiro Suzuki / Yui Inami / Saki Sakai",
+              "result": "4th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Jun Kuriyama / Takumi Kitsukawa",
+              "result": "6th Place"
+            },
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Hayato Mitsuhashi",
+              "result": "Eliminated in Heat"
+            }
+          ]
+        },
+        {
+          "name": "East Japan Summer Regatta",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Takumi Kitsukawa / Naoki Haga",
+              "result": "Final B, 5th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Hayato Mitsuhashi / Jun Kuriyama",
+              "result": "Final C, 3rd Place"
+            }
+          ]
+        },
+        {
+          "name": "East Japan Championships",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Hayato Mitsuhashi / Naoki Haga",
+              "result": "Final B, 1st Place",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "name": "49th All-Japan Intercollegiate Championships",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Hayato Mitsuhashi / Naoki Haga",
+              "result": "Eliminated in Heat"
+            }
+          ],
+          "note": "Advanced through the time trial to compete in the main-draw heats."
+        },
+        {
+          "name": "63rd All-Japan Freshman Championships",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "Eliminated in Heat"
+            }
+          ]
+        },
+        {
+          "name": "45th East Japan Freshman Regatta",
+          "date": "Nov 2022",
+          "venue": "Toda Rowing Course",
+          "entries": [
+            {
+              "event": "Men's Single Sculls (M1x)",
+              "crew": "Naoki Haga",
+              "result": "3rd Place Overall",
+              "highlight": true
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Jun Kuriyama / Kantaro Yoneda",
+              "result": "Final B, 6th Place"
+            },
+            {
+              "event": "Men's Double Sculls (M2x)",
+              "crew": "Saki Sakai / Naruki Soma",
+              "result": "Final C, 4th Place"
+            },
+            {
+              "event": "Women's Single Sculls (W1x)",
+              "crew": "Yui Inami",
+              "result": "Final C, 4th Place"
+            }
+          ],
+          "note": "Four freshman and sophomore crews competed, highlighted by Naoki Haga's 3rd-place overall finish in the Men's Single Sculls."
+        }
+      ]
+    }
+  ],
+  "historyChapters": [
+    {
+      "id": "ch1",
+      "number": "CHAPTER 01",
+      "title": "Founding — Birth of Chiba Medical College Rowing Club",
+      "period": "1924 – 1960",
+      "subtitle": "A century-long story begun on the Sumida River, followed by wartime disruption and years of dormancy.",
+      "backdropSrc": "/images/history/1924.jpg"
+    },
+    {
+      "id": "ch2",
+      "number": "CHAPTER 02",
+      "title": "Revival — Reborn as a University-Wide Club",
+      "period": "1961 – 1971",
+      "subtitle": "Through the passion of alumni and students, the Silver Gray (Gin-nezu) blades returned and moved to the Edo River.",
+      "backdropSrc": "/images/history/1972.jpg"
+    },
+    {
+      "id": "ch3",
+      "number": "CHAPTER 03",
+      "title": "Eight Era — Challenging the Oxford Shield",
+      "period": "1972 – 1987",
+      "subtitle": "Long-awaited return to racing the eight, construction of the Edogawa Boathouse, and birth of the club anthem 'Yayoi Taiga.'",
+      "backdropSrc": "/images/history/1977.jpg"
+    },
+    {
+      "id": "ch4",
+      "number": "CHAPTER 04",
+      "title": "Four Era — Competing at Intercollegiates",
+      "period": "1988 – 1999",
+      "subtitle": "Pivoting to small boats, launching the new shell 'Satomi,' and reaching Chiba University's first Intercollegiate podium.",
+      "backdropSrc": "/images/history/1991_a.jpg"
+    },
+    {
+      "id": "ch5",
+      "number": "CHAPTER 05",
+      "title": "Small-Squad Crisis — Preserving the Spirit",
+      "period": "2000 – 2012",
+      "subtitle": "Overcoming membership shortages through unbreakable bonds with the Shirahige-kai alumni and boathouse upgrades.",
+      "backdropSrc": "/images/history/2006.jpg"
+    },
+    {
+      "id": "ch6",
+      "number": "CHAPTER 06",
+      "title": "The Next Century — Forging a New Era",
+      "period": "2013 – PRESENT",
+      "subtitle": "From Intercollegiate medals and a national runner-up finish to our centennial and the Solo Eight Revival Project.",
+      "backdropSrc": "/images/history/2013.jpg"
+    }
+  ],
+  "history": [
+    {
+      "year": 1924,
+      "chapter": "ch1",
+      "title": "Founding of Chiba Medical College Rowing Club",
+      "description": "In 1924, Torao Kon, Kazuyoshi Morimoto, Tadao Asaoka, and fellow students founded the Chiba Medical College Boat Club. Making their racing debut in a four at the 2nd Meiji Jingu Athletic Games (3,200 m on the Sumida River) the following year, they stunned tournament favorite Nihon University by a single foot (one shaku, approx. 30 cm) in the heats and finished as runners-up by the same razor-thin margin in the final.",
+      "details": "Inspired by that sensational debut under their school-color Silver Gray (Gin-nezu) blades, the university formally recognized the organization as the Chiba Medical College Rowing Club—laying the foundation for a century of Chiba University rowing.",
+      "major": true,
+      "image": {
+        "src": "/images/history/1924.jpg",
+        "alt": "Chiba Medical College Rowing Club crew on the water during its founding era, circa 1924",
+        "caption": "Founding-era oarsmen powering across the water (circa 1924)",
+        "archival": true
+      }
+    },
+    {
+      "year": 1926,
+      "yearLabel": "1926–27",
+      "chapter": "ch1",
+      "title": "First Eight Race & Kanto Intercollegiate Debut",
+      "description": "In 1926, the club raced an eight for the first time in an official regatta at the 3rd Meiji Jingu Athletic Games. The following year, in 1927, the crew made its debut in the eight at the 7th Kanto Intercollegiate Championships.",
+      "details": "From its earliest days, the club boldly took on rowing's premier boat class, the eight, establishing Chiba Medical College Rowing Club as a recognized presence amid powerhouse crews on the Sumida River."
+    },
+    {
+      "year": 1942,
+      "yearLabel": "1942–60",
+      "chapter": "ch1",
+      "title": "Wartime Disruption & Years of Dormancy",
+      "description": "During World War II, many members were called to service and club activities were suspended. Although students briefly reorganized as an Aquatics Club after the war, rowing entered a dormant period from 1948 to 1960.",
+      "details": "During those years, embankment construction along the Sumida River and the development of the Toda Olympic Rowing Course shifted the center of Japanese rowing from the Sumida River to Toda. The original Chiba Medical College boathouse near Shirahige Bridge was lost, yet the alumni's pride lived on in the memory of the Shirahige-kai alumni association."
+    },
+    {
+      "year": 1964,
+      "chapter": "ch2",
+      "title": "Revival as the University-Wide Chiba University Rowing Club",
+      "description": "Three years of tireless effort beginning in 1961 by Osamu Watanabe, fellow students, and prewar alumni bore fruit in April 1964 with the inaugural general assembly reviving the university-wide Chiba University Rowing Club. With the delivery of a new knuckle four (MC001) and an eight (C801), the traditional Silver Gray (Gin-nezu) blades returned to the water.",
+      "details": "Professor Komei Nakayama assumed the role of Club Director. In 1965, the team stored its shells at Satomi Park in Ichikawa and began training on the Edo River; by 1966, regular operations took root in Matsudo along the Edo River, forming the direct lineage of today's home waters.",
+      "major": true
+    },
+    {
+      "year": 1969,
+      "yearLabel": "1969–70",
+      "chapter": "ch2",
+      "title": "Founding of the Women's Squad & Lake Sagami Regatta Victory",
+      "description": "In 1969, two pioneers—Ayako Tsukada and Reiko Yoshida—established the women's squad. The following year, in 1970, they made their debut at the 13th All-Japan Women's Intercollegiate Championships and captured 1st place at the autumn Lake Sagami Regatta.",
+      "details": "The year after its founding, the squad also joined the Kanto Intercollegiate Women's Rowing Club (KRC). Training side by side with the men on the Edo River, they blazed the trail for women's rowing at Chiba University."
+    },
+    {
+      "year": 1972,
+      "chapter": "ch3",
+      "title": "First Post-Revival Eight Entry (Oxford Shield Regatta)",
+      "description": "In August 1972, the revived Chiba University Rowing Club entered an eight (racing shell C801) for the first time at the 12th Oxford Shield Regatta on the Toda Olympic Rowing Course—fulfilling the alumni's long-held dream of racing an eight on a major stage.",
+      "details": "The crew posted a heat time of 7:05.3 (3rd place). This milestone launched the club's 'Eight Era,' a stretch through the 1970s and 1980s defined by competing nationally around the flagship eight.",
+      "major": true,
+      "image": {
+        "src": "/images/history/1972.jpg",
+        "alt": "The 1972 Chiba University eight crew that made the club's first post-revival Oxford Shield Regatta appearance",
+        "caption": "First post-revival Oxford Shield Regatta eight crew (1972)",
+        "archival": true
+      }
+    },
+    {
+      "year": 1973,
+      "chapter": "ch3",
+      "title": "Oxford Shield Semifinals & Men's/Women's Sweep at Lake Sagami",
+      "description": "At the 13th Oxford Shield Regatta, the men's eight ('Yagiri') won its repechage to reach the semifinals for the first time. That October, both the men's and women's crews captured 1st place in a double victory at the Lake Sagami Regatta.",
+      "details": "Fielding just enough athletes for a single boat with no spares, the women's crew rowed with sheer determination to edge out Kyoritsu Women's University for the title—a landmark year that propelled both squads forward.",
+      "image": {
+        "src": "/images/history/1973.jpg",
+        "alt": "Group photo celebrating the men's and women's double victory at the 1973 Lake Sagami Regatta",
+        "caption": "Team members celebrating the men's and women's sweep at the Lake Sagami Regatta (1973)",
+        "archival": true
+      }
+    },
+    {
+      "year": 1977,
+      "chapter": "ch3",
+      "title": "New Edogawa Boathouse (Matsudo Boathouse) & Intercollegiate Debut",
+      "description": "The club built the long-awaited Edogawa Boathouse (today's Matsudo Boathouse) on the Edo River floodway. Overcoming a lean roster, the coxed four ('Hakuryu') also made Chiba University's debut at the 4th All-Japan Intercollegiate Rowing Championships.",
+      "details": "Transitioning from makeshift facilities to a permanent boathouse gave the club a true home for daily practices and training camps. The Matsudo Boathouse tradition carried on by today's rowers began this very year.",
+      "major": true,
+      "image": {
+        "src": "/images/history/1977.jpg",
+        "alt": "Exterior of the newly built Edogawa Boathouse (Matsudo Boathouse) in 1977",
+        "caption": "The newly completed Edogawa Boathouse, today's Matsudo Boathouse (1977)",
+        "archival": true
+      }
+    },
+    {
+      "year": 1982,
+      "chapter": "ch3",
+      "title": "60th Anniversary, Club Anthem 'Yayoi Taiga' & Women's Squad Revival",
+      "description": "At the 60th anniversary celebration near Tokyo Station's Yaesu side, the club unveiled its official anthem, 'Yayoi Taiga' (lyrics by Kazuo Hayakawa, music by Nobusuke Motooka [Shimojo]). Four new recruits also revived the women's squad after a six-year hiatus.",
+      "details": "On Nishi-Chiba Campus, the team moved out of its beloved wooden clubroom—nicknamed 'The Red Door'—into the new Student Clubs Building. That autumn, an all-sophomore eight thrilled supporters by overtaking the University of Tokyo just before the finish line at the All-Japan Freshman Championships.",
+      "image": {
+        "src": "/images/history/1982.jpg",
+        "alt": "1982 group photo of club members gathered at the old wooden 'Red Door' clubroom on Nishi-Chiba Campus",
+        "caption": "Club members at the old 'Red Door' clubroom just prior to relocating (1982)",
+        "archival": true
+      }
+    },
+    {
+      "year": 1988,
+      "chapter": "ch4",
+      "title": "'To Intercollegiates in a Four' — Strategic Shift to Small Boats",
+      "description": "Shifting away from an eight-centered program, the club boldly pivoted to focus on the coxed four and smaller boats to contend for top national finishes. At the 15th All-Japan Intercollegiate Championships, the varsity coxed four advanced to the semifinals.",
+      "details": "This pragmatic yet ambitious strategy matched the club's roster size and training environment, transforming Chiba University into a formidable contender capable of going blade-to-blade with Toda powerhouses in fours and pairs."
+    },
+    {
+      "year": 1991,
+      "chapter": "ch4",
+      "title": "Toda Training Camps & Semifinals at Nationals and Intercollegiates",
+      "description": "Renting an apartment in Toda for regular training camps, the squad built the mindset to race national powerhouses as equals—advancing to the semifinals in the coxed four at both the 69th All-Japan Rowing Championships and Intercollegiates.",
+      "details": "Backed by relentless winter steady-state mileage, Chiba crews swept onto podiums across the Suigo Regatta and took 3rd place behind corporate powerhouses NTT and the Tokyo Metropolitan Police Department at the East Japan Regatta, laying the groundwork for a historic breakthrough.",
+      "image": {
+        "src": "/images/history/1991_a.jpg",
+        "alt": "Chiba University coxed four powering down the Toda Olympic Rowing Course at the 1991 All-Japan and Intercollegiate Championships",
+        "caption": "Varsity coxed four racing on the Toda Olympic Rowing Course (1991)",
+        "archival": true
+      }
+    },
+    {
+      "year": 1993,
+      "chapter": "ch4",
+      "title": "5th in the Intercollegiate Pair & the 'Last Solo Eight'",
+      "description": "At the 20th All-Japan Intercollegiate Championships, the men's coxless pair (Asawa and Nakayama) placed 5th overall while the varsity four ('Fusehime') reached the semifinals. That same year, a pure Chiba University eight raced at the Oxford Shield Regatta.",
+      "details": "That Oxford Shield crew became the last all-Chiba eight to compete in a national-level regatta. Launched 33 years later in 2026, the Solo Eight Revival Project picks up the baton from that historic race.",
+      "image": {
+        "src": "/images/history/1993.jpg",
+        "alt": "1993 Chiba University Rowing Club squad gathered in front of the boathouse",
+        "caption": "The 1993 squad assembled outside the boathouse",
+        "archival": true
+      }
+    },
+    {
+      "year": 1994,
+      "chapter": "ch4",
+      "title": "Chiba University's First Intercollegiate Podium (M2+ 3rd, M4+ 5th)",
+      "description": "Uniting active rowers and the Shirahige-kai alumni association, the club acquired a new Italian-made Filippi coxed four, 'Satomi.' At the 21st All-Japan Intercollegiate Championships, the men's coxed pair (Hanaoka, Nakamura, and Sugimura) captured 3rd place—Chiba University's first-ever Intercollegiate medal—while the men's coxed four in 'Satomi' won the Petite Final for 5th overall, the highest Intercollegiate four finish in club history.",
+      "details": "In the lead-up East Japan Rowing Championships, the men's coxed pair won 1st place and the men's coxed four finished 2nd overall (top collegiate crew). Funded by rowers working year-end gift-packing jobs alongside generous Shirahige-kai support, the new shell etched one of the brightest chapters in club history.",
+      "major": true,
+      "images": [
+        {
+          "src": "/images/history/1994_2plus.jpg",
+          "alt": "1994 21st All-Japan Intercollegiate Championships men's coxed pair 3rd place — Chiba University's first-ever Intercollegiate podium",
+          "caption": "Intercollegiates Men's Coxed Pair 3rd Place — Chiba University's first Intercollegiate podium (1994)",
+          "archival": true
+        },
+        {
+          "src": "/images/history/1994_4plus.jpg",
+          "alt": "1994 21st All-Japan Intercollegiate Championships men's coxed four 'Satomi' crew finishing 5th overall",
+          "caption": "Men's Coxed Four in the new shell 'Satomi' — 5th overall, an all-time club best (1994)",
+          "archival": true
+        }
+      ]
+    },
+    {
+      "year": 1997,
+      "chapter": "ch4",
+      "title": "75th Anniversary Celebration & Growth of the Shindo Cup",
+      "description": "Roughly 60 alumni and active members gathered for the 75th anniversary celebration, where the Shirahige-kai donated a new shell, 'BOSO.' At the Shindo Cup Regatta, the club invited local Konodai High School rowers, deepening ties with the community.",
+      "details": "That year also saw the men's double sculls break the club record and the women's double sculls medal at the East Japan Intercollegiate Championships, marking a turning point alongside the retirement of Club Director Ryo Hirohashi after nearly 20 years of service."
+    },
+    {
+      "year": 2000,
+      "yearLabel": "2000–02",
+      "chapter": "ch5",
+      "title": "Persevering Through the Small-Squad Crisis, 80th Anniversary & Yagiri RC",
+      "description": "Faced with a severe membership shortage that made even fielding a varsity four difficult, a small band of dedicated rowers kept the flame alive—even reaching the Intercollegiate semifinals in sculling events.",
+      "details": "In October 2002, the club hosted its 80th anniversary celebration at the Edogawa Boathouse and christened the alumni-donated shell 'Misaki.' That same year's graduates founded the alumni club Yagiri Rowing Club, sparking a new culture of lifelong rowing after graduation."
+    },
+    {
+      "year": 2006,
+      "chapter": "ch5",
+      "title": "Bonds with Shirahige-kai & Breakthrough by the Freshman Women's Double",
+      "description": "Supported by a tight-knit bond with the Shirahige-kai alumni at events like the Shindo Cup, a freshman women's double sculls crew (Chihiro Ohne and Nagisa Gomi) surged to the Intercollegiate semifinals and won their heat to reach the Petite Final at the All-Japan Freshman Championships.",
+      "details": "In their All-Japan Freshman heat, the pair crossed the line ahead of powerhouse crews from Hitotsubashi University and the University of Tokyo—proving a small squad could steadily build speed and pass hope to the next generation.",
+      "image": {
+        "src": "/images/history/2006.jpg",
+        "alt": "2006 group photo of Shirahige-kai alumni and active club members at the Shindo Cup",
+        "caption": "Shirahige-kai alumni and active rowers gathered at the Shindo Cup (2006)",
+        "archival": true
+      }
+    },
+    {
+      "year": 2009,
+      "chapter": "ch5",
+      "title": "Edogawa Boathouse Upgrade (Prefab Annex & Air Conditioning)",
+      "description": "Thanks to the extraordinary dedication of Shirahige-kai alumni, the Edogawa Boathouse gained a prefab rest annex and air conditioning, dramatically improving living and recovery conditions for training camps and daily sessions.",
+      "details": "Overcoming electrical capacity upgrades and strict building regulations one by one, the team renovated the main interior into a multi-purpose lounge for meals, meetings, and study. Beneath the 'One Stroke, One Soul' signboard at the entrance, the foundation of today's training hub took shape."
+    },
+    {
+      "year": 2013,
+      "chapter": "ch6",
+      "title": "Dawn of the 'Small & Elite' Era — National Semifinals",
+      "description": "Operating with a compact squad, the club sharpened its edge through joint practices with Tokyo Metropolitan University and the Waseda University Science & Engineering Rowing Club. The men's double sculls (Keita Kaneko and Yosuke Higuchi) reached the semifinals at both Intercollegiates and the All-Japan Freshman Championships.",
+      "details": "Inter-university partnerships and energized recruitment restored vibrant momentum, ushering in a 'small and elite' era that paved the way for a historic Intercollegiate medal two years later.",
+      "image": {
+        "src": "/images/history/2013.jpg",
+        "alt": "2013 group photo of Chiba University Rowing Club members at Toda Rowing Course",
+        "caption": "Club members at Toda Rowing Course during regatta season (2013)",
+        "archival": true
+      }
+    },
+    {
+      "year": 2015,
+      "chapter": "ch6",
+      "title": "First Intercollegiate Medal in 21 Years (M2x 3rd Place)",
+      "description": "Strengthening under new Head Coach Yasuaki Takeda, the varsity men's double sculls (Keita Kaneko and Shinya Murai) advanced to the summer Intercollegiate Final A and won 3rd place—delivering Chiba University's long-awaited first Intercollegiate medal since 1994.",
+      "details": "Drawing inspiration from dryland conditioning led by a former Japan national rugby trainer, a joint camp with high school rowers in Shizuoka, and coaching sessions with Olympian Daisaku Takeda, the tight-knit squad climbed back onto the national podium.",
+      "major": true,
+      "image": {
+        "src": "/images/history/2015_m2x.jpg",
+        "alt": "2015 All-Japan Intercollegiate Rowing Championships men's double sculls 3rd-place podium photo with Keita Kaneko, Shinya Murai, and teammates",
+        "caption": "Intercollegiates Men's Double Sculls 3rd Place — first medal in 21 years (2015)",
+        "archival": true
+      }
+    },
+    {
+      "year": 2019,
+      "chapter": "ch6",
+      "title": "95th Anniversary Ceremony & Donation of New Shell 'Kujukuri'",
+      "description": "At the 95th anniversary celebration held at Keyaki Kaikan on Nishi-Chiba Campus, the Shirahige-kai donated a Filippi double sculls shell named 'Kujukuri' to celebrate the dawn of the Reiwa era.",
+      "details": "The team also achieved near-record sales at its university festival booth and acquired a Concept2 BikeErg, steadily strengthening its infrastructure on the road to the centennial.",
+      "image": {
+        "src": "/images/history/2019.jpg",
+        "alt": "2019 club members training on rowing ergometers inside the boathouse",
+        "caption": "Indoor ergometer training session at the boathouse (2019)",
+        "archival": true
+      }
+    },
+    {
+      "year": 2020,
+      "yearLabel": "2020–21",
+      "chapter": "ch6",
+      "title": "Enduring the COVID-19 Crisis & Passing the Baton",
+      "description": "Facing an unprecedented crisis as the COVID-19 pandemic restricted on-water practices, recruitment, and regattas, the club delivered ergometers to members' homes to run joint Zoom workouts and online recruitment events, keeping the team alive.",
+      "details": "Despite dropping to just two active rowers in 2021, autumn recruitment and the launch of the alumni-donated coastal shell 'Canoa' reignited the team's momentum—passing the baton safely to the centennial generation."
+    },
+    {
+      "year": 2024,
+      "chapter": "ch6",
+      "title": "100th Anniversary",
+      "description": "Marking 100 years since its founding in 1924, the club held a centennial celebration led by alumni and compiled the '100th Anniversary Commemorative Chronicle' documenting a full century of history, unveiled at the general assembly the following March.",
+      "details": "On the water, Naoki Haga placed 6th in Final A of the Men's Single Sculls at the 51st Intercollegiates, and Nae Morihara took 3rd in Final A of the Women's Single Sculls at the 47th East Japan Freshman Regatta—capping the milestone year in style.",
+      "major": true,
+      "image": {
+        "src": "/images/history/2024_100th.jpg",
+        "alt": "Group photo from the Chiba University Rowing Club 100th Anniversary Celebration",
+        "caption": "Generations united at the Chiba University Rowing Club 100th Anniversary Celebration (2024)"
+      }
+    },
+    {
+      "year": 2025,
+      "chapter": "ch6",
+      "title": "2nd Place (Runner-up) in Men's Single Sculls at Intercollegiates",
+      "description": "At the 52nd All-Japan Intercollegiate Rowing Championships, Naoki Haga captured a remarkable 2nd place (7:15.69) in the Men's Single Sculls. Paired with 1st place at the East Japan Rowing Championships and titles in the Men's 1x and 2x at the Kanto Science & Engineering Regatta, Chiba University made its mark on the national stage.",
+      "details": "At the Oxford Shield Regatta, a composite eight with Aoyama Gakuin University and Tokyo University of Marine Science and Technology also placed 3rd in Final B. Athletes who picked up rowing in college proved they could contend at the national level, bringing immense pride to the club's 101st year.",
+      "major": true,
+      "image": {
+        "src": "/images/events/intercollege/09.jpg",
+        "alt": "Naoki Haga holding up his silver medal on the Men's Single Sculls podium at the 52nd All-Japan Intercollegiate Rowing Championships",
+        "caption": "52nd All-Japan Intercollegiate Rowing Championships Men's Single Sculls 2nd-place podium (Naoki Haga)"
+      }
+    },
+    {
+      "year": 2026,
+      "chapter": "ch6",
+      "title": "Launch of the Solo Eight Revival Project — First in ~30 Years",
+      "description": "Aiming to field an all-Chiba University eight for the first time in roughly 30 years since 1993, the club launched a campaign to acquire its own eight shell. In Giving Campaign 2026, supporters rallied with 1,507 votes, earning 3rd place in the campus division.",
+      "details": "Today, 16 rowers train hard out of the Matsudo Boathouse—highlighted by Placement Final wins in the Men's Double Sculls and Men's Quadruple Sculls at the 53rd Intercollegiates, and four crews reaching Final A at the East Japan Freshman Regatta. Carrying a century of legacy, the club rows forward into its next 100 years.",
+      "major": true,
+      "image": {
+        "src": "/images/history/2026_eight.jpg",
+        "alt": "THE EIGHT REVIVAL — 100 Years of Legacy, Toward Our Next Dream. Chiba University Rowing Club Eight Revival Project",
+        "caption": "'THE EIGHT REVIVAL' — Official visual for the Solo Eight Revival Project"
+      }
+    }
+  ],
+  "schedule": [
+    {
+      "month": "Jan",
+      "title": "First Row & New Year's Gathering",
+      "description": "We kick off the new year by rowing an eight alongside our alumni.",
+      "details": [
+        {
+          "text": "Our first outing on the water each year. Active members and alumni launch an eight together on the Edo River, followed by a New Year's gathering to reconnect and celebrate the start of a new season."
+        }
+      ],
+      "kind": "event",
+      "photos": [
+        {
+          "src": "/images/events/hatsukogi/01.jpg",
+          "alt": "First Row & New Year's Gathering photo 1"
+        },
+        {
+          "src": "/images/events/hatsukogi/03.jpg",
+          "alt": "First Row & New Year's Gathering photo 2"
+        },
+        {
+          "src": "/images/events/hatsukogi/02.jpg",
+          "alt": "First Row & New Year's Gathering photo 3",
+          "portrait": true
+        }
+      ]
+    },
+    {
+      "month": "Mar",
+      "title": "Annual General Meeting & Alumni Reception",
+      "description": "Active members and alumni gather to review the past year and share a reception.",
+      "details": [
+        {
+          "text": "An annual gathering bringing together current members and alumni. We begin with the general meeting to review the previous year's activities and budget, followed by a reception where generations of rowers connect."
+        }
+      ],
+      "kind": "event",
+      "photos": [
+        {
+          "src": "/images/events/sokai/05.jpg",
+          "alt": "Annual General Meeting & Alumni Reception photo 1"
+        },
+        {
+          "src": "/images/events/sokai/03.jpg",
+          "alt": "Annual General Meeting & Alumni Reception photo 2"
+        },
+        {
+          "src": "/images/events/sokai/04.jpg",
+          "alt": "Annual General Meeting & Alumni Reception photo 3"
+        },
+        {
+          "src": "/images/events/sokai/06.jpg",
+          "alt": "Annual General Meeting & Alumni Reception photo 4"
+        },
+        {
+          "src": "/images/events/sokai/01.jpg",
+          "alt": "Annual General Meeting & Alumni Reception photo 5"
+        },
+        {
+          "src": "/images/events/sokai/02.jpg",
+          "alt": "Annual General Meeting & Alumni Reception photo 6",
+          "portrait": true
+        }
+      ]
+    },
+    {
+      "month": "Apr–May",
+      "title": "Spring Recruitment",
+      "description": "We host weekend learn-to-row sessions to welcome new teammates.",
+      "details": [
+        {
+          "text": "Our main recruitment season for welcoming new members. Centered on weekends, we hold hands-on rowing trial sessions and recruit both rowers and team managers—complete beginners are warmly welcome."
+        }
+      ],
+      "kind": "recruit",
+      "photos": [
+        {
+          "src": "/images/events/event-2-mxlo40uu-wqxn.jpg",
+          "alt": "Spring Recruitment photo 1"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40ve-3lsa.jpg",
+          "alt": "Spring Recruitment photo 2"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40vz-qq0c.jpg",
+          "alt": "Spring Recruitment photo 3"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40wf-e4fj.jpg",
+          "alt": "Spring Recruitment photo 4"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40ww-9wd7.jpg",
+          "alt": "Spring Recruitment photo 5"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40xm-zv4u.jpg",
+          "alt": "Spring Recruitment photo 6"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40y5-mago.jpg",
+          "alt": "Spring Recruitment photo 7"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40yt-lxmc.jpg",
+          "alt": "Spring Recruitment photo 8"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40z6-rdp1.jpg",
+          "alt": "Spring Recruitment photo 9"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40zk-zk29.jpg",
+          "alt": "Spring Recruitment photo 10"
+        },
+        {
+          "src": "/images/events/event-2-mxlo40zz-pe1l.jpg",
+          "alt": "Spring Recruitment photo 11"
+        }
+      ]
+    },
+    {
+      "month": "Apr",
+      "title": "Ohanami Regatta",
+      "description": "Our early-season regatta to test the results of winter training.",
+      "details": [
+        {
+          "text": "The opening regatta of the racing season. Crews put their winter training to the test and gauge boat speed and lineup readiness heading into the main racing calendar."
+        }
+      ],
+      "kind": "race",
+      "photos": [
+        {
+          "src": "/images/events/ohanami/02.jpg",
+          "alt": "Ohanami Regatta photo 1"
+        },
+        {
+          "src": "/images/events/ohanami/01.jpg",
+          "alt": "Ohanami Regatta photo 2"
+        },
+        {
+          "src": "/images/events/ohanami/03.jpg",
+          "alt": "Ohanami Regatta photo 3"
+        },
+        {
+          "src": "/images/events/ohanami/04.jpg",
+          "alt": "Ohanami Regatta photo 4"
+        }
+      ]
+    },
+    {
+      "month": "Jun",
+      "title": "Rikokei Regatta / Welcome Party",
+      "description": "Our first-year rowers' debut regatta alongside our official welcome party.",
+      "details": [
+        {
+          "heading": "Rikokei Regatta",
+          "text": "The debut regatta for our first-year rowers. Freshmen who have just joined the club experience the thrill and camaraderie of racing alongside upperclassmen. In 2025, Chiba University won both the Men's Single Scull and Men's Double Scull titles."
+        },
+        {
+          "heading": "Welcome Party",
+          "text": "Our official reception celebrating new recruits. First-year members introduce themselves and share their goals for the season, hear stories from alumni, and take their first official step as part of the crew."
+        }
+      ],
+      "kind": "race",
+      "photos": [
+        {
+          "src": "/images/events/rikokei/01.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 1"
+        },
+        {
+          "src": "/images/events/rikokei/06.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 2"
+        },
+        {
+          "src": "/images/events/rikokei/07.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 3"
+        },
+        {
+          "src": "/images/events/rikokei/02.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 4"
+        },
+        {
+          "src": "/images/events/rikokei/03.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 5"
+        },
+        {
+          "src": "/images/events/rikokei/04.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 6"
+        },
+        {
+          "src": "/images/events/rikokei/05.jpg",
+          "alt": "Rikokei Regatta / Welcome Party photo 7",
+          "portrait": true
+        }
+      ]
+    },
+    {
+      "month": "Late Jul–Aug",
+      "title": "Summer Training Camp",
+      "description": "An intensive multi-day rowing camp focused on peaking for Intercollegiate Nationals.",
+      "details": [
+        {
+          "text": "An intensive training camp held in preparation for the All-Japan Intercollegiate Rowing Championships. Spending several consecutive days logging kilometers at courses such as Naganuma Rowing Course in Miyagi or Kawabe Rowing Course in Gifu, crews sharpen their bladework and race rhythm."
+        }
+      ],
+      "kind": "camp",
+      "photos": [
+        {
+          "src": "/images/events/natsugasshuku/11.jpg",
+          "alt": "Summer Training Camp photo 1"
+        },
+        {
+          "src": "/images/events/natsugasshuku/08.jpg",
+          "alt": "Summer Training Camp photo 2"
+        },
+        {
+          "src": "/images/events/natsugasshuku/07.jpg",
+          "alt": "Summer Training Camp photo 3"
+        },
+        {
+          "src": "/images/events/natsugasshuku/01.jpg",
+          "alt": "Summer Training Camp photo 4"
+        },
+        {
+          "src": "/images/events/natsugasshuku/02.jpg",
+          "alt": "Summer Training Camp photo 5"
+        },
+        {
+          "src": "/images/events/natsugasshuku/03.jpg",
+          "alt": "Summer Training Camp photo 6",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/natsugasshuku/09.jpg",
+          "alt": "Summer Training Camp photo 7"
+        },
+        {
+          "src": "/images/events/natsugasshuku/10.jpg",
+          "alt": "Summer Training Camp photo 8"
+        },
+        {
+          "src": "/images/events/natsugasshuku/04.jpg",
+          "alt": "Summer Training Camp photo 9",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/natsugasshuku/05.jpg",
+          "alt": "Summer Training Camp photo 10"
+        },
+        {
+          "src": "/images/events/natsugasshuku/06.jpg",
+          "alt": "Summer Training Camp photo 11",
+          "portrait": true
+        }
+      ]
+    },
+    {
+      "month": "Aug",
+      "title": "Pre-Nationals Camp (Toda)",
+      "description": "Final race tune-ups on the championship course at Toda Rowing Course.",
+      "details": [
+        {
+          "text": "The team moves to Toda Rowing Course, the championship venue, for final race preparation. Visits, care packages, and encouragement from alumni give the athletes an invaluable boost heading into the regatta."
+        }
+      ],
+      "kind": "camp",
+      "photos": [
+        {
+          "src": "/images/events/intercollege-camp/01.jpg",
+          "alt": "Pre-Nationals Camp (Toda) photo 1"
+        },
+        {
+          "src": "/images/events/intercollege-camp/02.jpg",
+          "alt": "Pre-Nationals Camp (Toda) photo 2"
+        },
+        {
+          "src": "/images/events/intercollege-camp/03.jpg",
+          "alt": "Pre-Nationals Camp (Toda) photo 3"
+        },
+        {
+          "src": "/images/events/intercollege-camp/05.jpg",
+          "alt": "Pre-Nationals Camp (Toda) photo 4"
+        },
+        {
+          "src": "/images/events/intercollege-camp/04.jpg",
+          "alt": "Pre-Nationals Camp (Toda) photo 5",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/intercollege-camp/06.jpg",
+          "alt": "Pre-Nationals Camp (Toda) photo 6",
+          "portrait": true
+        }
+      ]
+    },
+    {
+      "month": "Late Aug–Sep",
+      "title": "All-Japan Intercollegiate Rowing Championships",
+      "description": "The premier national collegiate championship and our biggest goal of the year.",
+      "details": [
+        {
+          "text": "The flagship national regatta bringing together university crews from across Japan, and the centerpiece goal of our season. In 2025, Chiba University claimed the silver medal in the Men's Single Scull. Every crew brings a full year of training to the national stage."
+        }
+      ],
+      "kind": "race",
+      "featured": true,
+      "photos": [
+        {
+          "src": "/images/events/intercollege/01.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 1"
+        },
+        {
+          "src": "/images/events/intercollege/02.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 2"
+        },
+        {
+          "src": "/images/events/intercollege/04.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 3"
+        },
+        {
+          "src": "/images/events/intercollege/09.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 4"
+        },
+        {
+          "src": "/images/events/intercollege/05.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 5",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/intercollege/06.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 6"
+        },
+        {
+          "src": "/images/events/intercollege/07.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 7"
+        },
+        {
+          "src": "/images/events/intercollege/08.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 8"
+        },
+        {
+          "src": "/images/events/intercollege/03.jpg",
+          "alt": "All-Japan Intercollegiate Rowing Championships photo 9"
+        }
+      ]
+    },
+    {
+      "month": "Oct",
+      "title": "East Japan Novice / All-Japan Novice Championships",
+      "description": "Freshmen and sophomores step up to race at the regional and national novice championships.",
+      "details": [
+        {
+          "text": "Championship regattas led by our first- and second-year rowers. The next generation of Chiba University athletes competes against rivals from Eastern Japan and across the country to gain vital championship racing experience."
+        }
+      ],
+      "kind": "race",
+      "photos": [
+        {
+          "src": "/images/events/shinjin/03.jpg",
+          "alt": "East Japan Novice / All-Japan Novice Championships photo 1"
+        },
+        {
+          "src": "/images/events/shinjin/01.jpg",
+          "alt": "East Japan Novice / All-Japan Novice Championships photo 2"
+        },
+        {
+          "src": "/images/events/shinjin/02.jpg",
+          "alt": "East Japan Novice / All-Japan Novice Championships photo 3"
+        },
+        {
+          "src": "/images/events/shinjin/04.jpg",
+          "alt": "East Japan Novice / All-Japan Novice Championships photo 4"
+        },
+        {
+          "src": "/images/events/shinjin/05.jpg",
+          "alt": "East Japan Novice / All-Japan Novice Championships photo 5"
+        },
+        {
+          "src": "/images/events/shinjin/06.jpg",
+          "alt": "East Japan Novice / All-Japan Novice Championships photo 6"
+        }
+      ]
+    },
+    {
+      "month": "Late Oct–Nov",
+      "title": "Chiba University Festival Booth",
+      "description": "We ran a campus festival booth serving \"Rowing Napolitan\" pasta (FY2026).",
+      "details": [
+        {
+          "text": "For the FY2026 campus festival, we opened a food booth called \"Rowing Napolitan,\" serving classic Japanese-style Napolitan pasta. From prep work to serving visitors, the entire club teams up for this beloved annual tradition."
+        }
+      ],
+      "kind": "event",
+      "photos": [
+        {
+          "src": "/images/events/chibadaisai/02.jpg",
+          "alt": "Chiba University Festival Booth photo 1"
+        },
+        {
+          "src": "/images/events/chibadaisai/03.jpg",
+          "alt": "Chiba University Festival Booth photo 2"
+        },
+        {
+          "src": "/images/events/chibadaisai/01.jpg",
+          "alt": "Chiba University Festival Booth photo 3"
+        },
+        {
+          "src": "/images/events/chibadaisai/04.jpg",
+          "alt": "Chiba University Festival Booth photo 4"
+        },
+        {
+          "src": "/images/events/chibadaisai/05.jpg",
+          "alt": "Chiba University Festival Booth photo 5"
+        },
+        {
+          "src": "/images/events/chibadaisai/06.jpg",
+          "alt": "Chiba University Festival Booth photo 6",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/chibadaisai/07.jpg",
+          "alt": "Chiba University Festival Booth photo 7"
+        }
+      ]
+    },
+    {
+      "month": "Nov",
+      "title": "Ichikawa Cup",
+      "description": "An alumni exchange row in eights on the Edo River.",
+      "details": [
+        {
+          "text": "A cherished annual gathering with our alumni. Active rowers and alumni launch eights together on the Edo River, then warm up over our traditional pork miso soup (tonjiru) and handmade rice balls (onigiri) while deepening cross-generational bonds."
+        }
+      ],
+      "kind": "event",
+      "photos": [
+        {
+          "src": "/images/events/ichikawa-cup/06.jpg",
+          "alt": "Ichikawa Cup photo 1"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/09.jpg",
+          "alt": "Ichikawa Cup photo 2"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/01.jpg",
+          "alt": "Ichikawa Cup photo 3"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/02.jpg",
+          "alt": "Ichikawa Cup photo 4"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/10.jpg",
+          "alt": "Ichikawa Cup photo 5"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/03.jpg",
+          "alt": "Ichikawa Cup photo 6"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/04.jpg",
+          "alt": "Ichikawa Cup photo 7"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/05.jpg",
+          "alt": "Ichikawa Cup photo 8"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/07.jpg",
+          "alt": "Ichikawa Cup photo 9"
+        },
+        {
+          "src": "/images/events/ichikawa-cup/08.jpg",
+          "alt": "Ichikawa Cup photo 10"
+        }
+      ]
+    },
+    {
+      "month": "Nov",
+      "title": "Toda Sprint",
+      "description": "Our final regatta of the calendar year, featuring mixed lineups and new boat classes.",
+      "details": [
+        {
+          "text": "Our closing regatta of the calendar year. Rowers team up in fresh combinations and try out different boat classes, capping off the racing season with high-energy sprints."
+        }
+      ],
+      "kind": "race",
+      "photos": [
+        {
+          "src": "/images/events/toda-sprint/02.jpg",
+          "alt": "Toda Sprint photo 1"
+        },
+        {
+          "src": "/images/events/toda-sprint/01.jpg",
+          "alt": "Toda Sprint photo 2"
+        },
+        {
+          "src": "/images/events/toda-sprint/03.jpg",
+          "alt": "Toda Sprint photo 3"
+        },
+        {
+          "src": "/images/events/toda-sprint/04.jpg",
+          "alt": "Toda Sprint photo 4"
+        },
+        {
+          "src": "/images/events/toda-sprint/05.jpg",
+          "alt": "Toda Sprint photo 5"
+        },
+        {
+          "src": "/images/events/toda-sprint/06.jpg",
+          "alt": "Toda Sprint photo 6"
+        },
+        {
+          "src": "/images/events/toda-sprint/07.jpg",
+          "alt": "Toda Sprint photo 7"
+        },
+        {
+          "src": "/images/events/toda-sprint/08.jpg",
+          "alt": "Toda Sprint photo 8"
+        },
+        {
+          "src": "/images/events/toda-sprint/09.jpg",
+          "alt": "Toda Sprint photo 9"
+        }
+      ]
+    },
+    {
+      "month": "Dec",
+      "title": "Christmas Party / Off-Season",
+      "description": "After celebrating the end of the year together, we transition into winter land training.",
+      "details": [
+        {
+          "text": "We wrap up the year with a lively Christmas party featuring bingo and a gift exchange. From there, we shift into off-season land training, building strength and aerobic endurance for the upcoming racing season."
+        }
+      ],
+      "kind": "off",
+      "photos": [
+        {
+          "src": "/images/events/christmas/04.jpg",
+          "alt": "Christmas Party / Off-Season photo 1"
+        },
+        {
+          "src": "/images/events/christmas/05.jpg",
+          "alt": "Christmas Party / Off-Season photo 2",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/christmas/01.jpg",
+          "alt": "Christmas Party / Off-Season photo 3"
+        },
+        {
+          "src": "/images/events/christmas/02.jpg",
+          "alt": "Christmas Party / Off-Season photo 4"
+        },
+        {
+          "src": "/images/events/christmas/03.jpg",
+          "alt": "Christmas Party / Off-Season photo 5",
+          "portrait": true
+        },
+        {
+          "src": "/images/events/christmas/07.jpg",
+          "alt": "Christmas Party / Off-Season photo 6"
+        },
+        {
+          "src": "/images/events/christmas/08.jpg",
+          "alt": "Christmas Party / Off-Season photo 7"
+        },
+        {
+          "src": "/images/events/christmas/09.jpg",
+          "alt": "Christmas Party / Off-Season photo 8"
+        },
+        {
+          "src": "/images/events/christmas/06.jpg",
+          "alt": "Christmas Party / Off-Season photo 9",
+          "portrait": true
+        }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "name": "Ryota Kurosaki",
+      "kana": "",
+      "role": "Captain",
+      "officer": true,
+      "grade": "3rd Year",
+      "faculty": "Faculty of Engineering",
+      "department": "Faculty of Engineering, Department of Engineering (Symbiotic Applied Chemistry)",
+      "highSchool": "Okayama Prefectural Okayama Sozan High School",
+      "sportsHistory": "Karate (age 5–junior high), Rowing (3 years in high school)",
+      "bio": "I practiced karate from age five through junior high and rowed for three years in high school. As captain, I'll lead the team from the front and give it everything I've got!",
+      "image": {
+        "src": "/images/members/kurosaki.jpg",
+        "alt": "Ryota Kurosaki",
+        "position": "77% 22%"
+      }
+    },
+    {
+      "name": "Kosuke Kawakita",
+      "kana": "",
+      "role": "Vice Captain",
+      "officer": true,
+      "grade": "3rd Year",
+      "faculty": "Faculty of Horticulture",
+      "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
+      "highSchool": "Tsu High School",
+      "sportsHistory": "Soccer (through high school)",
+      "bio": "I played soccer through high school. Even though I joined the rowing club in my sophomore year, I'm giving it my all to deliver strong results on the water!",
+      "image": {
+        "src": "/images/members/kawakita.jpg",
+        "alt": "Kosuke Kawakita",
+        "position": "48% 22%"
+      }
+    },
+    {
+      "name": "Yuto Watabe",
+      "kana": "",
+      "role": "Vice Captain",
+      "officer": true,
+      "grade": "2nd Year",
+      "faculty": "College of Liberal Arts and Sciences",
+      "department": "College of Liberal Arts and Sciences, Department of Liberal Arts and Sciences",
+      "sportsHistory": "Canoe Club (high school)",
+      "hobbies": "Listening to Western music",
+      "bio": "I was in the canoe club in high school and made the switch to rowing at university. I'm really glad to have found teammates who share my interests here (even if it takes me a little while to open up). I'm putting my paddling background to work to earn great results in rowing!",
+      "image": {
+        "src": "/images/members/watanabe-yuto.jpg",
+        "alt": "Yuto Watabe",
+        "position": "50% 50%"
+      }
+    },
+    {
+      "name": "Taisei Watanabe",
+      "kana": "",
+      "role": "General Manager",
+      "officer": true,
+      "grade": "2nd Year",
+      "faculty": "College of Liberal Arts and Sciences",
+      "department": "College of Liberal Arts and Sciences",
+      "sportsHistory": "Swimming (13 years through high school)",
+      "bio": "I swam for 13 years through high school. I just picked up rowing at university, so I'm determined to train super hard and improve fast! Nice to meet you all!",
+      "image": {
+        "src": "/images/members/watanabe-taisei.jpg",
+        "alt": "Taisei Watanabe",
+        "position": "52% 28%"
+      }
+    },
+    {
+      "name": "Yuto Miura",
+      "kana": "",
+      "role": "Treasurer",
+      "officer": true,
+      "grade": "2nd Year",
+      "faculty": "Faculty of Law, Politics and Economics",
+      "department": "Faculty of Law, Politics and Economics",
+      "sportsHistory": "Baseball (elementary, junior high, and high school)",
+      "hobbies": "Discovering great restaurants (favorite food: hamburger steak)",
+      "bio": "I played baseball from elementary through high school, and I'm bringing that grit to the rowing team! I want to enjoy every session while pushing each other to get faster!",
+      "image": {
+        "src": "/images/members/photo-mxl2r0rr.jpg",
+        "alt": "Yuto Miura",
+        "position": "0% 62%",
+        "cardScale": 1.1
+      }
+    },
+    {
+      "name": "Koharu Fujii",
+      "kana": "",
+      "role": "Member",
+      "grade": "3rd Year",
+      "faculty": "Faculty of Letters",
+      "department": "Faculty of Letters, Department of Humanities (Japanese and Eurasian Culture)",
+      "highSchool": "Fukuoka Prefectural Kokura Minami High School",
+      "sportsHistory": "Volleyball (junior high & high school)",
+      "bio": "A former junior high and high school volleyball player with top-tier athletic potential! Full of charm and universally loved, she brightens the entire boathouse just by being there. When it comes to drive and enthusiasm, nobody can beat her!",
+      "image": {
+        "src": "/images/members/fujii.jpg",
+        "alt": "Koharu Fujii",
+        "position": "50% 42%"
+      }
+    },
+    {
+      "name": "Fuga Kudo",
+      "kana": "",
+      "role": "Member",
+      "grade": "3rd Year",
+      "faculty": "Faculty of Education",
+      "department": "Faculty of Education, Elementary School Teacher Training Course (Science)",
+      "highSchool": "Aomori High School",
+      "sportsHistory": "Baseball (elementary & junior high), Rowing (high school)",
+      "bio": "Standard Japanese: credit still pending. I played baseball in elementary and junior high and rowed in high school. I'll stay grounded and give it my all!",
+      "image": {
+        "src": "/images/members/photo-mxkp9xm2.jpg",
+        "alt": "Fuga Kudo",
+        "position": "50% 59%",
+        "cardScale": 1.5
+      }
+    },
+    {
+      "name": "Asahi Ishii",
+      "kana": "",
+      "role": "Member",
+      "grade": "3rd Year",
+      "faculty": "Faculty of Science",
+      "department": "Faculty of Science, Department of Biology",
+      "highSchool": "Narita High School",
+      "bio": "Former rower, current manager (?)\nAn eccentric legend born of Narita. Describing Asahi Ishii in any words other than \"Asahi Ishii\" is next to impossible.\nHe has become an ultra-rare sighting at regular practices, yet he always shows up without fail for training camps and team events.",
+      "image": {
+        "src": "/images/members/ishii.jpg",
+        "alt": "Asahi Ishii",
+        "position": "50% 35%"
+      }
+    },
+    {
+      "name": "Keisuke Goto",
+      "kana": "",
+      "role": "Member",
+      "grade": "2nd Year",
+      "faculty": "Faculty of Science",
+      "department": "Faculty of Science, Department of Chemistry",
+      "highSchool": "Kogyokusha High School",
+      "sportsHistory": "Karate (kindergarten–6th grade)",
+      "hobbies": "Cycling",
+      "bio": "My hobby is cycling. I also practiced karate from kindergarten through sixth grade!",
+      "image": {
+        "src": "/images/members/goto.jpg",
+        "alt": "Keisuke Goto",
+        "position": "50% 22%"
+      }
+    },
+    {
+      "name": "Masaharu Hashiguchi",
+      "kana": "",
+      "role": "Member",
+      "grade": "2nd Year",
+      "faculty": "Faculty of Law, Politics and Economics",
+      "department": "Faculty of Law, Politics and Economics",
+      "highSchool": "Miyazaki Omiya High School",
+      "sportsHistory": "Baseball, swimming, table tennis, and more",
+      "hobbies": "Karaoke, running, reading, walking (favorite foods: eggplant, bonito)",
+      "bio": "I've tried all sorts of sports over the years—baseball, swimming, table tennis, and more—and now rowing joins the list in college. I plan to make full use of living right in Toda to master the sport. I started as a complete beginner, but I'll enjoy the journey and work hard for strong results!",
+      "image": {
+        "src": "/images/members/hashiguchi.jpg",
+        "alt": "Masaharu Hashiguchi",
+        "position": "50% 28%"
+      }
+    },
+    {
+      "name": "Ayumi Mashiko",
+      "role": "Member",
+      "grade": "2nd Year",
+      "faculty": "College of Liberal Arts and Sciences",
+      "department": "College of Liberal Arts and Sciences",
+      "highSchool": "Niigata High School",
+      "sportsHistory": "Rowing (high school)",
+      "bio": "Joined in her sophomore year to make a comeback as a rower! Carrying the experience and passion forged in her high school rowing club, she's back on the water competing alongside her teammates!",
+      "image": {
+        "src": "/images/members/mashiko.jpg",
+        "alt": "Ayumi Mashiko",
+        "position": "47% 60%",
+        "cardScale": 1.32
+      }
+    },
+    {
+      "name": "Yui Watanabe",
+      "kana": "",
+      "role": "Member",
+      "grade": "1st Year",
+      "faculty": "Faculty of Horticulture",
+      "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
+      "highSchool": "Niigata High School",
+      "hobbies": "Meal-prepping bento boxes so I can sleep until the absolute last minute on weekday mornings",
+      "bio": "My hobby is meal-prepping bento lunches in advance so I can squeeze every last minute of sleep out of weekday mornings. I'm excited to cook tons of meals for the rowing club too!",
+      "image": {
+        "src": "/images/members/photo-mxkp8t01.jpg",
+        "alt": "Yui Watanabe",
+        "position": "36% 26%"
+      }
+    },
+    {
+      "name": "Himari Suzuki",
+      "kana": "",
+      "role": "Member",
+      "grade": "1st Year",
+      "faculty": "Faculty of Horticulture",
+      "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
+      "highSchool": "Chiba Higashi High School",
+      "sportsHistory": "Kendo (8 years)",
+      "hobbies": "Taking walks, eating",
+      "bio": "I love going for walks and eating great food. I'll put the grit I built over eight years of kendo to work on the rowing team!",
+      "image": {
+        "src": "/images/members/suzuki.jpg",
+        "alt": "Himari Suzuki",
+        "position": "50% 45%"
+      }
+    },
+    {
+      "name": "Taiyo Honma",
+      "kana": "",
+      "role": "Member",
+      "grade": "1st Year",
+      "faculty": "Faculty of Education",
+      "department": "Faculty of Education, Junior High School Teacher Training Course (Mathematics)",
+      "highSchool": "Niigata High School",
+      "bio": "Looking forward to an awesome four years together!",
+      "image": {
+        "src": "/images/members/honma.jpg",
+        "alt": "Taiyo Honma",
+        "position": "52% 48%"
+      }
+    },
+    {
+      "name": "Katsuhito Shiina",
+      "kana": "",
+      "role": "Member",
+      "grade": "1st Year",
+      "faculty": "Faculty of Engineering",
+      "department": "Faculty of Engineering, Mechanical Engineering",
+      "highSchool": "Chiba Prefectural Funabashi High School",
+      "bio": "I want to build massive muscle!",
+      "image": {
+        "src": "/images/members/shiina.jpg",
+        "alt": "Katsuhito Shiina",
+        "position": "55% 28%"
+      }
+    },
+    {
+      "name": "Kentaro Nakamura",
+      "kana": "",
+      "role": "Member",
+      "grade": "1st Year",
+      "faculty": "Faculty of Engineering",
+      "department": "Faculty of Engineering, Department of Engineering (Mechanical Engineering)",
+      "highSchool": "Risho Gakuen Osaka Ritsumeikan High School",
+      "sportsHistory": "Baseball (junior high)",
+      "bio": "I played baseball in junior high. It's been a while since I last played a sport, so I'm focused on building up my fitness from the ground up. Looking forward to training with everyone!",
+      "image": {
+        "src": "/images/members/nakamura.jpg",
+        "alt": "Kentaro Nakamura",
+        "position": "50% 42%"
+      }
+    }
+  ],
+  "recruitPhotos": [
+    {
+      "id": "exchange",
+      "title": "Welcome Socials",
+      "caption": "From sharing meals together to lively bingo games, we create plenty of fun opportunities for newcomers to get to know the team. It's a warm, relaxed atmosphere where you can chat not only about rowing, but also about classes and university life.",
+      "image": {
+        "src": "/images/recruit/recruit-exchange-mxlo5gek-0gyv.jpg",
+        "alt": "Welcome Socials"
+      }
+    },
+    {
+      "id": "rowing",
+      "title": "On-the-Water Trial",
+      "caption": "Step into a real racing shell and push off onto the Edo River. Experienced teammates row right alongside you and guide you through the basics, so complete beginners can safely experience the exhilarating glide of rowing on the water.",
+      "image": {
+        "src": "/images/recruit/recruit-rowing-mxlo52xx-ikls.jpg",
+        "alt": "On-the-Water Trial"
+      }
+    },
+    {
+      "id": "ergo",
+      "title": "Ergometer Session",
+      "caption": "Try out the rowing stroke on land using an indoor rowing machine (ergometer). It's a fun, approachable way to get moving—learn proper form from upperclassmen and challenge yourself in friendly time trials.",
+      "image": {
+        "src": "/images/recruit/recruit-ergo-mxlo5v61-e7bx.jpg",
+        "alt": "Ergometer Session"
+      }
+    }
+  ],
+  "recruitPoints": [
+    {
+      "title": "Lifelong Bonds at the Boathouse",
+      "text": "Training, cooking, and sharing daily life together at the boathouse during camps and weekends builds friendships that last a lifetime ✨ Irreplaceable memories you can only make right now are waiting here."
+    },
+    {
+      "title": "From Beginner to Nationals",
+      "text": "Even with zero prior experience, dedication can take you all the way to the All-Japan Intercollegiate Championships and the national stage 🔥"
+    },
+    {
+      "title": "Weekend-Focused Schedule",
+      "text": "Regular practices are held on Saturdays and Sundays (five days a week during summer break), making it easy to balance rowing with classes and labs 📚"
+    },
+    {
+      "title": "A Century of Tradition",
+      "text": "Founded in 1924. Strong ties with generations of alumni continue to support and inspire our daily rowing!"
+    }
+  ],
+  "recruitSteps": [
+    {
+      "title": "Reach Out via Instagram DM or Email",
+      "text": "Send a casual message like \"I'd love to visit!\" to our recruitment Instagram or official email address ✨"
+    },
+    {
+      "title": "Schedule Your Visit",
+      "text": "A club member will reply to coordinate a date and send you the time and meeting point for a visit or trial session 📅"
+    },
+    {
+      "title": "Tour the Matsudo Boathouse",
+      "text": "Check out the boathouse and watch practice in action. Chat with our members and get a real feel for the team's atmosphere 💭"
+    },
+    {
+      "title": "Try Out a Boat",
+      "text": "Get hands-on experience in a real rowing shell or on an ergometer (rowing machine) 🚣 Our members will guide you every step of the way!"
+    },
+    {
+      "title": "Join the Crew",
+      "text": "Both rowers and team managers are warmly welcome!! We can't wait to have you on board."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I join even if I have no rowing or sports background?",
+      "a": "Absolutely! Rowing is a sport most athletes start in college, and the vast majority of our members began as complete beginners. We build up step by step from the fundamentals, so don't worry even if you're not confident in your fitness yet."
+    },
+    {
+      "q": "When and where do you practice?",
+      "a": "Regular practices are every Saturday and Sunday, and five days a week during summer break. We train on the Edo River out of the Chiba University Matsudo Boathouse (5-1310 Sakaechonishi, Matsudo, Chiba)."
+    },
+    {
+      "q": "Can I balance the club with classes and a part-time job?",
+      "a": "Yes! Because regular practices are mainly on weekends, your weekdays stay free for lectures, research, and part-time work. During exam periods and busy weeks, we coordinate with each other so everyone can stay balanced 😊"
+    },
+    {
+      "q": "What do team managers do?",
+      "a": "Managers play a vital role supporting every side of the club—from assisting at practices and regattas to preparing nutritious meals during training camps. We welcome managers of any gender and year ✨"
+    },
+    {
+      "q": "Can sophomores or upperclassmen still join?",
+      "a": "Yes! We welcome both rowers and team managers regardless of gender or academic year."
+    },
+    {
+      "q": "What should I bring to a visit or trial session?",
+      "a": "Comfortable athletic clothes, a towel, and a drink are all you need. If you'd like to try rowing on the water, bringing clothes that can get splashed and a spare change of clothes is helpful. We'll share all the details when we schedule your visit ✉️"
+    },
+    {
+      "q": "How much does it cost to participate?",
+      "a": "Feel free to ask us about club dues, camp fees, and other costs during your visit or via DM. Our members will be happy to explain everything in detail."
+    }
+  ],
+  "support": {
+    "giving": {
+      "title": "Giving Campaign 2026",
+      "votes": 1507,
+      "rank": "3rd Place",
+      "text": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. The support we received goes toward maintaining our boats and improving our training environment. We plan to participate again in 2027."
+    },
+    "eight": {
+      "title": "Standalone Eight Revival Project",
+      "years": 30,
+      "text": "We currently borrow an eight shell from another university. Aiming to revive an all-Chiba University eight for the first time in roughly 30 years, we launched a project to acquire our own club eight shell. (This fiscal year's campaign has concluded.)",
+      "links": [
+        {
+          "label": "Project Details",
+          "href": "https://chibaunivpj.jimdofree.com/"
+        }
+      ]
+    },
+    "image": {
+      "alt": "Support section photo: practice in an eight or group photo with alumni (4:3)"
+    }
+  },
+  "news": [
+    {
+      "id": "shinkan-boat-experience",
+      "title": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions",
+      "date": "2026-12-10",
+      "category": "新歓",
+      "excerpt": "We will host hands-on rowing trial sessions at the Matsudo Boathouse during the spring recruitment season. Complete beginners are warmly welcome! Dates will be announced on our recruitment Instagram.",
+      "image": {
+        "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
+        "alt": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Every April and May during the spring recruitment season, the Chiba University Rowing Club hosts rowing trial sessions at the Matsudo Boathouse. Come step into a real boat and experience the exhilarating feeling of gliding across the Edo River!"
+        },
+        {
+          "type": "h2",
+          "text": "Who We're Looking For"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Students looking to take on a brand-new challenge in college",
+            "Anyone excited to start from scratch and aim for the national collegiate stage",
+            "Students interested in supporting athletes as a team manager",
+            "Open to all genders and academic years"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How to Join a Session"
+        },
+        {
+          "type": "p",
+          "text": "Send a DM to our recruitment Instagram (@chibarowing_shinkan2027) or email us at chiba-rowing@hotmail.co.jp. If reaching out by email, please include your name, faculty/department, and preferred date."
+        },
+        {
+          "type": "p",
+          "text": "Specific trial dates will be announced on our recruitment Instagram as soon as they are finalized. Coming just to watch practice and tour the boathouse is also warmly welcome!"
+        },
+        {
+          "type": "link",
+          "label": "Visit Our Recruitment Instagram",
+          "href": "https://www.instagram.com/chibarowing_shinkan2027"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
+          "alt": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions"
+        }
+      ]
+    },
+    {
+      "id": "ichikawa-cup-2026",
+      "title": "Ichikawa Cup Alumni Exchange Regatta Held",
+      "date": "2026-11-22",
+      "category": "活動報告",
+      "excerpt": "On November 21, we held our annual Ichikawa Cup exchange event, launching eights on the Edo River together with our alumni.",
+      "image": {
+        "src": "/images/events/ichikawa-cup/09.jpg",
+        "alt": "An eight rowing on the Edo River during the Ichikawa Cup"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "On November 21, we held the Ichikawa Cup, our annual exchange event with club alumni. It is a cherished rowing club tradition that welcomes many alumni back to the water every year."
+        },
+        {
+          "type": "p",
+          "text": "Active members and alumni shared seats in eights on the Edo River, enjoying the chance to row together across generations. After getting off the water, everyone gathered around our traditional pork miso soup (tonjiru) and handmade rice balls (onigiri) to catch up and strengthen our bonds."
+        },
+        {
+          "type": "p",
+          "text": "Our sincere thanks to all the alumni who joined us. We truly appreciate your continued warmth and support."
+        }
+      ]
+    },
+    {
+      "id": "giving-campaign-2026-thanks",
+      "title": "Thank You for Supporting Us in Giving Campaign 2026",
+      "date": "2026-11-07",
+      "category": "ご支援",
+      "excerpt": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. Our heartfelt thanks to everyone who cheered us on.",
+      "image": {
+        "src": "/images/events/giving-campaign/01.jpg",
+        "alt": "Chiba University Rowing Club visual for Giving Campaign 2026"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Thank you so much for the overwhelming support you gave us during Giving Campaign 2026, held from October 16 to October 25."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Metric",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Support Votes",
+              "1,507 votes"
+            ],
+            [
+              "Ranking",
+              "3rd Place (Campus Coalition)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The support we received will be put toward maintaining our boats and upgrading our training environment. We will continue taking careful care of our aging shells and equipment as we strive to build an even stronger setting for our athletes."
+        },
+        {
+          "type": "p",
+          "text": "We also plan to participate in Giving Campaign 2027. Thank you as always for your generous encouragement and support."
+        }
+      ]
+    },
+    {
+      "id": "intercollege-2026-results",
+      "title": "53rd All-Japan Intercollegiate Rowing Championships Results",
+      "date": "2026-09-04",
+      "category": "大会",
+      "excerpt": "Four Chiba University crews competed at the Intercollegiate Championships at Toda Rowing Course from August 26 to 30, with our Men's Double Scull and Men's Coxless Quad both winning their finals.",
+      "image": {
+        "src": "/images/events/intercollege/01.jpg",
+        "alt": "Chiba University crew powering down Toda Rowing Course at the Intercollegiate Championships"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Four crews from Chiba University competed in the 53rd All-Japan Intercollegiate Rowing Championships, held at Toda Rowing Course from August 26 to 30. Our full results are listed below."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Event",
+            "Crew",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Men's Double Scull",
+              "Ryota Matsuoka / Kosuke Kawakita",
+              "Final C 1st (7:18.21)"
+            ],
+            [
+              "Men's Coxless Quadruple Scull",
+              "Taisei Watanabe / Yuto Watabe / Yuto Miura / Ryota Kurosaki",
+              "Final E 1st (6:49.42)"
+            ],
+            [
+              "Men's Pair",
+              "Shinjo Suzuki / Keisuke Goto",
+              "Final D 3rd (7:56.25)"
+            ],
+            [
+              "Men's Single Scull",
+              "Shogo Ishizaki",
+              "Final F 4th (8:13.33)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Throughout the regatta, we received tremendous encouragement and care packages from our alumni and many supporters. We extend our heartfelt gratitude to everyone who stood behind us."
+        },
+        {
+          "type": "p",
+          "text": "Building on the lessons from this championship, we will continue training hard to reach even greater heights next season. Thank you for your continued support."
+        }
+      ]
+    },
+    {
+      "id": "eight-revival-project",
+      "title": "Launching Our Standalone Eight Revival Project — First in ~30 Years",
+      "date": "2026-07-04",
+      "category": "ご支援",
+      "excerpt": "We have launched a project to acquire our own club eight shell and revive an all-Chiba University eight for the first time in roughly 30 years.",
+      "image": {
+        "src": "/images/events/hatsukogi/03.jpg",
+        "alt": "Chiba University Rowing Club crew rowing an eight"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "The Chiba University Rowing Club has launched a project to revive an all-Chiba University \"standalone eight\" for the first time in roughly 30 years."
+        },
+        {
+          "type": "h2",
+          "text": "Background of the Project"
+        },
+        {
+          "type": "p",
+          "text": "The eight—powered by eight rowers and guided by one coxswain—is the premier showcase event of rowing. Currently, our club does not own an eight shell and must borrow one from another university whenever we take to the water in an eight."
+        },
+        {
+          "type": "p",
+          "text": "Having celebrated our 100th anniversary and now rowing into our next century, our goal is to race as a standalone Chiba University crew in an eight shell of our very own."
+        },
+        {
+          "type": "h2",
+          "text": "How You Can Support Us"
+        },
+        {
+          "type": "p",
+          "text": "Please visit the project page below for full details. We sincerely appreciate your warm support and encouragement."
+        },
+        {
+          "type": "link",
+          "label": "View Project Details",
+          "href": "https://chibaunivpj.jimdofree.com/"
+        }
+      ]
+    }
+  ]
+}

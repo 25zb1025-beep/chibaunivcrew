@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { Camera, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import type { ImageSlot, NewsPhoto } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useLang } from "./LanguageProvider";
 import SmartImage from "./SmartImage";
 
 /** 全画面拡大ライトボックス（縦長・横長どちらの写真も切れずに閲覧可能） */
@@ -20,6 +21,7 @@ function PhotoLightbox({
   onChangeIndex: (next: number) => void;
   onClose: () => void;
 }) {
+  const { isEn } = useLang();
   const touchStartX = useRef<number | null>(null);
   const total = photos.length;
   const active = photos[index];
@@ -53,7 +55,7 @@ function PhotoLightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="写真拡大表示"
+      aria-label={isEn ? "Photo Lightbox" : "写真拡大表示"}
       onClick={onClose}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -78,7 +80,7 @@ function PhotoLightbox({
         <button
           type="button"
           onClick={onClose}
-          aria-label="閉じる"
+          aria-label={isEn ? "Close" : "閉じる"}
           className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
         >
           <X className="h-5 w-5" />
@@ -94,7 +96,7 @@ function PhotoLightbox({
               e.stopPropagation();
               prev();
             }}
-            aria-label="前の写真"
+            aria-label={isEn ? "Previous photo" : "前の写真"}
             className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:left-6"
           >
             <ChevronLeft className="h-6 w-6" />
@@ -105,7 +107,7 @@ function PhotoLightbox({
               e.stopPropagation();
               next();
             }}
-            aria-label="次の写真"
+            aria-label={isEn ? "Next photo" : "次の写真"}
             className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:right-6"
           >
             <ChevronRight className="h-6 w-6" />
@@ -142,6 +144,7 @@ export function NewsHeroGallery({
   photos: NewsPhoto[];
   fallback: ImageSlot;
 }) {
+  const { isEn } = useLang();
   const [idx, setIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
@@ -183,7 +186,7 @@ export function NewsHeroGallery({
         <button
           type="button"
           onClick={() => setLightboxIdx(safeIdx)}
-          aria-label="写真を拡大表示"
+          aria-label={isEn ? "Enlarge photo" : "写真を拡大表示"}
           className="relative block h-full w-full cursor-zoom-in"
         >
           <Image
@@ -207,7 +210,7 @@ export function NewsHeroGallery({
           <button
             type="button"
             onClick={() => setLightboxIdx(safeIdx)}
-            aria-label="全画面で見る"
+            aria-label={isEn ? "View fullscreen" : "全画面で見る"}
             className="pointer-events-auto grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-black/55 text-white backdrop-blur-xs transition hover:bg-enji"
           >
             <Maximize2 className="h-4 w-4" />
@@ -220,7 +223,7 @@ export function NewsHeroGallery({
             <button
               type="button"
               onClick={prev}
-              aria-label="前の写真"
+              aria-label={isEn ? "Previous photo" : "前の写真"}
               className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/45 text-white backdrop-blur-xs transition hover:bg-enji"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -228,7 +231,7 @@ export function NewsHeroGallery({
             <button
               type="button"
               onClick={next}
-              aria-label="次の写真"
+              aria-label={isEn ? "Next photo" : "次の写真"}
               className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/45 text-white backdrop-blur-xs transition hover:bg-enji"
             >
               <ChevronRight className="h-5 w-5" />
@@ -252,7 +255,7 @@ export function NewsHeroGallery({
                 key={`${photo.src}-${i}`}
                 type="button"
                 onClick={() => setIdx(i)}
-                aria-label={`${i + 1}枚目の写真を表示`}
+                aria-label={isEn ? `Show photo ${i + 1}` : `${i + 1}枚目の写真を表示`}
                 aria-current={active ? "true" : undefined}
                 className={cn(
                   "relative h-14 w-22 shrink-0 cursor-pointer overflow-hidden rounded-xl transition sm:h-16 sm:w-28",
