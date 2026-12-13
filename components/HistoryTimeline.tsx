@@ -174,7 +174,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                 100TH ANNIVERSARY CHRONICLE
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-nezumi-dark">
-                『創部100周年記念誌』をもとに、6つの時代と24の節目を編纂しました。大きな節目は常時表示し、各年代の出来事や当時の写真はクリックで詳しくご覧いただけます。
+                {chapters.length}つの時代と{items.length}の節目を編纂しました。大きな節目は常時表示し、各年代の出来事や当時の写真はクリックで詳しくご覧いただけます。
               </p>
             </div>
             <button
