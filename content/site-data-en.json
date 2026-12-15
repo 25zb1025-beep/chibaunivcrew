@@ -162,11 +162,11 @@
           "venue": "Toda Rowing Course",
           "entries": [
             {
-              "event": "Men's Double Sculls (M2x) — Chiba Univ. A",
+              "event": "Men's Double Sculls (M2x) (Chiba University A)",
               "crew": "Ryota Matsuoka / Kosuke Kawakita",
-              "result": "Final C, 1st Place",
+              "result": "Final C 1st place",
               "time": "3:34.12",
-              "highlight": true
+              "highlight": false
             },
             {
               "event": "Men's Quadruple Sculls (M4x)",
@@ -208,18 +208,18 @@
               "highlight": true
             },
             {
-              "event": "Men's Single Sculls (M1x) — Chiba Univ. B",
-              "crew": "Ryota Kurosaki",
-              "result": "Final B, 1st Place",
+              "event": "Men's Single Sculls (M1x) (Chiba University B)",
+              "crew": "Ryohei Kurosaki",
+              "result": "Final B 1st place",
               "time": "3:55.22",
-              "highlight": true
+              "highlight": false
             },
             {
-              "event": "Men's Single Sculls (M1x) — Chiba Univ. A",
+              "event": "Men's Single Sculls (M1x) (Chiba University A)",
               "crew": "Shogo Ishizaki",
-              "result": "Final C, 1st Place",
+              "result": "FinalC 1st place",
               "time": "4:04.73",
-              "highlight": true
+              "highlight": false
             }
           ],
           "note": "All four Chiba University crews won their respective finals on Day 2."
@@ -270,10 +270,10 @@
             },
             {
               "event": "Men's Quadruple Sculls (M4x)",
-              "crew": "Taisei Watanabe / Yuto Watabe / Yuto Miura / Ryota Kurosaki",
-              "result": "Final E, 1st Place",
+              "crew": "Yasuyo Watanabe / Yuto Watanabe / Yuto Miura / Ryota Kurosaki",
+              "result": "Final E 1st place",
               "time": "6:49.42",
-              "highlight": true
+              "highlight": false
             },
             {
               "event": "Men's Coxless Pair (M2-)",
@@ -2257,7 +2257,7 @@
       "image": {
         "src": "/images/members/kurosaki.jpg",
         "alt": "Ryota Kurosaki",
-        "position": "77% 22%"
+        "position": "79% 32%"
       }
     },
     {
