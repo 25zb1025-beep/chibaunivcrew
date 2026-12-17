@@ -2641,7 +2641,7 @@
       "excerpt": "春の新歓期間に、松戸艇庫でボート体験会を開催予定です。未経験の方も大歓迎。日程は新歓Instagramで随時お知らせします。",
       "image": {
         "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
-        "alt": "【新入生の皆さまへ】新歓・ボート体験会のご案内"
+        "alt": "新歓で使用するナックル艇"
       },
       "body": [
         {
@@ -2682,7 +2682,8 @@
       "images": [
         {
           "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
-          "alt": "【新入生の皆さまへ】新歓・ボート体験会のご案内"
+          "alt": "新歓で使用するナックル艇",
+          "caption": "新歓で使用するナックル艇"
         }
       ]
     },
@@ -2758,7 +2759,7 @@
       "title": "Giving Campaign 2026 ご支援の御礼",
       "date": "2026-11-07",
       "category": "ご支援",
-      "excerpt": "Giving Campaign 2026では、応援投票1,507票をいただき、学内連合3位となりました。温かいご支援に心より御礼申し上げます。",
+      "excerpt": "Giving Campaign 2026では、応援投票1,507票をいただき、学生連合で3位となりました。温かいご支援に心より御礼申し上げます。",
       "image": {
         "src": "/images/events/giving-campaign/01.jpg",
         "alt": "Giving Campaign 2026 千葉大学漕艇部ビジュアル"
@@ -2766,7 +2767,7 @@
       "body": [
         {
           "type": "p",
-          "text": "10月16日から10月25日まで実施された「Giving Campaign 2026」において、たくさんの応援をいただき、誠にありがとうございました。"
+          "text": "10月16日から10月25日まで実施された「Giving Campaign 2026」において、たくさんの応援をいただき、誠にありがとうございました。おかげさまで初参加ながら学生連合枠で3位という結果を獲得することができました。"
         },
         {
           "type": "table",
@@ -2781,7 +2782,7 @@
             ],
             [
               "順位",
-              "学内連合 3位"
+              "学生連合 3位"
             ]
           ]
         },
@@ -2797,6 +2798,11 @@
           "type": "link",
           "label": "結果報告を見る",
           "href": "https://student-union.2026.giving-campaign.jp/result"
+        },
+        {
+          "type": "link",
+          "label": "Instagramの結果報告をみる",
+          "href": "https://www.instagram.com/p/DfeLR5px9wO/"
         }
       ]
     },
@@ -2854,11 +2860,11 @@
           "images": [
             {
               "src": "/images/news/intercollege-2026-result-mxr6mebk-4sam.jpg",
-              "alt": "第53回全日本大学ローイング選手権大会（インカレ）結果報告"
+              "alt": "会長の山田さんから頂いたすいか"
             },
             {
               "src": "/images/news/intercollege-2026-result-mxr6me4j-139h.jpg",
-              "alt": "第53回全日本大学ローイング選手権大会（インカレ）結果報告"
+              "alt": "そ"
             },
             {
               "src": "/images/news/intercollege-2026-result-mxr6me7e-tn2e.jpg",
@@ -2870,6 +2876,10 @@
             },
             {
               "src": "/images/news/intercollege-2026-result-mxr6me95-ok34.jpg",
+              "alt": "第53回全日本大学ローイング選手権大会（インカレ）結果報告"
+            },
+            {
+              "src": "/images/news/intercollege-2026-result-mxriok0d-hgtm.jpg",
               "alt": "第53回全日本大学ローイング選手権大会（インカレ）結果報告"
             }
           ]

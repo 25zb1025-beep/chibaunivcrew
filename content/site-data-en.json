@@ -2637,14 +2637,21 @@
   "news": [
     {
       "id": "shinkan-boat-experience",
-      "title": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions",
       "date": "2026-12-10",
       "category": "新歓",
+      "title": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions",
       "excerpt": "We will host hands-on rowing trial sessions at the Matsudo Boathouse during the spring recruitment season. Complete beginners are warmly welcome! Dates will be announced on our recruitment Instagram.",
       "image": {
         "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
-        "alt": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions"
+        "alt": "Knuckle boat used for welcome parties"
       },
+      "images": [
+        {
+          "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
+          "alt": "Knuckle boat used for welcome parties",
+          "caption": "Knuckle boat used for welcome parties"
+        }
+      ],
       "body": [
         {
           "type": "p",
@@ -2679,12 +2686,6 @@
           "type": "link",
           "label": "Visit Our Recruitment Instagram",
           "href": "https://www.instagram.com/chibarowing_shinkan2027"
-        }
-      ],
-      "images": [
-        {
-          "src": "/images/news/shinkan-boat-experience-mxlo27hi-vzhh.jpg",
-          "alt": "[For Incoming Students] Spring Recruitment & Rowing Trial Sessions"
         }
       ]
     },
@@ -2760,7 +2761,7 @@
       "date": "2026-11-07",
       "category": "ご支援",
       "title": "Thank You for Supporting Us in Giving Campaign 2026",
-      "excerpt": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. Our heartfelt thanks to everyone who cheered us on.",
+      "excerpt": "In the Giving Campaign 2026, we received 1,507 votes of support, securing 3rd place among the student unions. We sincerely appreciate your warm support.",
       "image": {
         "src": "/images/events/giving-campaign/01.jpg",
         "alt": "Chiba University Rowing Club visual for Giving Campaign 2026"
@@ -2768,7 +2769,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Thank you so much for the overwhelming support you gave us during Giving Campaign 2026, held from October 16 to October 25."
+          "text": "We would like to express our sincere gratitude for the tremendous support we received during the \"Giving Campaign 2026,\" which took place from October 16 to October 25. Thanks to your support, we were able to achieve 3rd place in the Student Union category despite this being our first time participating."
         },
         {
           "type": "table",
@@ -2783,7 +2784,7 @@
             ],
             [
               "Ranking",
-              "3rd Place (Campus Coalition)"
+              "Student Union 3rd Place"
             ]
           ]
         },
@@ -2799,6 +2800,11 @@
           "type": "link",
           "label": "View results report",
           "href": "https://student-union.2026.giving-campaign.jp/result"
+        },
+        {
+          "type": "link",
+          "label": "View Instagram results report",
+          "href": "https://www.instagram.com/p/DfeLR5px9wO/"
         }
       ]
     },
@@ -2878,11 +2884,11 @@
           "images": [
             {
               "src": "/images/news/intercollege-2026-result-mxr6mebk-4sam.jpg",
-              "alt": "Results Report for the 53rd All-Japan Intercollegiate Rowing Championships"
+              "alt": "The watermelon I received from Chairman Yamada"
             },
             {
               "src": "/images/news/intercollege-2026-result-mxr6me4j-139h.jpg",
-              "alt": "Results Report for the 53rd All-Japan Intercollegiate Rowing Championships"
+              "alt": "O"
             },
             {
               "src": "/images/news/intercollege-2026-result-mxr6me7e-tn2e.jpg",
@@ -2894,6 +2900,10 @@
             },
             {
               "src": "/images/news/intercollege-2026-result-mxr6me95-ok34.jpg",
+              "alt": "Results Report for the 53rd All-Japan Intercollegiate Rowing Championships"
+            },
+            {
+              "src": "/images/news/intercollege-2026-result-mxriok0d-hgtm.jpg",
               "alt": "Results Report for the 53rd All-Japan Intercollegiate Rowing Championships"
             }
           ]
