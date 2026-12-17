@@ -154,7 +154,8 @@
               "time": "15:00.6"
             }
           ],
-          "note": "Competing in rough conditions with strong winds and high waves, two Chiba University crews took 1st place in the 3000m long-distance race."
+          "note": "Competing in rough conditions with strong winds and high waves, two Chiba University crews took 1st place in the 3000m long-distance race.",
+          "venue": "Toda Rowing Course"
         },
         {
           "name": "Ohanami Regatta",
@@ -186,7 +187,8 @@
               "result": "Final E, 6th Place",
               "time": "3:58.33"
             }
-          ]
+          ],
+          "note": "It was the first match of the season for each crew to showcase the results of their winter training."
         },
         {
           "name": "Toda Regatta",
@@ -335,7 +337,8 @@
         {
           "name": "Toda Sprint / Christmas Regatta",
           "date": "Nov 22, 2026",
-          "note": "Closed out the calendar year by racing in new crew lineups and alternate boat classes."
+          "note": "Closed out the calendar year by racing in new crew lineups and alternate boat classes.",
+          "venue": "Toda Rowing Course"
         }
       ]
     },
@@ -2292,7 +2295,8 @@
         "src": "/images/members/watanabe-yuto.jpg",
         "alt": "Yuto Watabe",
         "position": "50% 50%"
-      }
+      },
+      "highSchool": "Sakura High School"
     },
     {
       "name": "Taisei Watanabe",
@@ -2308,7 +2312,8 @@
         "src": "/images/members/watanabe-taisei.jpg",
         "alt": "Taisei Watanabe",
         "position": "52% 28%"
-      }
+      },
+      "highSchool": "Nihon University High School"
     },
     {
       "name": "Yuto Miura",
@@ -2326,7 +2331,8 @@
         "alt": "Yuto Miura",
         "position": "0% 62%",
         "cardScale": 1.1
-      }
+      },
+      "highSchool": "Funabashi Higashi High School"
     },
     {
       "name": "Koharu Fujii",
