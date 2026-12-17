@@ -2751,14 +2751,21 @@
     },
     {
       "id": "intercollege-2026-results",
-      "title": "53rd All-Japan Intercollegiate Rowing Championships Results",
       "date": "2026-09-04",
       "category": "大会",
+      "title": "53rd All-Japan Intercollegiate Rowing Championships Results",
       "excerpt": "Four Chiba University crews competed at the Intercollegiate Championships at Toda Rowing Course from August 26 to 30, with our Men's Double Scull and Men's Coxless Quad both winning their finals.",
       "image": {
         "src": "/images/events/intercollege/01.jpg",
-        "alt": "Chiba University crew powering down Toda Rowing Course at the Intercollegiate Championships"
+        "alt": "Photo courtesy of JARA"
       },
+      "images": [
+        {
+          "src": "/images/events/intercollege/01.jpg",
+          "alt": "Photo courtesy of JARA",
+          "caption": "Photo courtesy of JARA"
+        }
+      ],
       "body": [
         {
           "type": "p",
