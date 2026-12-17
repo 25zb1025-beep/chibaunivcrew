@@ -2755,7 +2755,7 @@
       "excerpt": "8月26日〜30日に戸田ボートコースで開催されたインカレに4クルーが出場。男子ダブルスカル・男子舵手なしクォドルプルが順位決定戦で1着となりました。",
       "image": {
         "src": "/images/events/intercollege/01.jpg",
-        "alt": "写真提供/JARA"
+        "alt": "男子舵手なしクォドルプル　写真提供/JARA広報"
       },
       "body": [
         {
@@ -2804,8 +2804,23 @@
       "images": [
         {
           "src": "/images/events/intercollege/01.jpg",
-          "alt": "写真提供/JARA",
-          "caption": "写真提供/JARA"
+          "alt": "男子舵手なしクォドルプル　写真提供/JARA広報",
+          "caption": "男子舵手なしクォドルプル　写真提供/JARA広報"
+        },
+        {
+          "src": "/images/news/intercollege-2026-result-mxr5uv6m-ix4c.jpg",
+          "alt": "男子ペア　写真提供/JARA広報",
+          "caption": "男子ペア　写真提供/JARA広報"
+        },
+        {
+          "src": "/images/news/intercollege-2026-result-mxr5v85d-xerl.jpg",
+          "alt": "男子ダブルスカル　写真提供/JARA広報",
+          "caption": "男子ダブルスカル　写真提供/JARA広報"
+        },
+        {
+          "src": "/images/news/intercollege-2026-result-mxr5v1xv-aepd.jpg",
+          "alt": "男子シングルスカル　写真提供/JARA広報",
+          "caption": "男子シングルスカル　写真提供/JARA広報"
         }
       ]
     }
