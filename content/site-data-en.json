@@ -2690,14 +2690,56 @@
     },
     {
       "id": "ichikawa-cup-2026",
-      "title": "Ichikawa Cup Alumni Exchange Regatta Held",
       "date": "2026-11-22",
       "category": "活動報告",
+      "title": "Ichikawa Cup Alumni Exchange Regatta Held",
       "excerpt": "On November 21, we held our annual Ichikawa Cup exchange event, launching eights on the Edo River together with our alumni.",
       "image": {
         "src": "/images/events/ichikawa-cup/09.jpg",
         "alt": "An eight rowing on the Edo River during the Ichikawa Cup"
       },
+      "images": [
+        {
+          "src": "/images/events/ichikawa-cup/09.jpg",
+          "alt": "Eight-oared boat rowing on the Edogawa River at the Ichikawa Cup"
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr6x3wb-zoez.jpg",
+          "alt": "The Ichikawa Cup was held."
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr6x3ak-1bn6.jpg",
+          "alt": "The Ichikawa Cup was held."
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr6x3jl-ktxi.jpg",
+          "alt": "The Ichikawa Cup was held."
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr73bv1-ml13.jpg",
+          "alt": "The Ichikawa Cup was held."
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr6x48i-pgg4.jpg",
+          "alt": "The Ichikawa Cup was held"
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr73bky-rpva.jpg",
+          "alt": "The Ichikawa Cup was held"
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr6x3q5-ne60.jpg",
+          "alt": "The Ichikawa Cup was held"
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr73c8b-vexu.jpg",
+          "alt": "The Ichikawa Cup was held."
+        },
+        {
+          "src": "/images/news/ichikawa-cup-2026-mxr73c1x-3obx.jpg",
+          "alt": "The Ichikawa Cup was held."
+        }
+      ],
       "body": [
         {
           "type": "p",
