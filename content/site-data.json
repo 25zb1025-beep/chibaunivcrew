@@ -2792,6 +2792,11 @@
         {
           "type": "p",
           "text": "2027年もGiving Campaignへの参加を予定しております。引き続き、温かいご声援をよろしくお願いいたします。"
+        },
+        {
+          "type": "link",
+          "label": "結果報告を見る",
+          "href": "https://student-union.2026.giving-campaign.jp/result"
         }
       ]
     },

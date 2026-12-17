@@ -2757,9 +2757,9 @@
     },
     {
       "id": "giving-campaign-2026-thanks",
-      "title": "Thank You for Supporting Us in Giving Campaign 2026",
       "date": "2026-11-07",
       "category": "ご支援",
+      "title": "Thank You for Supporting Us in Giving Campaign 2026",
       "excerpt": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. Our heartfelt thanks to everyone who cheered us on.",
       "image": {
         "src": "/images/events/giving-campaign/01.jpg",
@@ -2794,6 +2794,11 @@
         {
           "type": "p",
           "text": "We also plan to participate in Giving Campaign 2027. Thank you as always for your generous encouragement and support."
+        },
+        {
+          "type": "link",
+          "label": "View results report",
+          "href": "https://student-union.2026.giving-campaign.jp/result"
         }
       ]
     },
