@@ -235,7 +235,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                   : `アーカイブ写真ギャラリー（${allPhotos.length}枚・クリックで拡大）`}
               </span>
               <span className="hidden font-display tracking-widest text-nezumi sm:inline">
-                1924 → 2026
+                1924 → PRESENT
               </span>
             </div>
             <div className="flex gap-2.5 overflow-x-auto pb-1.5 [scrollbar-width:thin]">

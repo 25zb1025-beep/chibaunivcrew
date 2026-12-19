@@ -1654,7 +1654,7 @@
       "chapter": "ch6",
       "title": "Launch of the Solo Eight Revival Project — First in ~30 Years",
       "description": "Aiming to field an all-Chiba University eight for the first time in roughly 30 years since 1993, the club launched a campaign to acquire its own eight shell. In Giving Campaign 2026, supporters rallied with 1,507 votes, earning 3rd place in the campus division.",
-      "details": "Today, 16 rowers train hard out of the Matsudo Boathouse—highlighted by Placement Final wins in the Men's Double Sculls and Men's Quadruple Sculls at the 53rd Intercollegiates, and four crews reaching Final A at the East Japan Freshman Regatta. Carrying a century of legacy, the club rows forward into its next 100 years.",
+      "details": "That season, 16 members trained hard out of the Matsudo Boathouse—highlighted by Placement Final wins in the Men's Double Sculls and Men's Quadruple Sculls at the 53rd Intercollegiates, and four crews reaching Final A at the East Japan Freshman Regatta. Carrying a century of legacy, the club took a bold stride into its next 100 years.",
       "major": true,
       "image": {
         "src": "/images/history/2026_eight.jpg",
@@ -2051,10 +2051,10 @@
     {
       "month": "Late Oct–Nov",
       "title": "Chiba University Festival Booth",
-      "description": "We ran a campus festival booth serving \"Rowing Napolitan\" pasta (FY2026).",
+      "description": "We run a food booth at Chiba University's annual campus festival.",
       "details": [
         {
-          "text": "For the FY2026 campus festival, we opened a food booth called \"Rowing Napolitan,\" serving classic Japanese-style Napolitan pasta. From prep work to serving visitors, the entire club teams up for this beloved annual tradition."
+          "text": "A beloved annual tradition where club members team up from preparation to serving visitors (in past years we have served classic Japanese-style \"Rowing Napolitan\" pasta)."
         }
       ],
       "kind": "event",
@@ -2337,7 +2337,7 @@
     {
       "name": "Koharu Fujii",
       "kana": "",
-      "role": "Member",
+      "role": "Manager",
       "grade": "3rd Year",
       "faculty": "Faculty of Letters",
       "department": "Faculty of Letters, Department of Humanities (Japanese and Eurasian Culture)",
@@ -2353,7 +2353,7 @@
     {
       "name": "Fuga Kudo",
       "kana": "",
-      "role": "Member",
+      "role": "Rower",
       "grade": "3rd Year",
       "faculty": "Faculty of Education",
       "department": "Faculty of Education, Elementary School Teacher Training Course (Science)",
@@ -2370,7 +2370,7 @@
     {
       "name": "Asahi Ishii",
       "kana": "",
-      "role": "Member",
+      "role": "Manager",
       "grade": "3rd Year",
       "faculty": "Faculty of Science",
       "department": "Faculty of Science, Department of Biology",
@@ -2385,7 +2385,7 @@
     {
       "name": "Keisuke Goto",
       "kana": "",
-      "role": "Member",
+      "role": "Rower",
       "grade": "2nd Year",
       "faculty": "Faculty of Science",
       "department": "Faculty of Science, Department of Chemistry",
@@ -2402,7 +2402,7 @@
     {
       "name": "Masaharu Hashiguchi",
       "kana": "",
-      "role": "Member",
+      "role": "Rower",
       "grade": "2nd Year",
       "faculty": "Faculty of Law, Politics and Economics",
       "department": "Faculty of Law, Politics and Economics",
@@ -2418,7 +2418,7 @@
     },
     {
       "name": "Ayumi Mashiko",
-      "role": "Member",
+      "role": "Rower",
       "grade": "2nd Year",
       "faculty": "College of Liberal Arts and Sciences",
       "department": "College of Liberal Arts and Sciences",
@@ -2436,7 +2436,7 @@
     {
       "name": "Yui Watanabe",
       "kana": "",
-      "role": "Member",
+      "role": "Manager",
       "grade": "1st Year",
       "faculty": "Faculty of Horticulture",
       "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
@@ -2452,7 +2452,7 @@
     {
       "name": "Himari Suzuki",
       "kana": "",
-      "role": "Member",
+      "role": "Rower",
       "grade": "1st Year",
       "faculty": "Faculty of Horticulture",
       "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
@@ -2469,7 +2469,7 @@
     {
       "name": "Taiyo Honma",
       "kana": "",
-      "role": "Member",
+      "role": "Manager",
       "grade": "1st Year",
       "faculty": "Faculty of Education",
       "department": "Faculty of Education, Junior High School Teacher Training Course (Mathematics)",
@@ -2484,7 +2484,7 @@
     {
       "name": "Katsuhito Shiina",
       "kana": "",
-      "role": "Member",
+      "role": "Rower",
       "grade": "1st Year",
       "faculty": "Faculty of Engineering",
       "department": "Faculty of Engineering, Mechanical Engineering",
@@ -2499,7 +2499,7 @@
     {
       "name": "Kentaro Nakamura",
       "kana": "",
-      "role": "Member",
+      "role": "Rower",
       "grade": "1st Year",
       "faculty": "Faculty of Engineering",
       "department": "Faculty of Engineering, Department of Engineering (Mechanical Engineering)",
@@ -2617,12 +2617,12 @@
       "title": "Giving Campaign 2026",
       "votes": 1507,
       "rank": "3rd Place",
-      "text": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. The support we received goes toward maintaining our boats and improving our training environment. We plan to participate again in 2027."
+      "text": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. The support we received goes toward maintaining our boats and improving our training environment. We plan to continue participating in future campaigns and deeply appreciate your ongoing support."
     },
     "eight": {
       "title": "Standalone Eight Revival Project",
       "years": 30,
-      "text": "Currently, we are borrowing an eight-oared boat from another university. We undertook a project to acquire our own eight-oared boat, aiming to revive our independent eight-oared team for the first time in nearly 30 years. (Completed this academic year)",
+      "text": "Currently, we are borrowing an eight-oared boat from another university. We undertook a project to acquire our own eight-oared boat, aiming to revive our independent eight-oared team for the first time in nearly 30 years.",
       "links": [
         {
           "label": "Project Details",

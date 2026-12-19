@@ -159,11 +159,11 @@ export default function AdminGuideModal({
                 },
                 {
                   title: "② 基本情報・SNSタブ",
-                  desc: "新主将名・部員数・新歓Instagramアカウント（例：@chibarowing_shinkan2028）を更新。",
+                  desc: "新主将名・部員数・新歓Instagramアカウント（例：@chibarowing_shinkan20XX）を更新。",
                 },
                 {
                   title: "③ 戦績タブ",
-                  desc: "インカレ・東日本新人などの結果を年度別に追加。入賞・優勝は「主な実績」ハイライトにも追記。",
+                  desc: "インカレ・東日本新人などの結果を年度別に追加。クルー名に部員のフルネームを入れると部員紹介の個人実績欄にも自動で反映されます。入賞・優勝は「主な実績」にも追記。",
                 },
                 {
                   title: "④ 新歓・FAQ／年間スケジュール",

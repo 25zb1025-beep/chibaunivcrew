@@ -78,7 +78,7 @@ const drawerSections: DrawerSection[] = [
     subLinks: [
       { href: "/results", label: "戦績 トップ", labelEn: "Results Top", isTop: true },
       { href: "/results#latest-result", label: "最新のレース結果", labelEn: "Latest Race Result" },
-      { href: "/results#results-list", label: "年度別 大会結果（2022–2026）", labelEn: "Season Results (2022–2026)" },
+      { href: "/results#results-list", label: "年度別 大会結果", labelEn: "Season Results" },
       { href: "/results#archive", label: "過去の戦績アーカイブ（〜2021）", labelEn: "Historical Archive (–2021)" },
     ],
   },

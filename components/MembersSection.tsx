@@ -2,38 +2,82 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Dumbbell,
   GraduationCap,
   Heart,
   School,
+  Star,
+  Trophy,
   UserRound,
+  Users,
   X,
 } from "lucide-react";
 import type { Member } from "@/lib/data";
+import type { MemberRaceRecord } from "@/lib/member-results";
 import { cn } from "@/lib/utils";
 import { useLang } from "./LanguageProvider";
 
 type FilterKey = "all" | "officer" | "3" | "2" | "1";
 
+const INITIAL_VISIBLE_RESULTS = 4;
+
 function matchesGrade(grade: string, yearDigit: "3" | "2" | "1"): boolean {
   return grade.trim().startsWith(yearDigit);
 }
 
-export default function MembersSection({ members }: { members: Member[] }) {
+function isManagerRole(role: string): boolean {
+  return role.includes("マネージャー") || /^manager$/i.test(role.trim());
+}
+
+function roleBadgeClass(member: Member, backdrop = false): string {
+  if (member.officer) return "bg-enji text-white";
+  if (isManagerRole(member.role)) return "bg-[#8c6b28] text-white";
+  return backdrop ? "bg-ink/75 text-white backdrop-blur-xs" : "bg-ink/80 text-white";
+}
+
+function roleLabelTextClass(member: Member): string {
+  if (member.officer) return "text-enji";
+  if (isManagerRole(member.role)) return "text-[#8c6b28] dark:text-[#e6c478]";
+  return "text-nezumi-dark";
+}
+
+export default function MembersSection({
+  members,
+  memberRaceResults = [],
+}: {
+  members: Member[];
+  memberRaceResults?: MemberRaceRecord[][];
+}) {
   const { isEn } = useLang();
   const [filter, setFilter] = useState<FilterKey>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [showAllResults, setShowAllResults] = useState(false);
+
+  const indexedMembers = useMemo(
+    () => members.map((member, originalIndex) => ({ member, originalIndex })),
+    [members],
+  );
 
   const filtered = useMemo(() => {
-    if (filter === "all") return members;
-    if (filter === "officer") return members.filter((m) => m.officer);
-    return members.filter((m) => matchesGrade(m.grade, filter));
-  }, [filter, members]);
+    if (filter === "all") return indexedMembers;
+    if (filter === "officer") return indexedMembers.filter(({ member }) => member.officer);
+    return indexedMembers.filter(({ member }) => matchesGrade(member.grade, filter));
+  }, [filter, indexedMembers]);
 
-  const activeMember = activeIndex !== null ? filtered[activeIndex] ?? null : null;
+  const activeEntry = activeIndex !== null ? filtered[activeIndex] ?? null : null;
+  const activeMember = activeEntry?.member ?? null;
+  const activeResults = activeEntry ? memberRaceResults[activeEntry.originalIndex] ?? [] : [];
+
+  /* 表示中の部員が切り替わったら実績一覧の開閉をリセット */
+  useEffect(() => {
+    setShowAllResults(false);
+  }, [activeEntry?.originalIndex]);
 
   /* キーボード操作（Esc / 左右矢印）＆背面スクロールロック */
   useEffect(() => {
@@ -86,15 +130,17 @@ export default function MembersSection({ members }: { members: Member[] }) {
           </button>
         ))}
         <span className="ml-auto hidden text-xs text-nezumi sm:inline">
-          {isEn ? "Click any member to view their full profile" : "各部員をクリックすると詳細プロフィールを表示します"}
+          {isEn
+            ? "Click any member to view their profile & race results"
+            : "各部員をクリックするとプロフィール・大会実績を表示します"}
         </span>
       </div>
 
       {/* 部員カードグリッド */}
       <div className="mt-8 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-        {filtered.map((m, idx) => (
+        {filtered.map(({ member: m, originalIndex }, idx) => (
           <button
-            key={m.name}
+            key={`${m.name}-${originalIndex}`}
             type="button"
             onClick={() => setActiveIndex(idx)}
             className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white text-left shadow-[0_2px_16px_rgba(31,41,55,0.06)] ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-enji/30 focus-visible:outline-2 focus-visible:outline-enji"
@@ -133,8 +179,8 @@ export default function MembersSection({ members }: { members: Member[] }) {
               {/* 役職バッジ */}
               <span
                 className={cn(
-                  "absolute left-3 top-3 rounded-full px-3 py-0.5 text-[11px] font-bold text-white shadow",
-                  m.officer ? "bg-enji" : "bg-ink/75 backdrop-blur-xs",
+                  "absolute left-3 top-3 rounded-full px-3 py-0.5 text-[11px] font-bold shadow",
+                  roleBadgeClass(m, true),
                 )}
               >
                 {m.role}
@@ -148,7 +194,9 @@ export default function MembersSection({ members }: { members: Member[] }) {
 
             {/* 情報欄（役職・名前・学年・所属学部） */}
             <div className="flex flex-1 flex-col p-4 md:p-5">
-              <p className="text-[11px] font-bold tracking-wider text-enji">{m.role}</p>
+              <p className={cn("text-[11px] font-bold tracking-wider", roleLabelTextClass(m))}>
+                {m.role}
+              </p>
               <p className="mt-0.5 font-serif text-base font-bold text-ink transition-colors group-hover:text-enji md:text-lg">
                 {m.name}
               </p>
@@ -187,7 +235,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
             </button>
 
             {/* 左側：見やすいフル写真表示エリア（切れずに全体が見える） */}
-            <div className="relative flex min-h-[260px] max-h-[44vh] items-center justify-center overflow-hidden bg-[#14171d] md:col-span-6 md:max-h-none md:min-h-[460px]">
+            <div className="relative flex min-h-[220px] max-h-[38vh] shrink-0 items-center justify-center overflow-hidden bg-[#14171d] md:col-span-6 md:max-h-none md:min-h-[460px]">
               {activeMember.image.src && (
                 <>
                   {/* ぼかし背景で余白も自然になじませる */}
@@ -200,7 +248,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
                   <img
                     src={activeMember.image.src}
                     alt={activeMember.image.alt}
-                    className="relative z-10 max-h-[44vh] w-auto max-w-full object-contain p-2 md:max-h-[82vh] md:p-4"
+                    className="relative z-10 max-h-[38vh] w-auto max-w-full object-contain p-2 md:max-h-[82vh] md:p-4"
                   />
                 </>
               )}
@@ -239,13 +287,13 @@ export default function MembersSection({ members }: { members: Member[] }) {
             </div>
 
             {/* 右側：詳細プロフィール */}
-            <div className="flex flex-col overflow-y-auto p-6 md:col-span-6 md:p-8">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6 md:col-span-6 md:max-h-[92vh] md:p-8">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={cn(
-                      "rounded-full px-3 py-0.5 text-xs font-bold text-white",
-                      activeMember.officer ? "bg-enji" : "bg-ink/80",
+                      "rounded-full px-3 py-0.5 text-xs font-bold",
+                      roleBadgeClass(activeMember),
                     )}
                   >
                     {activeMember.role}
@@ -318,6 +366,121 @@ export default function MembersSection({ members }: { members: Member[] }) {
                 </div>
               )}
 
+              {/* 大会実績（戦績データから自動で紐付け） */}
+              {activeResults.length > 0 && (
+                <div className="mt-5 border-t border-black/8 pt-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="inline-flex items-center gap-1.5 font-display text-[11px] font-semibold tracking-[0.22em] text-enji">
+                        <Trophy className="h-3.5 w-3.5" aria-hidden />
+                        RACE RESULTS
+                      </p>
+                      <h4 className="mt-0.5 font-serif text-base font-bold text-ink">
+                        {isEn ? "Competition Results" : "大会実績"}
+                      </h4>
+                    </div>
+                    <span className="rounded-full bg-paper px-2.5 py-0.5 font-display text-[11px] font-semibold tracking-wider text-nezumi-dark ring-1 ring-black/5">
+                      {isEn
+                        ? `${activeResults.length} ${activeResults.length === 1 ? "Race" : "Races"}`
+                        : `全${activeResults.length}レース`}
+                    </span>
+                  </div>
+
+                  <ul className="mt-3 space-y-2">
+                    {(showAllResults
+                      ? activeResults
+                      : activeResults.slice(0, INITIAL_VISIBLE_RESULTS)
+                    ).map((rec, rIdx) => (
+                      <li
+                        key={`${rec.year}-${rec.competition}-${rec.event}-${rIdx}`}
+                        className={cn(
+                          "rounded-xl border px-3.5 py-2.5 transition-colors",
+                          rec.highlight
+                            ? "border-enji/25 bg-enji-light/55 dark:border-enji/45 dark:bg-enji/15"
+                            : "border-black/8 bg-paper/65",
+                        )}
+                      >
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-nezumi-dark">
+                          <span className="rounded bg-ink px-1.5 py-0.5 font-display text-[10px] font-semibold leading-none tracking-wider text-white dark:bg-white/15">
+                            {rec.year}
+                          </span>
+                          <span className="font-bold text-ink/90">{rec.competition}</span>
+                          {rec.date && <span className="text-nezumi">({rec.date})</span>}
+                        </div>
+
+                        <div className="mt-1.5 flex items-baseline justify-between gap-3">
+                          <p className="text-xs font-medium text-ink/85">{rec.event}</p>
+                          <div className="shrink-0 text-right">
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1 text-xs font-bold",
+                                rec.highlight ? "text-enji" : "text-ink",
+                              )}
+                            >
+                              {rec.highlight && (
+                                <Star className="h-3 w-3 shrink-0 fill-current" aria-hidden />
+                              )}
+                              <span>{rec.result}</span>
+                            </span>
+                            {rec.time && (
+                              <span className="ml-1.5 font-display text-[11px] text-nezumi">
+                                {rec.time}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        {rec.isMultiCrew && rec.crew && (
+                          <p className="mt-1 flex items-center gap-1 text-[11px] leading-snug text-nezumi">
+                            <Users className="h-3 w-3 shrink-0 opacity-70" aria-hidden />
+                            <span className="truncate">{rec.crew}</span>
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {activeResults.length > INITIAL_VISIBLE_RESULTS && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllResults((v) => !v)}
+                      className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-black/10 bg-paper/70 px-3 py-2 text-xs font-bold text-ink transition hover:border-enji hover:text-enji"
+                    >
+                      <span>
+                        {showAllResults
+                          ? isEn
+                            ? "Show Fewer"
+                            : "一部のみ表示に戻す"
+                          : isEn
+                            ? `Show All ${activeResults.length} Results`
+                            : `すべての大会実績を見る（全${activeResults.length}件）`}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 transition-transform duration-200",
+                          showAllResults && "rotate-180",
+                        )}
+                        aria-hidden
+                      />
+                    </button>
+                  )}
+
+                  <div className="mt-2.5 text-right">
+                    <Link
+                      href="/results"
+                      onClick={() => setActiveIndex(null)}
+                      className="group inline-flex items-center gap-1 text-[11px] font-bold text-enji hover:underline underline-offset-4"
+                    >
+                      {isEn ? "View All Club Results" : "部の全戦績ページを見る"}
+                      <ArrowRight
+                        className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
+                    </Link>
+                  </div>
+                </div>
+              )}
+
               {/* フッター切替リンク */}
               {filtered.length > 1 && (
                 <div className="mt-auto flex items-center justify-between gap-2 pt-6 text-xs font-bold text-nezumi-dark">
@@ -331,7 +494,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
                     className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/10 px-3.5 py-1.5 transition hover:border-enji hover:text-enji"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
-                    {filtered[(activeIndex - 1 + filtered.length) % filtered.length].name}
+                    {filtered[(activeIndex - 1 + filtered.length) % filtered.length].member.name}
                   </button>
                   <button
                     type="button"
@@ -340,7 +503,7 @@ export default function MembersSection({ members }: { members: Member[] }) {
                     }
                     className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/10 px-3.5 py-1.5 transition hover:border-enji hover:text-enji"
                   >
-                    {filtered[(activeIndex + 1) % filtered.length].name}
+                    {filtered[(activeIndex + 1) % filtered.length].member.name}
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden />
                   </button>
                 </div>

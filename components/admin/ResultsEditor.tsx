@@ -27,7 +27,7 @@ export default function ResultsEditor({
     if (!input) return;
     const year = Number(input.trim());
     if (!Number.isInteger(year) || year < 1924 || year > 2100) {
-      window.alert("正しい西暦を入力してください（例：2027）");
+      window.alert(`正しい西暦を入力してください（例：${new Date().getFullYear()}）`);
       return;
     }
     const next = [{ year, competitions: [] }, ...seasonResults].sort((a, b) => b.year - a.year);
@@ -229,12 +229,17 @@ export default function ResultsEditor({
 
                   {/* 種目結果 */}
                   <div className="space-y-2.5 rounded-2xl bg-paper p-3.5">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold text-ink">種目・クルー結果</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-bold text-ink">種目・クルー結果</p>
+                        <p className="mt-0.5 text-[11px] text-nezumi">
+                          ※「クルー名」に部員のフルネーム（例：渡部泰世／後藤啓佑）を入力すると、部員紹介の個人プロフィールに実績が自動で紐付きます。
+                        </p>
+                      </div>
                       <button
                         type="button"
                         onClick={() => addEntry(cIdx)}
-                        className="cursor-pointer rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-enji ring-1 ring-enji/30 hover:bg-enji hover:text-white"
+                        className="shrink-0 cursor-pointer rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-enji ring-1 ring-enji/30 hover:bg-enji hover:text-white"
                       >
                         ＋ 種目を追加
                       </button>

@@ -199,10 +199,15 @@ export default function ResultsTabs({
 
   const earliestYear = archiveSeasons.length > 0 ? Math.min(...archiveSeasons.map((s) => s.year)) : null;
   const latestArchiveYear = archiveSeasons.length > 0 ? Math.max(...archiveSeasons.map((s) => s.year)) : null;
+  const minRecentYear = seasons.length > 0 ? Math.min(...seasons.map((s) => s.year)) : null;
+  const maxRecentYear = seasons.length > 0 ? Math.max(...seasons.map((s) => s.year)) : null;
+  const recentRangeJa = minRecentYear && maxRecentYear ? `（${minRecentYear}〜${maxRecentYear}）` : "";
+  const recentRangeJaWithNen = minRecentYear && maxRecentYear ? `（${minRecentYear}〜${maxRecentYear}年）` : "";
+  const recentRangeEn = minRecentYear && maxRecentYear ? ` (${minRecentYear}–${maxRecentYear})` : "";
 
   return (
     <div>
-      {/* ===== デフォルト年度タブ（2026〜2022）＋ 端の過去アーカイブ切替ボタン ===== */}
+      {/* ===== デフォルト年度タブ＋ 端の過去アーカイブ切替ボタン ===== */}
       <div
         role="tablist"
         aria-label={isEn ? "Season" : "年度"}
@@ -291,7 +296,7 @@ export default function ResultsTabs({
                 className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start border-b-2 border-black/20 bg-white/75 px-3.5 py-2 text-xs font-bold text-ink shadow-[0_6px_14px_-10px_rgba(31,41,55,0.45)] transition hover:-translate-y-0.5 hover:border-enji hover:text-enji hover:shadow-[0_8px_18px_-10px_rgba(122,35,50,0.45)] sm:self-auto dark:border-white/25 dark:bg-[#222632] dark:text-[#f2ede5]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                {isEn ? "Back to Recent Seasons (2022–2026)" : "最新の戦績（2022〜2026）へ戻る"}
+                {isEn ? `Back to Recent Seasons${recentRangeEn}` : `最新の戦績${recentRangeJa}へ戻る`}
               </button>
             </div>
 
@@ -441,7 +446,7 @@ export default function ResultsTabs({
               onClick={() => setArchiveOpen(false)}
               className="cursor-pointer text-xs font-bold text-enji underline-offset-4 hover:underline"
             >
-              {isEn ? "Back to Recent Seasons (2022–2026)" : "最新年度（2022〜2026年）へ戻る"}
+              {isEn ? `Back to Recent Seasons${recentRangeEn}` : `最新年度${recentRangeJaWithNen}へ戻る`}
             </button>
           </div>
         )}

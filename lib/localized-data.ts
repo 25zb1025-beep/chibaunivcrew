@@ -17,6 +17,7 @@ import {
   type SeasonResults,
   type SiteData,
 } from "@/lib/data";
+import { getMemberRaceResults, type MemberRaceRecord } from "@/lib/member-results";
 
 const siteDataJa = rawSiteDataJa as unknown as SiteData;
 const siteDataEn = rawSiteDataEn as unknown as SiteData;
@@ -64,6 +65,7 @@ const rowingReplacements: [RegExp, string][] = [
   [/主務/g, "General Manager"],
   [/会計/g, "Treasurer"],
   [/マネージャー/g, "Manager"],
+  [/漕手/g, "Rower"],
   [/部員/g, "Member"],
   [/1年/g, "1st Year"],
   [/2年/g, "2nd Year"],
@@ -225,4 +227,22 @@ export function useLocalizedNewsById(id: string): NewsArticle | undefined {
 export function useLocalizedSortedHistory(): HistoryItem[] {
   const { history } = useLocalizedSiteData();
   return useMemo(() => [...history].sort((a, b) => a.year - b.year), [history]);
+}
+
+/** 各部員（members配列のインデックス順）に紐付く大会実績を自動抽出（日本語・英語両対応） */
+export function useLocalizedMemberRaceResults(): MemberRaceRecord[][] {
+  const localized = useLocalizedSiteData();
+  return useMemo(
+    () =>
+      localized.members.map((member, idx) =>
+        getMemberRaceResults(
+          idx,
+          member,
+          siteDataJa.members,
+          siteDataJa.seasonResults,
+          localized.seasonResults,
+        ),
+      ),
+    [localized],
+  );
 }

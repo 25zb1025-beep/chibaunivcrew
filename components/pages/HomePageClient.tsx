@@ -21,7 +21,6 @@ export default function HomePageClient() {
   const { site, highlights, support } = useLocalizedSiteData();
   const latest = useLocalizedSortedNews().slice(0, 4);
   const heroPool = useLocalizedHeroPool();
-  const years = new Date().getFullYear() - site.founded;
 
   return (
     <>
@@ -64,7 +63,7 @@ export default function HomePageClient() {
         <Container className="pointer-events-none relative z-20 w-full portrait:pb-9 portrait:pt-[248px] portrait:sm:pb-14 portrait:sm:pt-[340px] landscape:pb-16 landscape:pt-24 lg:landscape:pb-[88px] lg:landscape:pt-28 [@media(orientation:landscape)_and_(max-height:520px)]:pb-10 [@media(orientation:landscape)_and_(max-height:520px)]:pt-20">
           <div className="max-w-2xl">
             <p className="font-display tracking-[0.32em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] portrait:text-[9.5px] portrait:sm:text-xs landscape:text-xs md:text-sm">
-              {years} YEARS OF ROWING
+              OVER A CENTURY OF ROWING
             </p>
             <h1
               className={cn(
@@ -165,7 +164,7 @@ export default function HomePageClient() {
               className="rounded-3xl"
             />
             <div className="absolute -bottom-6 -right-2 hidden rounded-2xl bg-enji p-6 text-white shadow-2xl md:block lg:-right-8">
-              <p className="font-display text-5xl font-semibold leading-none">{years}</p>
+              <p className="font-display text-5xl font-semibold leading-none">100+</p>
               <p className="mt-1 text-xs tracking-widest text-white/80">YEARS SINCE 1924</p>
             </div>
           </Reveal>
@@ -282,7 +281,7 @@ export default function HomePageClient() {
                 <div className="flex flex-1 flex-col p-8 md:p-10">
                   <p className="flex items-center gap-2 font-display text-sm tracking-[0.25em] text-enji">
                     <Ship className="h-4 w-4" aria-hidden />
-                    PROJECT 2026
+                    EIGHT REVIVAL PROJECT
                   </p>
                   <h3 className="mt-2 font-serif text-2xl font-bold">
                     {isEn ? (

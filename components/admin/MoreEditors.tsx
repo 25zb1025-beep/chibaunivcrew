@@ -339,7 +339,7 @@ export function HistoryEditor({
                 <TextInput
                   type="number"
                   value={current.year}
-                  onChange={(v) => updateCurrent({ year: Number(v) || 2026 })}
+                  onChange={(v) => updateCurrent({ year: Number(v) || new Date().getFullYear() })}
                 />
               </Field>
               <Field label="表示年（任意）" hint="例：1969–70">

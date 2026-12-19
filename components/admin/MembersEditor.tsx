@@ -23,6 +23,26 @@ const FACULTIES = [
 
 const GRADES = ["1年", "2年", "3年", "4年", "院1年", "院2年"];
 
+const ROLE_PRESETS: { label: string; officer: boolean }[] = [
+  { label: "漕手", officer: false },
+  { label: "マネージャー", officer: false },
+  { label: "主将", officer: true },
+  { label: "副将", officer: true },
+  { label: "副代表", officer: true },
+  { label: "主務", officer: true },
+  { label: "会計", officer: true },
+];
+
+function isManagerRole(role: string): boolean {
+  return role.includes("マネージャー") || /^manager$/i.test(role.trim());
+}
+
+function memberBadgeClass(member: Member): string {
+  if (member.officer) return "bg-enji";
+  if (isManagerRole(member.role)) return "bg-[#8c6b28]";
+  return "bg-ink/75";
+}
+
 function parsePosition(pos?: string): [number, number] {
   if (!pos) return [50, 35];
   const m = pos.match(/(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%/);
@@ -57,7 +77,7 @@ export default function MembersEditor({
     const fresh: Member = {
       name: "新入部員",
       kana: "",
-      role: "部員",
+      role: "漕手",
       officer: false,
       grade: "1年",
       faculty: "工学部",
@@ -186,7 +206,7 @@ export default function MembersEditor({
                   <span
                     className={cn(
                       "absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold text-white",
-                      m.officer ? "bg-enji" : "bg-ink/75",
+                      memberBadgeClass(m),
                     )}
                   >
                     {m.role}
@@ -264,7 +284,7 @@ export default function MembersEditor({
                     <span
                       className={cn(
                         "absolute left-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white",
-                        current.officer ? "bg-enji" : "bg-ink/75",
+                        memberBadgeClass(current),
                       )}
                     >
                       {current.role}
@@ -368,8 +388,25 @@ export default function MembersEditor({
                   <TextInput
                     value={current.role}
                     onChange={(role) => updateCurrent({ role })}
-                    placeholder="主将 / 副代表 / 主務 / 会計 / 部員"
+                    placeholder="主将 / 副代表 / 主務 / 会計 / 漕手 / マネージャー"
                   />
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {ROLE_PRESETS.map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => updateCurrent({ role: preset.label, officer: preset.officer })}
+                        className={cn(
+                          "cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-bold transition",
+                          current.role === preset.label
+                            ? "bg-enji text-white"
+                            : "bg-paper text-nezumi-dark ring-1 ring-black/8 hover:text-enji",
+                        )}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
                 </Field>
                 <Field label="学年" required>
                   <SelectInput

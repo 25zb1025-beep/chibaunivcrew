@@ -9,12 +9,13 @@ import ScheduleGallery from "@/components/ScheduleGallery";
 import SmartImage from "@/components/SmartImage";
 import { RecruitCta } from "@/components/Blocks";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
-import { useLocalizedSiteData } from "@/lib/localized-data";
+import { useLocalizedMemberRaceResults, useLocalizedSiteData } from "@/lib/localized-data";
 import { external } from "@/lib/utils";
 
 export default function AboutPageClient() {
   const { isEn } = useLang();
   const { clubProfile, members, schedule, site } = useLocalizedSiteData();
+  const memberRaceResults = useLocalizedMemberRaceResults();
 
   const info = [
     {
@@ -144,12 +145,12 @@ export default function AboutPageClient() {
               ja={isEn ? "Members" : "部員紹介"}
               lead={
                 isEn
-                  ? `${clubProfile.members} teammates from diverse faculties and academic years. Click any portrait to view their full profile.`
-                  : `部員${clubProfile.members}名、学部も学年もさまざまな仲間が集まっています。写真をクリックするとプロフィール詳細をご覧いただけます。`
+                  ? `${clubProfile.members} teammates from diverse faculties and academic years. Click any portrait to view their profile and race results.`
+                  : `部員${clubProfile.members}名、学部も学年もさまざまな仲間が集まっています。写真をクリックするとプロフィール詳細や大会実績をご覧いただけます。`
               }
             />
           </Reveal>
-          <MembersSection members={members} />
+          <MembersSection members={members} memberRaceResults={memberRaceResults} />
           <div className="mt-12 flex justify-center">
             <ButtonLink href="/history" variant="secondary">
               {isEn ? "Explore Our History" : "部の歴史を見る"}

@@ -131,7 +131,7 @@ export default function Footer() {
       </div>
       <div className="relative border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-6 text-center md:px-8">
-          <p className="font-display text-xs tracking-widest text-white/40">
+          <p suppressHydrationWarning className="font-display text-xs tracking-widest text-white/40">
             © {new Date().getFullYear()} CHIBA UNIVERSITY ROWING CLUB — SINCE {site.founded}
           </p>
           <p className="mt-1.5 text-[11px] tracking-wider text-white/35">
