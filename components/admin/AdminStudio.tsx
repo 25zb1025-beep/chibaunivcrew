@@ -13,6 +13,7 @@ import {
   EyeOff,
   FileText,
   HelpCircle,
+  LayoutGrid,
   Lock,
   LogOut,
   RefreshCw,
@@ -22,16 +23,25 @@ import {
   Upload,
   Users,
 } from "lucide-react";
-import type { SiteData } from "@/lib/data";
+import { resolveCaptainName, type SiteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import AdminGuideModal from "./AdminGuideModal";
+import LayoutEditor from "./LayoutEditor";
 import MembersEditor from "./MembersEditor";
 import { HistoryEditor, RecruitEditor, ScheduleEditor, SettingsEditor } from "./MoreEditors";
 import NewsEditor from "./NewsEditor";
 import ResultsEditor from "./ResultsEditor";
 import type { StagedUpload } from "./imageUpload";
 
-type TabId = "news" | "members" | "results" | "schedule" | "history" | "recruit" | "settings";
+type TabId =
+  | "news"
+  | "members"
+  | "results"
+  | "schedule"
+  | "history"
+  | "recruit"
+  | "settings"
+  | "layout";
 
 type StoreInfo = {
   mode: "github" | "local" | "unconfigured";
@@ -49,7 +59,8 @@ const tabs: { id: TabId; label: string; Icon: typeof FileText; desc: string }[] 
   { id: "schedule", label: "年間スケジュール", Icon: CalendarDays, desc: "13イベントの説明と写真ギャラリー・表紙設定" },
   { id: "history", label: "部の歴史", Icon: BookOpen, desc: "1924年からの年表とアーカイブ写真の追加・編集" },
   { id: "recruit", label: "新歓・FAQ", Icon: Sparkles, desc: "入部ページの写真3枚・魅力・見学の流れ・よくある質問" },
-  { id: "settings", label: "基本情報・SNS", Icon: Settings, desc: "主将名・部員数・新歓Instagram・トップ背景・ご支援情報" },
+  { id: "settings", label: "基本情報・SNS", Icon: Settings, desc: "部員数・新歓Instagram・トップ背景・千葉大学基金などのご支援情報（主将は部員紹介から自動連動）" },
+  { id: "layout", label: "サイト構成・配置", Icon: LayoutGrid, desc: "ページ全体のセクション順番・写真差し替え・左右配置・ロゴ透かし・横流れスライドを編集" },
 ];
 
 export default function AdminStudio() {
@@ -93,7 +104,14 @@ export default function AdminStudio() {
       if (!res.ok || !json.data) {
         throw new Error(json.error ?? "データの読み込みに失敗しました。");
       }
-      setData(json.data);
+      const syncedData: SiteData = {
+        ...json.data,
+        clubProfile: {
+          ...json.data.clubProfile,
+          captain: resolveCaptainName(json.data.members, json.data.clubProfile.captain),
+        },
+      };
+      setData(syncedData);
       if (json.store) setStore(json.store);
       setDirty(false);
       setStagedImages([]);
@@ -350,7 +368,7 @@ export default function AdminStudio() {
     <div className="min-h-screen bg-[#f5f6f8] pb-20">
       {/* 上部固定ヘッダー */}
       <header className="sticky top-0 z-40 border-b border-black/8 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
           <div className="flex items-center gap-3">
             <Image src="/images/logo.png" alt="部章" width={36} height={36} className="h-9 w-9" />
             <div>
@@ -433,7 +451,7 @@ export default function AdminStudio() {
 
         {/* タブバー */}
         <div className="border-t border-black/5 bg-white">
-          <div className="mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-2 [scrollbar-width:none] md:px-8">
+          <div className="mx-auto flex max-w-[1440px] items-center gap-1.5 overflow-x-auto px-4 py-2 [scrollbar-width:none] md:px-8">
             {tabs.map(({ id, label, Icon }) => {
               const active = id === activeTab;
               return (
@@ -457,7 +475,7 @@ export default function AdminStudio() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pt-6 md:px-8">
+      <main className="mx-auto max-w-[1440px] px-4 pt-6 md:px-8">
         {/* 公開設定未完了アラート */}
         {store && !store.canPublish && (
           <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
@@ -526,8 +544,18 @@ export default function AdminStudio() {
             {activeTab === "members" && (
               <MembersEditor
                 members={data.members}
+                seasonResults={data.seasonResults}
                 profileMemberCount={data.clubProfile.members}
-                onChange={(members) => updateData((d) => ({ ...d, members }))}
+                onChange={(members) =>
+                  updateData((d) => ({
+                    ...d,
+                    members,
+                    clubProfile: {
+                      ...d.clubProfile,
+                      captain: resolveCaptainName(members, d.clubProfile.captain),
+                    },
+                  }))
+                }
                 onSyncMemberCount={(count) =>
                   updateData((d) => ({ ...d, clubProfile: { ...d.clubProfile, members: count } }))
                 }
@@ -584,9 +612,21 @@ export default function AdminStudio() {
                 site={data.site}
                 clubProfile={data.clubProfile}
                 support={data.support}
+                members={data.members}
+                onJumpToMembers={() => setActiveTab("members")}
                 onChangeSite={(site) => updateData((d) => ({ ...d, site }))}
                 onChangeClubProfile={(clubProfile) => updateData((d) => ({ ...d, clubProfile }))}
                 onChangeSupport={(support) => updateData((d) => ({ ...d, support }))}
+                stagedPreviews={stagedPreviews}
+                onStageImage={stageImage}
+              />
+            )}
+
+            {activeTab === "layout" && (
+              <LayoutEditor
+                layout={data.layout}
+                site={data.site}
+                onChange={(layout) => updateData((d) => ({ ...d, layout }))}
                 stagedPreviews={stagedPreviews}
                 onStageImage={stageImage}
               />

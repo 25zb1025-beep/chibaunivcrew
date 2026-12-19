@@ -138,9 +138,12 @@ export default function Header() {
   const [expandedHref, setExpandedHref] = useState<string | null>(null);
   /** PC・タブレット横向きトップバーの透明ドロップダウンで開いている項目 */
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  /** PC版スクロール中：左上の丸いロゴアイコンにホバーした際に右横へ飛び出すナビバー */
+  const [scrolledNavOpen, setScrolledNavOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const scrolledNavTimerRef = useRef<number | null>(null);
   const lastPointerTypeRef = useRef<string>("mouse");
 
   useEffect(() => {
@@ -154,23 +157,37 @@ export default function Header() {
   useEffect(() => {
     setOpen(false);
     setOpenDropdown(null);
+    setScrolledNavOpen(false);
   }, [pathname]);
 
-  // スクロールやフルスクリーンメニュー開閉時にトップバードロップダウンを閉じる
+  // スクロール状態変化やフルスクリーンメニュー開閉時にドロップダウン・ホバーバーを整理
   useEffect(() => {
-    if (scrolled || open) setOpenDropdown(null);
-  }, [scrolled, open]);
+    if (open) {
+      setOpenDropdown(null);
+      setScrolledNavOpen(false);
+      return;
+    }
+    if (!scrolled) {
+      setScrolledNavOpen(false);
+    } else if (!scrolledNavOpen) {
+      setOpenDropdown(null);
+    }
+  }, [scrolled, open, scrolledNavOpen]);
 
-  // 外側タップ／Escape キーでトップバードロップダウンを閉じる
+  // 外側タップ／Escape キーでトップバードロップダウン・ホバーバーを閉じる
   useEffect(() => {
-    if (!openDropdown) return;
+    if (!openDropdown && !scrolledNavOpen) return;
     const onOutside = (e: Event) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
+        setScrolledNavOpen(false);
       }
     };
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") setOpenDropdown(null);
+      if (e.key === "Escape") {
+        setOpenDropdown(null);
+        setScrolledNavOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onOutside);
     window.addEventListener("keydown", onKey);
@@ -178,7 +195,7 @@ export default function Header() {
       document.removeEventListener("pointerdown", onOutside);
       window.removeEventListener("keydown", onKey);
     };
-  }, [openDropdown]);
+  }, [openDropdown, scrolledNavOpen]);
 
   // メニューを開いたとき、現在いるページのセクション一覧を自動展開する
   useEffect(() => {
@@ -199,6 +216,7 @@ export default function Header() {
   useEffect(() => {
     return () => {
       if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+      if (scrolledNavTimerRef.current !== null) window.clearTimeout(scrolledNavTimerRef.current);
     };
   }, []);
 
@@ -216,8 +234,37 @@ export default function Header() {
     }, 180);
   };
 
-  const handleBarEnter = (href: string) => {
-    if (scrolled || open) return;
+  const cancelScrolledNavClose = () => {
+    if (scrolledNavTimerRef.current !== null) {
+      window.clearTimeout(scrolledNavTimerRef.current);
+      scrolledNavTimerRef.current = null;
+    }
+  };
+
+  const handleScrolledNavEnter = () => {
+    if (!scrolled || open) return;
+    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+    cancelScrolledNavClose();
+    setScrolledNavOpen(true);
+  };
+
+  const handleScrolledNavLeave = () => {
+    cancelScrolledNavClose();
+    scrolledNavTimerRef.current = window.setTimeout(() => {
+      setScrolledNavOpen(false);
+      setOpenDropdown(null);
+    }, 240);
+  };
+
+  const handleBarEnter = (href: string, fromScrolledBar = false) => {
+    if (open) return;
+    if (fromScrolledBar) {
+      if (!scrolled) return;
+      cancelScrolledNavClose();
+      setScrolledNavOpen(true);
+    } else if (scrolled) {
+      return;
+    }
     cancelDropdownClose();
     setOpenDropdown(href);
   };
@@ -240,6 +287,7 @@ export default function Header() {
   const handleJumpLinkClick = (href: string) => {
     setOpen(false);
     setOpenDropdown(null);
+    setScrolledNavOpen(false);
     document.body.style.overflow = "";
     const [targetPath, hash] = href.split("#");
     const normalizedPath = targetPath || "/";
@@ -272,15 +320,22 @@ export default function Header() {
     emphasis: Boolean(s.emphasis),
   }));
 
-  /** PC・タブレット横向き用：背景完全透明で写真に直接乗るドロップダウン（ぼかしなし） */
-  const renderBarDropdown = (href: string, alignRight: boolean) => {
+  /** PC・タブレット横向き用ドロップダウン（トップ時は完全透明、スクロール中ホバーバー時は読みやすいすりガラスカード） */
+  const renderBarDropdown = (
+    href: string,
+    alignRight: boolean,
+    mode: "hero" | "scrolled" = "hero",
+  ) => {
     const section = sectionByHref[href];
     if (!section) return null;
-    const isDropOpen = openDropdown === href && !scrolled && !open;
+    const isDropOpen =
+      mode === "scrolled"
+        ? openDropdown === href && scrolled && scrolledNavOpen && !open
+        : openDropdown === href && !scrolled && !open;
 
     return (
       <div
-        onMouseEnter={() => handleBarEnter(href)}
+        onMouseEnter={() => handleBarEnter(href, mode === "scrolled")}
         onMouseLeave={scheduleDropdownClose}
         className={cn(
           "absolute top-full z-50 pt-2.5 transition-all duration-200 ease-out",
@@ -290,13 +345,30 @@ export default function Header() {
             : "pointer-events-none -translate-y-1.5 opacity-0",
         )}
       >
-        <div className="min-w-[204px] bg-transparent px-3.5 py-2">
+        <div
+          className={cn(
+            "min-w-[210px]",
+            mode === "scrolled"
+              ? "rounded-2xl bg-white/95 px-4 py-2.5 shadow-[0_14px_34px_-10px_rgba(20,33,61,0.28)] ring-1 ring-black/10 backdrop-blur-md [text-shadow:none] dark:bg-[#1a1d26]/95 dark:ring-white/15"
+              : "bg-transparent px-3.5 py-2",
+          )}
+        >
           {/* 上端の極薄アクセントライン */}
           <div
-            className="mb-1 h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#e8637a]/85 to-transparent"
+            className={cn(
+              "mb-1 h-[1.5px] w-full bg-gradient-to-r from-transparent to-transparent",
+              mode === "scrolled" ? "via-enji/70" : "via-[#e8637a]/85",
+            )}
             aria-hidden
           />
-          <ul className="divide-y divide-white/25">
+          <ul
+            className={cn(
+              "divide-y",
+              mode === "scrolled"
+                ? "divide-black/8 dark:divide-white/10"
+                : "divide-white/25",
+            )}
+          >
             {section.subLinks.map((sub) => (
               <li key={sub.href}>
                 <Link
@@ -304,8 +376,15 @@ export default function Header() {
                   tabIndex={isDropOpen ? undefined : -1}
                   onClick={() => handleJumpLinkClick(sub.href)}
                   className={cn(
-                    "group flex items-center justify-between gap-4 whitespace-nowrap py-2 text-[13px] font-bold tracking-wide text-white transition-all [text-shadow:0_1px_10px_rgba(0,0,0,0.92),0_0_4px_rgba(0,0,0,0.75)] hover:translate-x-0.5 hover:text-[#ffe6a8]",
-                    sub.isTop && "text-[#ffe6a8]",
+                    "group flex items-center justify-between gap-4 whitespace-nowrap py-2 text-[13px] font-bold tracking-wide transition-all hover:translate-x-0.5",
+                    mode === "scrolled"
+                      ? sub.isTop
+                        ? "text-enji hover:text-enji-dark dark:text-[#f092a3]"
+                        : "text-[#14213d] hover:text-enji dark:text-[#f2ede5] dark:hover:text-[#f092a3]"
+                      : cn(
+                          "text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.92),0_0_4px_rgba(0,0,0,0.75)] hover:text-[#ffe6a8]",
+                          sub.isTop && "text-[#ffe6a8]",
+                        ),
                   )}
                 >
                   <span>{isEn ? sub.labelEn : sub.label}</span>
@@ -323,7 +402,7 @@ export default function Header() {
   };
 
   /** コンパクトな言語切り替え（JP / EN） */
-  const renderLangToggle = (tone: "hero" | "menu", tabIndex?: number) => (
+  const renderLangToggle = (tone: "hero" | "menu" | "scrolled", tabIndex?: number) => (
     <div
       role="group"
       aria-label={isEn ? "Language switcher" : "言語切り替え"}
@@ -331,11 +410,16 @@ export default function Header() {
         "inline-flex shrink-0 items-center font-display text-[11px] font-semibold tracking-[0.14em]",
         tone === "hero"
           ? "ml-2 gap-0.5 border-l border-white/30 pl-2.5 text-white/75"
-          : "gap-1 border-b border-black/15 pb-0.5 text-nezumi dark:border-white/15",
+          : tone === "scrolled"
+            ? "ml-1.5 gap-0.5 border-l border-black/15 pl-2 text-[#14213d]/65 dark:border-white/20 dark:text-white/65"
+            : "gap-1 border-b border-black/15 pb-0.5 text-nezumi dark:border-white/15",
       )}
     >
       <Globe
-        className={cn("mr-0.5 h-3 w-3 shrink-0", tone === "hero" ? "text-white/80" : "text-enji")}
+        className={cn(
+          "mr-0.5 h-3 w-3 shrink-0",
+          tone === "hero" ? "text-white/80" : "text-enji",
+        )}
         aria-hidden
       />
       <button
@@ -394,63 +478,132 @@ export default function Header() {
         )}
       >
         <div className="relative mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:h-[88px] md:px-8">
-          <Link
-            href="/"
-            className={cn(
-              "group flex shrink-0 items-center gap-2 transition-all duration-300 sm:gap-3",
-              scrolled && !open
-                ? "rounded-full bg-white/75 py-1 pl-1.5 pr-3.5 shadow-xs ring-1 ring-black/5 backdrop-blur-sm sm:py-1.5 sm:pl-2 sm:pr-5 dark:bg-[#1a1d26]/75 dark:ring-white/15"
-                : "",
-            )}
-            aria-label={isEn ? "Chiba University Rowing Club Home" : `${site.name} ホーム`}
+          {/* 左側：ロゴ（PC版スクロール中はホバーで右横へ全ナビゲーションバナー＋サブメニューが飛び出す） */}
+          <div
+            className="relative flex items-center"
+            onMouseEnter={handleScrolledNavEnter}
+            onMouseLeave={handleScrolledNavLeave}
           >
-            <Image
-              src="/images/logo.png"
-              alt=""
-              width={56}
-              height={56}
+            <Link
+              href="/"
               className={cn(
-                "drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300",
+                "group relative z-20 flex shrink-0 items-center gap-2 transition-all duration-300 sm:gap-3",
                 scrolled && !open
-                  ? "h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
-                  : "h-11 w-11 md:h-12 md:w-12 lg:h-[54px] lg:w-[54px]",
+                  ? cn(
+                      "rounded-full bg-white/80 py-1 pl-1.5 pr-3.5 shadow-xs ring-1 ring-black/5 backdrop-blur-sm sm:py-1.5 sm:pl-2 sm:pr-5 dark:bg-[#1a1d26]/82 dark:ring-white/15",
+                      scrolledNavOpen && "lg:bg-white/95 lg:shadow-md lg:ring-enji/25 dark:lg:bg-[#1a1d26]/95",
+                    )
+                  : "",
               )}
-              priority
-            />
-            <span className="flex flex-col leading-none">
-              <span className="sr-only">
-                {isEn ? "Chiba University Rowing Club" : "千葉大学体育会漕艇部"}
-              </span>
-              {/* 実筆「千葉大学漕艇部」は英語モードでもそのまま保持 */}
+              aria-label={isEn ? "Chiba University Rowing Club Home" : `${site.name} ホーム`}
+            >
               <Image
-                src="/images/calligraphy-title.png"
-                alt="千葉大学漕艇部"
-                width={955}
-                height={156}
-                priority
+                src="/images/logo.png"
+                alt=""
+                width={56}
+                height={56}
                 className={cn(
-                  "w-auto transition-all duration-300",
+                  "drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300",
                   scrolled && !open
-                    ? "h-[23px] sm:h-[26px] lg:h-[30px]"
-                    : "h-[27px] min-[390px]:h-[30px] md:h-[34px] lg:h-[38px]",
-                  solid
-                    ? "dark:brightness-0 dark:invert"
-                    : "brightness-0 invert drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]",
+                    ? "h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
+                    : "h-11 w-11 md:h-12 md:w-12 lg:h-[54px] lg:w-[54px]",
                 )}
+                priority
               />
-              <span
+              <span className="flex flex-col leading-none">
+                <span className="sr-only">
+                  {isEn ? "Chiba University Rowing Club" : "千葉大学体育会漕艇部"}
+                </span>
+                {/* 実筆「千葉大学漕艇部」は英語モードでもそのまま保持 */}
+                <Image
+                  src="/images/calligraphy-title.png"
+                  alt="千葉大学漕艇部"
+                  width={955}
+                  height={156}
+                  priority
+                  className={cn(
+                    "w-auto transition-all duration-300",
+                    scrolled && !open
+                      ? "h-[23px] sm:h-[26px] lg:h-[30px]"
+                      : "h-[27px] min-[390px]:h-[30px] md:h-[34px] lg:h-[38px]",
+                    solid
+                      ? "dark:brightness-0 dark:invert"
+                      : "brightness-0 invert drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "mt-0.5 whitespace-nowrap font-display transition-all duration-300",
+                    scrolled && !open
+                      ? "text-[9px] tracking-[0.18em] sm:text-[10px] lg:text-[11px]"
+                      : "text-[10px] tracking-[0.2em] min-[390px]:text-[11px] sm:tracking-[0.22em] lg:text-xs lg:tracking-[0.24em]",
+                    solid ? "text-[#14213d]/80 dark:text-white/85" : "text-white/90",
+                  )}
+                >
+                  CHIBA UNIV. ROWING CLUB
+                </span>
+              </span>
+            </Link>
+
+            {/* PC版限定：スクロール中に丸ロゴへホバーすると右横へ飛び出す全メニューバー */}
+            {scrolled && !open && (
+              <nav
+                aria-label={isEn ? "Quick Navigation" : "クイックナビゲーション"}
+                aria-hidden={!scrolledNavOpen}
                 className={cn(
-                  "mt-0.5 whitespace-nowrap font-display transition-all duration-300",
-                  scrolled && !open
-                    ? "text-[9px] tracking-[0.18em] sm:text-[10px] lg:text-[11px]"
-                    : "text-[10px] tracking-[0.2em] min-[390px]:text-[11px] sm:tracking-[0.22em] lg:text-xs lg:tracking-[0.24em]",
-                  solid ? "text-[#14213d]/80 dark:text-white/85" : "text-white/90",
+                  "absolute left-full top-1/2 z-30 hidden -translate-y-1/2 items-center pl-2.5 transition-all duration-300 ease-out [text-shadow:none] lg:flex",
+                  scrolledNavOpen
+                    ? "pointer-events-auto translate-x-0 scale-100 opacity-100"
+                    : "pointer-events-none -translate-x-4 scale-95 opacity-0",
                 )}
               >
-                CHIBA UNIV. ROWING CLUB
-              </span>
-            </span>
-          </Link>
+                <div className="flex items-center rounded-full bg-white/94 px-3 py-1.5 shadow-[0_10px_30px_-8px_rgba(20,33,61,0.24)] ring-1 ring-black/10 backdrop-blur-md dark:bg-[#1a1d26]/95 dark:ring-white/15 xl:px-4">
+                  {desktopBarItems.map((item, idx) => {
+                    const active = isActive(item.href);
+                    const isDropOpen = openDropdown === item.href;
+                    const alignRight = idx >= desktopBarItems.length - 2;
+                    return (
+                      <div
+                        key={`scrolled-${item.href}`}
+                        className="relative flex items-center"
+                        onMouseEnter={() => handleBarEnter(item.href, true)}
+                        onMouseLeave={scheduleDropdownClose}
+                      >
+                        {idx > 0 && (
+                          <span
+                            className="h-4 w-[1.5px] shrink-0 rounded-full bg-enji/45 dark:bg-white/20"
+                            aria-hidden
+                          />
+                        )}
+                        <Link
+                          href={item.href}
+                          tabIndex={scrolledNavOpen ? undefined : -1}
+                          aria-current={active ? "page" : undefined}
+                          aria-expanded={isDropOpen}
+                          onClick={() => handleJumpLinkClick(item.href)}
+                          className={cn(
+                            "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-bold tracking-wide transition-colors xl:px-3.5 xl:text-[14px]",
+                            item.emphasis
+                              ? active || isDropOpen
+                                ? "bg-enji text-white"
+                                : "text-enji hover:bg-enji/10 dark:text-[#f092a3]"
+                              : active || isDropOpen
+                                ? "bg-enji/10 text-enji dark:bg-white/12 dark:text-[#f092a3]"
+                                : "text-[#14213d] hover:bg-[#14213d]/[0.06] hover:text-enji dark:text-[#f2ede5] dark:hover:bg-white/10 dark:hover:text-[#f092a3]",
+                          )}
+                        >
+                          {item.label}
+                          {item.emphasis && <ArrowRight className="h-3 w-3" aria-hidden />}
+                        </Link>
+                        {renderBarDropdown(item.href, alignRight, "scrolled")}
+                      </div>
+                    );
+                  })}
+                  {renderLangToggle("scrolled", scrolledNavOpen ? undefined : -1)}
+                </div>
+              </nav>
+            )}
+          </div>
 
           {/* 右側エリア：PCナビ／タブレット横5項目バー（ホバー・タップで完全透明ドロップダウン＋スクロールで引っ込む）＋三本線メニュー */}
           <div className="relative flex items-center gap-1.5 sm:gap-2">
@@ -585,7 +738,7 @@ export default function Header() {
                   : solid
                     ? "bg-white/75 text-[#14213d] shadow-xs ring-1 ring-black/5 backdrop-blur-sm hover:bg-white dark:bg-white/15 dark:text-white dark:ring-white/15 dark:hover:bg-white/25"
                     : "text-white hover:bg-white/15",
-                scrolled || open
+                (scrolled && !scrolledNavOpen) || open
                   ? "lg:pointer-events-auto lg:scale-100 lg:opacity-100"
                   : "lg:pointer-events-none lg:scale-90 lg:opacity-0",
               )}

@@ -8,12 +8,14 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { MailBox } from "@/components/Blocks";
 import { Container, SectionHeading } from "@/components/ui";
+import { resolveLayoutConfig } from "@/lib/layout-config";
 import { useLocalizedSiteData } from "@/lib/localized-data";
 import { external } from "@/lib/utils";
 
 export default function ContactPageClient() {
   const { isEn } = useLang();
-  const { site } = useLocalizedSiteData();
+  const { site, layout } = useLocalizedSiteData();
+  const pageHeroes = resolveLayoutConfig(layout, isEn).pageHeroes;
 
   const purposes = [
     {
@@ -44,8 +46,8 @@ export default function ContactPageClient() {
       Icon: HandHeart,
       who: isEn ? "Support & Donations" : "ご支援・寄付について",
       text: isEn
-        ? "For inquiries regarding the Giving Campaign, our Standalone Eight Revival Project, or other club support."
-        : "Giving Campaignや単独エイト復活プロジェクトなど、ご支援に関するお問い合わせはこちら。",
+        ? "For inquiries regarding the Giving Campaign, the Chiba University Fund, or other club support."
+        : "Giving Campaignや千葉大学基金など、ご支援に関するお問い合わせはこちら。",
     },
     {
       Icon: Mic,
@@ -67,6 +69,7 @@ export default function ContactPageClient() {
             : "ご用件に応じて、下記の連絡先までお気軽にお問い合わせください。"
         }
         crumbs={[{ label: isEn ? "Contact" : "お問い合わせ" }]}
+        bgImage={pageHeroes.contact}
       />
 
       <section id="purpose" className="scroll-mt-20 py-20 md:py-24">

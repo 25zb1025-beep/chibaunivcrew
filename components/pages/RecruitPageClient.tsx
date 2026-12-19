@@ -9,12 +9,14 @@ import RecruitPhotoSwitcher from "@/components/RecruitPhotoSwitcher";
 import Reveal from "@/components/Reveal";
 import { MailBox } from "@/components/Blocks";
 import { Container, SectionHeading } from "@/components/ui";
+import { resolveLayoutConfig } from "@/lib/layout-config";
 import { useLocalizedSiteData } from "@/lib/localized-data";
 import { external } from "@/lib/utils";
 
 export default function RecruitPageClient() {
   const { isEn } = useLang();
-  const { clubProfile, faqs, recruitPhotos, recruitPoints, recruitSteps, site } = useLocalizedSiteData();
+  const { clubProfile, faqs, recruitPhotos, recruitPoints, recruitSteps, site, layout } = useLocalizedSiteData();
+  const pageHeroes = resolveLayoutConfig(layout, isEn).pageHeroes;
 
   return (
     <>
@@ -27,6 +29,7 @@ export default function RecruitPageClient() {
             : "未経験者大歓迎！選手・マネージャーともに、男女・学年を問わず新しい仲間を募集しています。"
         }
         crumbs={[{ label: isEn ? "Join Us" : "入部・見学" }]}
+        bgImage={pageHeroes.recruit}
       />
 
       {/* ===== メッセージ ===== */}

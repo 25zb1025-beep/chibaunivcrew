@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { layout as rawLayout } from "@/lib/data";
+import { resolveLayoutConfig } from "@/lib/layout-config";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "chiba_rowing_splash_shown";
@@ -13,9 +15,16 @@ const STORAGE_KEY = "chiba_rowing_splash_shown";
  * - タップ／クリックで即時スキップ可能、`prefers-reduced-motion` 環境では自動スキップします。
  */
 export default function OpeningSplash() {
-  const [phase, setPhase] = useState<"show" | "fade" | "done">("show");
+  const splashCfg = resolveLayoutConfig(rawLayout).home;
+  const [phase, setPhase] = useState<"show" | "fade" | "done">(
+    splashCfg.splashEnabled ? "show" : "done",
+  );
 
   useEffect(() => {
+    if (!splashCfg.splashEnabled) {
+      setPhase("done");
+      return;
+    }
     try {
       if (
         document.documentElement.dataset.splashDone === "1" ||
@@ -30,8 +39,9 @@ export default function OpeningSplash() {
       // sessionStorage が使えない環境でも通常通り1回再生して完了
     }
 
+    const durationMs = Math.round(splashCfg.splashDurationSec * 1000);
     const elapsed = typeof performance !== "undefined" ? performance.now() : 0;
-    const fadeDelay = Math.max(3200, 4000 - elapsed);
+    const fadeDelay = Math.max(Math.min(1200, durationMs - 600), durationMs - elapsed);
     const fadeTimer = window.setTimeout(() => setPhase("fade"), fadeDelay);
     const doneTimer = window.setTimeout(() => {
       document.documentElement.dataset.splashDone = "1";
@@ -42,7 +52,7 @@ export default function OpeningSplash() {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(doneTimer);
     };
-  }, []);
+  }, [splashCfg.splashEnabled, splashCfg.splashDurationSec]);
 
   const skip = () => {
     if (phase === "done") return;

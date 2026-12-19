@@ -22,6 +22,7 @@ import {
   type NewsPhoto,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { AdminPreviewPanel, PreviewPin } from "./AdminPreviewKit";
 import { Field, SelectInput, TextArea, TextInput } from "./AdminPrimitives";
 import { prepareImageUpload, resolvePreviewSrc, type StagedUpload } from "./imageUpload";
 
@@ -254,6 +255,7 @@ export default function NewsEditor({
   onStageImage: (upload: StagedUpload) => void;
 }) {
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [previewMode, setPreviewMode] = useState<string>("detail");
   const current = items[selectedIdx] ?? null;
 
   const updateCurrent = (patch: Partial<NewsArticle>) => {
@@ -339,11 +341,12 @@ export default function NewsEditor({
   };
 
   const currentGallery = current ? getArticleGallery(current) : [];
+  const coverPreview = current ? resolvePreviewSrc(current.image.src, stagedPreviews) : undefined;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div className="grid items-start gap-6 xl:grid-cols-12">
       {/* 左：記事一覧 */}
-      <div className="space-y-3 lg:col-span-4">
+      <div className="space-y-3 xl:col-span-3">
         <button
           type="button"
           onClick={addArticle}
@@ -353,7 +356,7 @@ export default function NewsEditor({
           新しいお知らせを書く
         </button>
 
-        <div className="space-y-2">
+        <div className="max-h-[72vh] space-y-2 overflow-y-auto pr-0.5">
           {items.map((article, idx) => {
             const thumb = resolvePreviewSrc(article.image.src, stagedPreviews);
             const active = idx === selectedIdx;
@@ -394,10 +397,10 @@ export default function NewsEditor({
         </div>
       </div>
 
-      {/* 右：記事エディター */}
-      <div className="lg:col-span-8">
+      {/* 中央：記事エディター */}
+      <div className="xl:col-span-5">
         {current ? (
-          <div className="space-y-6 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-7">
+          <div className="space-y-6 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 pb-4">
               <div>
                 <p className="text-xs font-bold text-enji">お知らせ記事を編集</p>
@@ -413,7 +416,7 @@ export default function NewsEditor({
               </button>
             </div>
 
-            <Field label="記事タイトル" required>
+            <Field guide="①" label="記事タイトル" hint="一覧カードと記事ページ最上部の大見出しに表示されます" required>
               <TextInput
                 value={current.title}
                 onChange={(title) => updateCurrent({ title })}
@@ -422,14 +425,14 @@ export default function NewsEditor({
             </Field>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="公開日" required>
+              <Field guide="②" label="公開日" required>
                 <TextInput
                   type="date"
                   value={current.date}
                   onChange={(date) => updateCurrent({ date })}
                 />
               </Field>
-              <Field label="カテゴリ" required>
+              <Field guide="③" label="カテゴリ" required>
                 <SelectInput
                   value={current.category}
                   onChange={(category) => updateCurrent({ category: category as NewsCategory })}
@@ -446,7 +449,7 @@ export default function NewsEditor({
               </Field>
             </div>
 
-            <Field label="一覧に表示する短い説明（1〜2行）">
+            <Field guide="④" label="一覧に表示する短い説明（1〜2行）" hint="トップページやお知らせ一覧カードの概要文になります">
               <TextArea
                 rows={2}
                 value={current.excerpt}
@@ -457,7 +460,10 @@ export default function NewsEditor({
             {/* 記事の写真ギャラリー（複数枚対応・1枚目が表紙） */}
             <div className="space-y-3 rounded-2xl border border-black/8 bg-paper/45 p-4">
               <div>
-                <p className="text-xs font-bold text-ink">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                  <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-enji px-1 text-[10px] text-white">
+                    ⑤
+                  </span>
                   記事の写真（複数枚OK・1枚目が一覧の表紙になります）
                 </p>
                 <p className="mt-0.5 text-[11px] text-nezumi">
@@ -479,7 +485,12 @@ export default function NewsEditor({
             {/* 本文ブロック */}
             <div className="space-y-4 border-t border-black/8 pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-bold text-ink">本文ブロック（上から順に表示）</p>
+                <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+                  <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-enji px-1 text-[10px] text-white">
+                    ⑥
+                  </span>
+                  本文ブロック（上から順に表示）
+                </p>
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { type: "p" as const, label: "＋ 段落" },
@@ -692,6 +703,224 @@ export default function NewsEditor({
           <div className="rounded-3xl border border-dashed border-black/15 bg-white p-10 text-center text-sm text-nezumi">
             「新しいお知らせを書く」を押して記事を作成してください。
           </div>
+        )}
+      </div>
+
+      {/* 右：リアルタイムプレビュー＋番号対応ガイド */}
+      <div className="xl:col-span-4">
+        {current && (
+          <AdminPreviewPanel
+            title="お知らせ ライブプレビュー"
+            subtitle="一覧カードと記事ページ両方の見た目を確認できます"
+            modes={[
+              { id: "detail", label: "記事詳細ページ" },
+              { id: "card", label: "一覧カード（トップ等）" },
+            ]}
+            activeMode={previewMode}
+            onChangeMode={setPreviewMode}
+            legend={[
+              { num: "①", label: "タイトル" },
+              { num: "②", label: "公開日" },
+              { num: "③", label: "カテゴリ" },
+              { num: "④", label: "短い説明" },
+              { num: "⑤", label: "記事写真" },
+              { num: "⑥", label: "本文ブロック" },
+            ]}
+          >
+            {(showGuides) =>
+              previewMode === "card" ? (
+                <div className="mx-auto max-w-[300px] overflow-hidden rounded-2xl bg-[#fdfbf7] shadow-md ring-1 ring-black/8">
+                  <div className="relative aspect-[16/10] bg-paper">
+                    {coverPreview ? (
+                      <img src={coverPreview} alt="" className="h-full w-full object-cover" />
+                    ) : (
+                      <div className="grid h-full place-items-center text-xs text-nezumi">
+                        写真未設定
+                      </div>
+                    )}
+                    <div className="absolute left-2 top-2">
+                      <PreviewPin num="⑤" label="表紙（1枚目）" show={showGuides} />
+                    </div>
+                  </div>
+                  <div className="space-y-2 p-4">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-enji px-2 py-0.5 text-[10px] font-bold text-white">
+                        {current.category}
+                      </span>
+                      <PreviewPin num="③" show={showGuides} />
+                      <span className="font-display text-[11px] tracking-wider text-nezumi">
+                        {current.date.replaceAll("-", ".")}
+                      </span>
+                      <PreviewPin num="②" show={showGuides} />
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <PreviewPin num="①" show={showGuides} className="mt-0.5 shrink-0" />
+                      <p className="font-serif text-sm font-bold leading-snug text-ink">
+                        {current.title || "（記事タイトル）"}
+                      </p>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <PreviewPin num="④" show={showGuides} className="mt-0.5 shrink-0" />
+                      <p className="line-clamp-3 text-xs leading-relaxed text-nezumi-dark">
+                        {current.excerpt || "（一覧に表示する短い説明）"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-2xl bg-[#fdfbf7] shadow-md ring-1 ring-black/8">
+                  {/* 記事詳細ヒーロー */}
+                  <div className="hero-gradient px-4 pb-10 pt-5 text-white">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold">
+                        {current.category}
+                      </span>
+                      <PreviewPin num="③" show={showGuides} />
+                      <span className="font-display text-[11px] tracking-widest text-white/80">
+                        {current.date.replaceAll("-", ".")}
+                      </span>
+                      <PreviewPin num="②" show={showGuides} />
+                    </div>
+                    <div className="mt-2 flex items-start gap-1.5">
+                      <PreviewPin num="①" show={showGuides} className="mt-1 shrink-0" />
+                      <h4 className="font-serif text-base font-bold leading-snug">
+                        {current.title || "（記事タイトル）"}
+                      </h4>
+                    </div>
+                  </div>
+
+                  {/* 写真ギャラリー */}
+                  <div className="-mt-6 px-4">
+                    <div className="relative overflow-hidden rounded-xl bg-paper shadow ring-1 ring-black/10">
+                      {coverPreview ? (
+                        <img
+                          src={coverPreview}
+                          alt=""
+                          className="aspect-[16/10] w-full object-cover"
+                        />
+                      ) : (
+                        <div className="grid aspect-[16/10] place-items-center text-xs text-nezumi">
+                          写真未設定
+                        </div>
+                      )}
+                      <div className="absolute left-2 top-2">
+                        <PreviewPin
+                          num="⑤"
+                          label={currentGallery.length > 1 ? `ギャラリー(${currentGallery.length}枚)` : "記事写真"}
+                          show={showGuides}
+                        />
+                      </div>
+                    </div>
+                    {currentGallery.length > 1 && (
+                      <div className="mt-1.5 flex gap-1 overflow-x-auto pb-0.5">
+                        {currentGallery.slice(0, 6).map((ph, i) => (
+                          <img
+                            key={`${ph.src}-${i}`}
+                            src={resolvePreviewSrc(ph.src, stagedPreviews)}
+                            alt=""
+                            className={cn(
+                              "h-9 w-12 shrink-0 rounded object-cover ring-1",
+                              i === 0 ? "ring-enji" : "ring-black/10 opacity-75",
+                            )}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 本文ブロック */}
+                  <div className="space-y-3 px-4 pb-5 pt-4 text-xs leading-relaxed text-ink/90">
+                    <div className="flex items-center gap-1.5">
+                      <PreviewPin num="⑥" label="本文ブロック" show={showGuides} />
+                    </div>
+                    {current.body.map((b, i) => {
+                      if (b.type === "h2") {
+                        return (
+                          <p
+                            key={i}
+                            className="border-l-4 border-enji pl-2.5 font-serif text-sm font-bold text-ink"
+                          >
+                            {b.text || "（小見出し）"}
+                          </p>
+                        );
+                      }
+                      if (b.type === "p") {
+                        return (
+                          <p key={i} className="whitespace-pre-line">
+                            {b.text || "（段落テキスト）"}
+                          </p>
+                        );
+                      }
+                      if (b.type === "ul") {
+                        return (
+                          <ul key={i} className="space-y-1 rounded-xl bg-[#ece4d6]/70 p-3">
+                            {b.items.filter(Boolean).map((it, j) => (
+                              <li key={j} className="flex gap-2">
+                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-enji" />
+                                <span>{it}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        );
+                      }
+                      if (b.type === "link") {
+                        return (
+                          <p key={i}>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-enji px-3.5 py-1.5 text-[11px] font-bold text-white">
+                              {b.label || "リンクボタン"} ↗
+                            </span>
+                          </p>
+                        );
+                      }
+                      if (b.type === "images") {
+                        return (
+                          <div key={i} className="grid grid-cols-2 gap-1.5">
+                            {b.images.map((im, j) => (
+                              <img
+                                key={`${im.src}-${j}`}
+                                src={resolvePreviewSrc(im.src, stagedPreviews)}
+                                alt=""
+                                className="aspect-[4/3] w-full rounded-lg object-cover ring-1 ring-black/10"
+                              />
+                            ))}
+                          </div>
+                        );
+                      }
+                      if (b.type === "table") {
+                        return (
+                          <div key={i} className="overflow-x-auto rounded-lg ring-1 ring-black/10">
+                            <table className="w-full text-[10px]">
+                              <thead className="bg-ink text-white">
+                                <tr>
+                                  {b.head.map((h, j) => (
+                                    <th key={j} className="px-2 py-1 text-left font-medium">
+                                      {h}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {b.rows.map((r, ri) => (
+                                  <tr key={ri} className="border-t border-black/5 odd:bg-white">
+                                    {r.map((c, ci) => (
+                                      <td key={ci} className="px-2 py-1">
+                                        {c}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
+                </div>
+              )
+            }
+          </AdminPreviewPanel>
         )}
       </div>
     </div>

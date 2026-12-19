@@ -50,9 +50,11 @@ function roleLabelTextClass(member: Member): string {
 export default function MembersSection({
   members,
   memberRaceResults = [],
+  columns = 4,
 }: {
   members: Member[];
   memberRaceResults?: MemberRaceRecord[][];
+  columns?: 3 | 4;
 }) {
   const { isEn } = useLang();
   const [filter, setFilter] = useState<FilterKey>("all");
@@ -137,7 +139,12 @@ export default function MembersSection({
       </div>
 
       {/* 部員カードグリッド */}
-      <div className="mt-8 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+      <div
+        className={cn(
+          "mt-8 grid grid-cols-2 gap-4 md:gap-6",
+          columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
+        )}
+      >
         {filtered.map(({ member: m, originalIndex }, idx) => (
           <button
             key={`${m.name}-${originalIndex}`}

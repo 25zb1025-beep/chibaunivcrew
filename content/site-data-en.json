@@ -2620,18 +2620,19 @@
       "text": "In Giving Campaign 2026, we received 1,507 votes of support and placed 3rd in the campus coalition ranking. The support we received goes toward maintaining our boats and improving our training environment. We plan to continue participating in future campaigns and deeply appreciate your ongoing support."
     },
     "eight": {
-      "title": "Standalone Eight Revival Project",
+      "title": "Donate via the Chiba University Fund",
       "years": 30,
-      "text": "Currently, we are borrowing an eight-oared boat from another university. We undertook a project to acquire our own eight-oared boat, aiming to revive our independent eight-oared team for the first time in nearly 30 years.",
+      "text": "You can support Chiba University Rowing Club online through the official Chiba University Fund (Student Club Support — Rowing Club). Your donation directly supports boat and oar maintenance, equipment, and regatta travel for our student-athletes, and is eligible for tax benefits in Japan.",
       "links": [
         {
-          "label": "Project Details",
-          "href": "https://chibaunivpj.jimdofree.com/"
+          "label": "Donate via Chiba Univ. Fund",
+          "href": "https://kikin.chiba-u.ac.jp/262/260"
         }
       ]
     },
     "image": {
-      "alt": "Support section photo: practice in an eight or group photo with alumni (4:3)"
+      "src": "/images/events/ichikawa-cup/09.jpg",
+      "alt": "Chiba University Rowing Club crew rowing along the Edogawa River"
     }
   },
   "news": [

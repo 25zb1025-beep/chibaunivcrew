@@ -7,7 +7,9 @@ import rawSiteDataEn from "@/content/site-data-en.json";
 import rawSiteDataJa from "@/content/site-data.json";
 import { useLang } from "@/components/LanguageProvider";
 import {
+  findCaptainMemberIndex,
   heroRowingPool,
+  resolveCaptainName,
   type Competition,
   type HeroSlide,
   type HistoryItem,
@@ -154,13 +156,34 @@ const mergedSiteDataEn: SiteData = (() => {
     (jaMember, idx) => siteDataEn.members[idx] ?? fallbackMemberEn(jaMember),
   );
 
+  // 主将名は部員紹介の「主将」役職メンバーから常に自動連動
+  const jaCaptainIdx = findCaptainMemberIndex(siteDataJa.members);
+  const autoCaptainEn =
+    jaCaptainIdx >= 0 && mergedMembers[jaCaptainIdx]?.name
+      ? mergedMembers[jaCaptainIdx].name
+      : resolveCaptainName(mergedMembers, siteDataEn.clubProfile.captain);
+
   return {
     ...siteDataEn,
+    clubProfile: {
+      ...siteDataEn.clubProfile,
+      captain: autoCaptainEn,
+    },
+    layout: siteDataEn.layout ?? siteDataJa.layout,
     seasonResults: mergedSeasons,
     members: mergedMembers,
     news: mergedNews,
   };
 })();
+
+/** 日本語側も部員紹介の「主将」役職メンバーから主将名を自動連動 */
+const resolvedSiteDataJa: SiteData = {
+  ...siteDataJa,
+  clubProfile: {
+    ...siteDataJa.clubProfile,
+    captain: resolveCaptainName(siteDataJa.members, siteDataJa.clubProfile.captain),
+  },
+};
 
 const heroAltEnBySrc: Record<string, string> = {
   "/images/events/intercollege/01.jpg": "Men's Quadruple Sculls racing at the Intercollegiate Championships",
@@ -201,7 +224,7 @@ const heroRowingPoolEn: HeroSlide[] = heroRowingPool.map((slide) => {
 
 export function useLocalizedSiteData(): SiteData {
   const { isEn } = useLang();
-  return isEn ? mergedSiteDataEn : siteDataJa;
+  return isEn ? mergedSiteDataEn : resolvedSiteDataJa;
 }
 
 export function useLocalizedArchiveResults(): SeasonResults[] {

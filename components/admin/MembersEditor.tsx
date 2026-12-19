@@ -1,9 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowDown, ArrowUp, GraduationCap, Plus, Trash2, Users } from "lucide-react";
-import type { Member } from "@/lib/data";
+import { useMemo, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Dumbbell,
+  GraduationCap,
+  Heart,
+  Plus,
+  School,
+  Star,
+  Trash2,
+  Trophy,
+  Users,
+} from "lucide-react";
+import type { Member, SeasonResults } from "@/lib/data";
+import { getMemberRaceResults } from "@/lib/member-results";
 import { cn } from "@/lib/utils";
+import { AdminPreviewPanel, PreviewPin } from "./AdminPreviewKit";
 import { Field, PhotoUploader, SelectInput, TextArea, TextInput } from "./AdminPrimitives";
 import { resolvePreviewSrc, type StagedUpload } from "./imageUpload";
 
@@ -52,6 +66,7 @@ function parsePosition(pos?: string): [number, number] {
 
 export default function MembersEditor({
   members,
+  seasonResults = [],
   profileMemberCount,
   onChange,
   onSyncMemberCount,
@@ -59,6 +74,7 @@ export default function MembersEditor({
   onStageImage,
 }: {
   members: Member[];
+  seasonResults?: SeasonResults[];
   profileMemberCount: number;
   onChange: (next: Member[]) => void;
   onSyncMemberCount: (count: number) => void;
@@ -66,7 +82,13 @@ export default function MembersEditor({
   onStageImage: (upload: StagedUpload) => void;
 }) {
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [previewMode, setPreviewMode] = useState<string>("modal");
   const current = members[selectedIdx] ?? null;
+
+  const currentRaces = useMemo(() => {
+    if (!current) return [];
+    return getMemberRaceResults(selectedIdx, current, members, seasonResults, seasonResults);
+  }, [current, selectedIdx, members, seasonResults]);
 
   const updateCurrent = (patch: Partial<Member>) => {
     if (selectedIdx < 0 || selectedIdx >= members.length) return;
@@ -172,9 +194,9 @@ export default function MembersEditor({
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid items-start gap-6 xl:grid-cols-12">
         {/* 左：部員カード一覧 */}
-        <div className="grid max-h-[75vh] grid-cols-2 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-2">
+        <div className="grid max-h-[75vh] grid-cols-2 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-3 xl:col-span-3 xl:grid-cols-2">
           {members.map((m, idx) => {
             const thumb = resolvePreviewSrc(m.image.src, stagedPreviews);
             const active = idx === selectedIdx;
@@ -223,10 +245,10 @@ export default function MembersEditor({
           })}
         </div>
 
-        {/* 右：選択中メンバーの編集フォーム */}
-        <div className="lg:col-span-7">
+        {/* 中央：選択中メンバーの編集フォーム */}
+        <div className="xl:col-span-5">
           {current ? (
-            <div className="space-y-5 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-7">
+            <div className="space-y-5 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/5 pb-4">
                 <div>
                   <p className="text-xs font-bold text-enji">
@@ -265,9 +287,14 @@ export default function MembersEditor({
               </div>
 
               {/* 写真アップロード＋リアルタイム顔位置スライダー */}
-              <div className="grid gap-5 rounded-2xl bg-paper p-4 sm:grid-cols-2">
+              <div className="grid gap-4 rounded-2xl bg-paper p-4 sm:grid-cols-2">
                 <div>
-                  <p className="mb-2 text-xs font-bold text-ink">カード表示プレビュー（1:1）</p>
+                  <p className="mb-2 flex items-center gap-1.5 text-xs font-bold text-ink">
+                    <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-enji px-1 text-[10px] text-white">
+                      ①
+                    </span>
+                    顔写真トリミング確認（1:1）
+                  </p>
                   <div className="relative aspect-square w-full max-w-[220px] overflow-hidden rounded-2xl bg-white shadow ring-1 ring-black/10">
                     {resolvePreviewSrc(current.image.src, stagedPreviews) && (
                       <img
@@ -366,7 +393,7 @@ export default function MembersEditor({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="氏名" required>
+                <Field guide="③" label="氏名" hint="戦績タブのクルー名と自動照合されます" required>
                   <TextInput
                     value={current.name}
                     onChange={(name) =>
@@ -374,7 +401,7 @@ export default function MembersEditor({
                     }
                   />
                 </Field>
-                <Field label="ふりがな">
+                <Field guide="③" label="ふりがな">
                   <TextInput
                     value={current.kana ?? ""}
                     onChange={(kana) => updateCurrent({ kana: kana || undefined })}
@@ -384,11 +411,16 @@ export default function MembersEditor({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                <Field label="役職" required>
+                <Field
+                  guide="②"
+                  label="役職"
+                  hint="「主将」にすると基本情報の主将も自動更新"
+                  required
+                >
                   <TextInput
                     value={current.role}
                     onChange={(role) => updateCurrent({ role })}
-                    placeholder="主将 / 副代表 / 主務 / 会計 / 漕手 / マネージャー"
+                    placeholder="主将 / 副将 / 副代表 / 主務 / 会計 / 漕手 / マネージャー"
                   />
                   <div className="mt-1.5 flex flex-wrap gap-1">
                     {ROLE_PRESETS.map((preset) => (
@@ -408,14 +440,14 @@ export default function MembersEditor({
                     ))}
                   </div>
                 </Field>
-                <Field label="学年" required>
+                <Field guide="④" label="学年" required>
                   <SelectInput
                     value={GRADES.includes(current.grade) ? current.grade : "1年"}
                     onChange={(grade) => updateCurrent({ grade })}
                     options={GRADES.map((g) => ({ value: g, label: g }))}
                   />
                 </Field>
-                <Field label="所属学部" required>
+                <Field guide="④" label="所属学部" required>
                   <SelectInput
                     value={FACULTIES.includes(current.faculty) ? current.faculty : "工学部"}
                     onChange={(faculty) => updateCurrent({ faculty })}
@@ -431,10 +463,10 @@ export default function MembersEditor({
                   onChange={(e) => updateCurrent({ officer: e.target.checked })}
                   className="h-4 w-4 accent-[#7A2332]"
                 />
-                幹部メンバーとして臙脂色バッジで強調する（主将・副代表・主務・会計など）
+                幹部メンバーとして臙脂色バッジで強調する（主将・副将・副代表・主務・会計など）
               </label>
 
-              <Field label="詳細モーダル用の学部・学科・コース">
+              <Field guide="⑤" label="詳細モーダル用の学部・学科・コース">
                 <TextInput
                   value={current.department ?? ""}
                   onChange={(department) => updateCurrent({ department: department || undefined })}
@@ -443,14 +475,14 @@ export default function MembersEditor({
               </Field>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="出身高校">
+                <Field guide="⑤" label="出身高校">
                   <TextInput
                     value={current.highSchool ?? ""}
                     onChange={(highSchool) => updateCurrent({ highSchool: highSchool || undefined })}
                     placeholder="例：県立千葉高校"
                   />
                 </Field>
-                <Field label="出身部活・スポーツ歴">
+                <Field guide="⑤" label="出身部活・スポーツ歴">
                   <TextInput
                     value={current.sportsHistory ?? ""}
                     onChange={(sportsHistory) =>
@@ -461,7 +493,7 @@ export default function MembersEditor({
                 </Field>
               </div>
 
-              <Field label="趣味・好物">
+              <Field guide="⑤" label="趣味・好物">
                 <TextInput
                   value={current.hobbies ?? ""}
                   onChange={(hobbies) => updateCurrent({ hobbies: hobbies || undefined })}
@@ -469,7 +501,7 @@ export default function MembersEditor({
                 />
               </Field>
 
-              <Field label="紹介コメント（クリックした詳細画面に表示・改行OK）">
+              <Field guide="⑥" label="紹介コメント（クリックした詳細画面に表示・改行OK）">
                 <TextArea
                   rows={4}
                   value={current.bio ?? ""}
@@ -479,6 +511,244 @@ export default function MembersEditor({
               </Field>
             </div>
           ) : null}
+        </div>
+
+        {/* 右：リアルタイムプレビュー（カード／クリック時の詳細モーダル＋自動連動実績） */}
+        <div className="xl:col-span-4">
+          {current && (
+            <AdminPreviewPanel
+              title="部員紹介 ライブプレビュー"
+              subtitle="一覧カードとクリック時の詳細画面をリアルタイム確認"
+              modes={[
+                { id: "modal", label: "詳細モーダル" },
+                { id: "card", label: "一覧カード" },
+              ]}
+              activeMode={previewMode}
+              onChangeMode={setPreviewMode}
+              legend={[
+                { num: "①", label: "顔写真" },
+                { num: "②", label: "役職バッジ" },
+                { num: "③", label: "氏名・かな" },
+                { num: "④", label: "学年・学部" },
+                { num: "⑤", label: "詳細プロフィール" },
+                { num: "⑥", label: "紹介コメント" },
+                { num: "⑦", label: "大会実績(自動)" },
+              ]}
+            >
+              {(showGuides) => {
+                const imgSrc = resolvePreviewSrc(current.image.src, stagedPreviews);
+                if (previewMode === "card") {
+                  return (
+                    <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl bg-[#fdfbf7] shadow-md ring-1 ring-black/8">
+                      <div className="relative aspect-square overflow-hidden bg-paper">
+                        {imgSrc && (
+                          <img
+                            src={imgSrc}
+                            alt=""
+                            className="h-full w-full object-cover"
+                            style={{
+                              objectPosition: `${posX}% ${posY}%`,
+                              transform: scale > 1 ? `scale(${scale})` : undefined,
+                              transformOrigin: `${posX}% ${posY}%`,
+                            }}
+                          />
+                        )}
+                        <span
+                          className={cn(
+                            "absolute left-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white shadow",
+                            memberBadgeClass(current),
+                          )}
+                        >
+                          {current.role}
+                        </span>
+                        <div className="absolute right-2 top-2">
+                          <PreviewPin num="②" show={showGuides} />
+                        </div>
+                        <div className="absolute bottom-2 left-2">
+                          <PreviewPin num="①" label="顔写真" show={showGuides} />
+                        </div>
+                      </div>
+                      <div className="p-4">
+                        <p className="text-[11px] font-bold text-enji">{current.role}</p>
+                        <div className="mt-0.5 flex items-center gap-1.5">
+                          <p className="font-serif text-base font-bold text-ink">{current.name}</p>
+                          <PreviewPin num="③" show={showGuides} />
+                        </div>
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-nezumi-dark">
+                          <span className="rounded bg-paper px-2 py-0.5 font-bold text-ink/80 ring-1 ring-black/5">
+                            {current.grade}
+                          </span>
+                          <span>{current.faculty}</span>
+                          <PreviewPin num="④" show={showGuides} />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="overflow-hidden rounded-2xl bg-[#fdfbf7] shadow-md ring-1 ring-black/8">
+                    <div className="relative flex h-44 items-center justify-center overflow-hidden bg-[#14171d]">
+                      {imgSrc && (
+                        <>
+                          <img
+                            src={imgSrc}
+                            alt=""
+                            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-xl"
+                          />
+                          <img
+                            src={imgSrc}
+                            alt=""
+                            className="relative z-10 max-h-40 w-auto max-w-full object-contain p-2"
+                          />
+                        </>
+                      )}
+                      <div className="absolute left-2 top-2 z-20">
+                        <PreviewPin num="①" label="フル写真" show={showGuides} />
+                      </div>
+                    </div>
+                    <div className="space-y-4 p-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={cn(
+                              "rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white",
+                              memberBadgeClass(current),
+                            )}
+                          >
+                            {current.role}
+                          </span>
+                          <PreviewPin num="②" show={showGuides} />
+                          <span className="rounded-full bg-[#ece4d6] px-2.5 py-0.5 text-[11px] font-bold text-ink/80">
+                            {current.grade}
+                          </span>
+                          <PreviewPin num="④" show={showGuides} />
+                        </div>
+                        <div className="mt-2 flex items-center gap-1.5">
+                          <p className="font-serif text-xl font-bold text-ink">{current.name}</p>
+                          <PreviewPin num="③" show={showGuides} />
+                        </div>
+                        {current.kana && (
+                          <p className="text-[11px] text-nezumi">{current.kana}</p>
+                        )}
+                      </div>
+
+                      <dl className="space-y-2 border-y border-black/8 py-3 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-bold text-nezumi">詳細プロフィール</span>
+                          <PreviewPin num="⑤" show={showGuides} />
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="flex w-20 shrink-0 items-center gap-1 font-bold text-nezumi-dark">
+                            <GraduationCap className="h-3.5 w-3.5 text-enji" />
+                            所属
+                          </dt>
+                          <dd className="text-ink">{current.department ?? current.faculty}</dd>
+                        </div>
+                        {current.highSchool && (
+                          <div className="flex gap-2">
+                            <dt className="flex w-20 shrink-0 items-center gap-1 font-bold text-nezumi-dark">
+                              <School className="h-3.5 w-3.5 text-enji" />
+                              出身高校
+                            </dt>
+                            <dd className="text-ink">{current.highSchool}</dd>
+                          </div>
+                        )}
+                        {current.sportsHistory && (
+                          <div className="flex gap-2">
+                            <dt className="flex w-20 shrink-0 items-center gap-1 font-bold text-nezumi-dark">
+                              <Dumbbell className="h-3.5 w-3.5 text-enji" />
+                              出身部活
+                            </dt>
+                            <dd className="text-ink">{current.sportsHistory}</dd>
+                          </div>
+                        )}
+                        {current.hobbies && (
+                          <div className="flex gap-2">
+                            <dt className="flex w-20 shrink-0 items-center gap-1 font-bold text-nezumi-dark">
+                              <Heart className="h-3.5 w-3.5 text-enji" />
+                              趣味・好物
+                            </dt>
+                            <dd className="text-ink">{current.hobbies}</dd>
+                          </div>
+                        )}
+                      </dl>
+
+                      {current.bio && (
+                        <div className="rounded-xl bg-[#ece4d6]/75 p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="font-display text-[10px] tracking-[0.2em] text-enji">
+                              PROFILE &amp; MESSAGE
+                            </p>
+                            <PreviewPin num="⑥" show={showGuides} />
+                          </div>
+                          <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-ink/90">
+                            {current.bio}
+                          </p>
+                        </div>
+                      )}
+
+                      {/* 自動連動される大会実績プレビュー */}
+                      <div className="border-t border-black/8 pt-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="inline-flex items-center gap-1 text-xs font-bold text-ink">
+                            <Trophy className="h-3.5 w-3.5 text-enji" />
+                            大会実績（自動連動・{currentRaces.length}件）
+                          </p>
+                          <PreviewPin num="⑦" label="自動表示" show={showGuides} />
+                        </div>
+                        {currentRaces.length > 0 ? (
+                          <ul className="mt-2 space-y-1.5">
+                            {currentRaces.slice(0, 3).map((r, i) => (
+                              <li
+                                key={i}
+                                className={cn(
+                                  "rounded-lg border px-2.5 py-1.5 text-[11px]",
+                                  r.highlight
+                                    ? "border-enji/25 bg-enji-light/55"
+                                    : "border-black/8 bg-[#ece4d6]/55",
+                                )}
+                              >
+                                <p className="truncate font-bold text-ink">
+                                  <span className="mr-1 rounded bg-ink px-1 py-0.5 font-display text-[9px] text-white">
+                                    {r.year}
+                                  </span>
+                                  {r.competition}
+                                </p>
+                                <div className="mt-0.5 flex items-center justify-between gap-2">
+                                  <span className="truncate text-nezumi-dark">{r.event}</span>
+                                  <span
+                                    className={cn(
+                                      "shrink-0 font-bold",
+                                      r.highlight ? "text-enji" : "text-ink",
+                                    )}
+                                  >
+                                    {r.highlight && (
+                                      <Star className="mr-0.5 inline h-2.5 w-2.5 fill-current" />
+                                    )}
+                                    {r.result}
+                                  </span>
+                                </div>
+                              </li>
+                            ))}
+                            {currentRaces.length > 3 && (
+                              <p className="text-center text-[10px] text-nezumi">
+                                …ほか {currentRaces.length - 3}件（本番ではすべて展開可能）
+                              </p>
+                            )}
+                          </ul>
+                        ) : (
+                          <p className="mt-1.5 text-[11px] text-nezumi">
+                            戦績タブのクルー名に「{current.name}」を追加すると、ここに自動で表示されます。
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }}
+            </AdminPreviewPanel>
+          )}
         </div>
       </div>
     </div>

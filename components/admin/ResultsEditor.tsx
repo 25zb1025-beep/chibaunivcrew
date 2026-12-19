@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Plus, Star, Trash2, Trophy } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, MapPin, Plus, Star, Trash2, Trophy } from "lucide-react";
 import type { Competition, Highlight, ResultEntry, SeasonResults } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { AdminPreviewPanel, PreviewPin } from "./AdminPreviewKit";
 import { Field, SelectInput, TextArea, TextInput } from "./AdminPrimitives";
 
 export default function ResultsEditor({
@@ -19,7 +20,12 @@ export default function ResultsEditor({
 }) {
   const [subTab, setSubTab] = useState<"seasons" | "highlights">("seasons");
   const [seasonIdx, setSeasonIdx] = useState<number>(0);
+  const [previewCompIdx, setPreviewCompIdx] = useState<number>(0);
+  const [previewHighlightIdx, setPreviewHighlightIdx] = useState<number>(0);
   const currentSeason = seasonResults[seasonIdx] ?? null;
+  const previewComp =
+    currentSeason?.competitions[previewCompIdx] ?? currentSeason?.competitions[0] ?? null;
+  const previewHighlight = highlights[previewHighlightIdx] ?? highlights[0] ?? null;
 
   const addSeason = () => {
     const nextYear = (seasonResults[0]?.year ?? new Date().getFullYear()) + 1;
@@ -167,14 +173,18 @@ export default function ResultsEditor({
           </div>
 
           {currentSeason && (
-            <div className="space-y-4">
+            <div className="grid items-start gap-6 xl:grid-cols-12">
+              <div className="space-y-4 xl:col-span-7">
               <div className="flex items-center justify-between">
                 <h3 className="font-serif text-lg font-bold text-ink">
                   {currentSeason.year}年の大会一覧（{currentSeason.competitions.length}大会）
                 </h3>
                 <button
                   type="button"
-                  onClick={addCompetition}
+                  onClick={() => {
+                    addCompetition();
+                    setPreviewCompIdx(0);
+                  }}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-enji px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-enji-dark"
                 >
                   <Plus className="h-4 w-4" />
@@ -185,12 +195,19 @@ export default function ResultsEditor({
               {currentSeason.competitions.map((comp, cIdx) => (
                 <div
                   key={cIdx}
-                  className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs"
+                  onFocus={() => setPreviewCompIdx(cIdx)}
+                  onClick={() => setPreviewCompIdx(cIdx)}
+                  className={cn(
+                    "space-y-4 rounded-3xl border bg-white p-5 shadow-xs transition",
+                    cIdx === previewCompIdx
+                      ? "border-enji/45 ring-2 ring-enji/15"
+                      : "border-black/8",
+                  )}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="grid flex-1 gap-3 sm:grid-cols-12">
                       <div className="sm:col-span-6">
-                        <Field label="大会名" required>
+                        <Field guide="①" label="大会名" required>
                           <TextInput
                             value={comp.name}
                             onChange={(name) => updateComp(cIdx, { name })}
@@ -198,7 +215,7 @@ export default function ResultsEditor({
                         </Field>
                       </div>
                       <div className="sm:col-span-3">
-                        <Field label="日程">
+                        <Field guide="②" label="日程">
                           <TextInput
                             value={comp.date ?? ""}
                             onChange={(date) => updateComp(cIdx, { date: date || undefined })}
@@ -207,7 +224,7 @@ export default function ResultsEditor({
                         </Field>
                       </div>
                       <div className="sm:col-span-3">
-                        <Field label="会場">
+                        <Field guide="②" label="会場">
                           <TextInput
                             value={comp.venue ?? ""}
                             onChange={(venue) => updateComp(cIdx, { venue: venue || undefined })}
@@ -231,7 +248,12 @@ export default function ResultsEditor({
                   <div className="space-y-2.5 rounded-2xl bg-paper p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-xs font-bold text-ink">種目・クルー結果</p>
+                        <p className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink">
+                          <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-enji px-1 text-[10px] text-white">
+                            ③〜⑤
+                          </span>
+                          種目（③）・クルー名（④）・結果／タイム（⑤）
+                        </p>
                         <p className="mt-0.5 text-[11px] text-nezumi">
                           ※「クルー名」に部員のフルネーム（例：渡部泰世／後藤啓佑）を入力すると、部員紹介の個人プロフィールに実績が自動で紐付きます。
                         </p>
@@ -303,7 +325,7 @@ export default function ResultsEditor({
                     ))}
                   </div>
 
-                  <Field label="補足メモ（任意）">
+                  <Field guide="⑥" label="補足メモ（任意）">
                     <TextArea
                       rows={2}
                       value={comp.note ?? ""}
@@ -313,18 +335,119 @@ export default function ResultsEditor({
                   </Field>
                 </div>
               ))}
+              </div>
+
+              {/* 右：選択中の大会カード リアルタイムプレビュー */}
+              <div className="xl:col-span-5">
+                {previewComp && (
+                  <AdminPreviewPanel
+                    title="大会結果カード ライブプレビュー"
+                    subtitle="クリックした大会カードの実際の表示を確認できます"
+                    legend={[
+                      { num: "①", label: "大会名" },
+                      { num: "②", label: "日程・会場" },
+                      { num: "③", label: "種目" },
+                      { num: "④", label: "クルー名(自動連動)" },
+                      { num: "⑤", label: "結果・★・タイム" },
+                      { num: "⑥", label: "補足メモ" },
+                    ]}
+                  >
+                    {(showGuides) => (
+                      <article className="overflow-hidden rounded-2xl bg-[#fdfbf7] shadow-md ring-1 ring-black/8">
+                        <header className="border-b border-black/5 bg-gradient-to-r from-[#ece4d6] to-[#fdfbf7] px-4 py-3.5">
+                          <div className="flex items-start gap-2">
+                            <span className="mt-1 h-4 w-1 shrink-0 rounded-full bg-enji" />
+                            <h4 className="flex-1 text-sm font-bold text-ink">
+                              {previewComp.name || "（大会名）"}
+                            </h4>
+                            <PreviewPin num="①" show={showGuides} />
+                          </div>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 pl-3 text-[11px] text-nezumi">
+                            {previewComp.date && (
+                              <span className="inline-flex items-center gap-1">
+                                <CalendarDays className="h-3 w-3" />
+                                {previewComp.date}
+                              </span>
+                            )}
+                            {previewComp.venue && (
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin className="h-3 w-3" />
+                                {previewComp.venue}
+                              </span>
+                            )}
+                            <PreviewPin num="②" show={showGuides} />
+                          </div>
+                        </header>
+                        <ul className="divide-y divide-black/5">
+                          {(previewComp.entries ?? []).map((e, i) => (
+                            <li
+                              key={i}
+                              className={cn(
+                                "px-4 py-3",
+                                e.highlight && "bg-enji-light/45",
+                              )}
+                            >
+                              <div className="flex items-start justify-between gap-2 text-xs">
+                                <span className="flex items-center gap-1 font-bold text-ink">
+                                  {i === 0 && <PreviewPin num="③" show={showGuides} />}
+                                  {e.event || "（種目）"}
+                                </span>
+                                <span className="text-right">
+                                  <span
+                                    className={cn(
+                                      "inline-flex items-center gap-1 font-bold",
+                                      e.highlight ? "text-enji" : "text-ink",
+                                    )}
+                                  >
+                                    {e.highlight && <Star className="h-3 w-3 fill-current" />}
+                                    {e.result || "（結果）"}
+                                  </span>
+                                  {e.time && (
+                                    <span className="ml-1.5 font-display text-[11px] text-nezumi">
+                                      {e.time}
+                                    </span>
+                                  )}
+                                  {i === 0 && (
+                                    <PreviewPin num="⑤" show={showGuides} className="ml-1" />
+                                  )}
+                                </span>
+                              </div>
+                              {e.crew && (
+                                <p className="mt-1 flex items-center gap-1.5 text-[11px] text-nezumi-dark">
+                                  {i === 0 && <PreviewPin num="④" show={showGuides} />}
+                                  <span>{e.crew}</span>
+                                </p>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                        {previewComp.note && (
+                          <div className="flex items-start gap-1.5 border-t border-black/5 px-4 py-3 text-xs text-nezumi-dark">
+                            <PreviewPin num="⑥" show={showGuides} className="mt-0.5 shrink-0" />
+                            <span>{previewComp.note}</span>
+                          </div>
+                        )}
+                      </article>
+                    )}
+                  </AdminPreviewPanel>
+                )}
+              </div>
             </div>
           )}
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid items-start gap-6 xl:grid-cols-12">
+          <div className="space-y-4 xl:col-span-7">
           <div className="flex items-center justify-between">
             <p className="text-sm text-nezumi-dark">
-              トップページと戦績ページ上部にメダルカードとして表示される主な実績（上位6件がトップに表示）
+              トップページの「主な実績」にメダルカードとして表示されるハイライト（上位件数が表示）
             </p>
             <button
               type="button"
-              onClick={addHighlight}
+              onClick={() => {
+                addHighlight();
+                setPreviewHighlightIdx(0);
+              }}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-enji px-4 py-2 text-xs font-bold text-white hover:bg-enji-dark"
             >
               <Plus className="h-4 w-4" />
@@ -336,7 +459,14 @@ export default function ResultsEditor({
             {highlights.map((h, idx) => (
               <div
                 key={idx}
-                className="space-y-3 rounded-2xl border border-black/8 bg-white p-4 shadow-xs"
+                onFocus={() => setPreviewHighlightIdx(idx)}
+                onClick={() => setPreviewHighlightIdx(idx)}
+                className={cn(
+                  "space-y-3 rounded-2xl border bg-white p-4 shadow-xs transition",
+                  idx === previewHighlightIdx
+                    ? "border-enji/45 ring-2 ring-enji/15"
+                    : "border-black/8",
+                )}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-enji">実績 #{idx + 1}</span>
@@ -372,7 +502,7 @@ export default function ResultsEditor({
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="年度">
+                  <Field guide="①" label="年度">
                     <TextInput
                       type="number"
                       value={h.year}
@@ -383,7 +513,7 @@ export default function ResultsEditor({
                       }
                     />
                   </Field>
-                  <Field label="メダル色">
+                  <Field guide="②" label="メダル色">
                     <SelectInput
                       value={h.rank}
                       onChange={(rank) =>
@@ -402,7 +532,7 @@ export default function ResultsEditor({
                     />
                   </Field>
                 </div>
-                <Field label="大会名">
+                <Field guide="③" label="大会名">
                   <TextInput
                     value={h.competition}
                     onChange={(competition) =>
@@ -413,7 +543,7 @@ export default function ResultsEditor({
                   />
                 </Field>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="種目">
+                  <Field guide="④" label="種目">
                     <TextInput
                       value={h.event}
                       onChange={(event) =>
@@ -423,7 +553,7 @@ export default function ResultsEditor({
                       }
                     />
                   </Field>
-                  <Field label="順位・結果">
+                  <Field guide="④" label="順位・結果">
                     <TextInput
                       value={h.result}
                       onChange={(result) =>
@@ -434,7 +564,7 @@ export default function ResultsEditor({
                     />
                   </Field>
                 </div>
-                <Field label="選手名（任意）">
+                <Field guide="⑤" label="選手名（任意）">
                   <TextInput
                     value={h.athlete ?? ""}
                     onChange={(athlete) =>
@@ -448,6 +578,73 @@ export default function ResultsEditor({
                 </Field>
               </div>
             ))}
+          </div>
+          </div>
+
+          <div className="xl:col-span-5">
+            {previewHighlight && (
+              <AdminPreviewPanel
+                title="主な実績カード ライブプレビュー"
+                subtitle="トップページの濃紺セクションでの見え方"
+                legend={[
+                  { num: "①", label: "年度" },
+                  { num: "②", label: "メダル色" },
+                  { num: "③", label: "大会名" },
+                  { num: "④", label: "種目・順位" },
+                  { num: "⑤", label: "選手名" },
+                ]}
+              >
+                {(showGuides) => (
+                  <div className="rounded-2xl bg-[#1f2937] p-5 text-white shadow-lg">
+                    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+                      <Trophy
+                        className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 opacity-15"
+                        aria-hidden
+                      />
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-0.5 text-[11px] font-bold",
+                            previewHighlight.rank === "gold"
+                              ? "bg-[#c9a961] text-[#1f2937]"
+                              : previewHighlight.rank === "silver"
+                                ? "bg-slate-200 text-[#1f2937]"
+                                : previewHighlight.rank === "bronze"
+                                  ? "bg-amber-700 text-white"
+                                  : "bg-enji text-white",
+                          )}
+                        >
+                          {previewHighlight.result || "結果"}
+                        </span>
+                        <PreviewPin num="②" show={showGuides} />
+                        <span className="font-display text-xs tracking-widest text-white/70">
+                          {previewHighlight.year}
+                        </span>
+                        <PreviewPin num="①" show={showGuides} />
+                      </div>
+                      <div className="mt-3 flex items-start gap-1.5">
+                        <PreviewPin num="③" show={showGuides} className="mt-0.5 shrink-0" />
+                        <p className="text-xs text-white/80">
+                          {previewHighlight.competition || "（大会名）"}
+                        </p>
+                      </div>
+                      <div className="mt-1 flex items-center gap-1.5">
+                        <PreviewPin num="④" show={showGuides} className="shrink-0" />
+                        <p className="font-serif text-base font-bold">
+                          {previewHighlight.event || "（種目）"}
+                        </p>
+                      </div>
+                      {previewHighlight.athlete && (
+                        <div className="mt-2 flex items-center gap-1.5">
+                          <PreviewPin num="⑤" show={showGuides} className="shrink-0" />
+                          <p className="text-xs text-white/75">{previewHighlight.athlete}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </AdminPreviewPanel>
+            )}
           </div>
         </div>
       )}

@@ -226,6 +226,69 @@ export type SupportConfig = {
   image: ImageSlot;
 };
 
+export type HomeSectionId =
+  | "news"
+  | "about"
+  | "highlights"
+  | "support"
+  | "sns"
+  | "recruitCta";
+
+export type SiteLayoutConfig = {
+  home?: {
+    /** トップページのセクション並び順 */
+    sectionOrder?: HomeSectionId[];
+    /** 非表示にするセクションID */
+    hiddenSections?: HomeSectionId[];
+    /** ヒーロー内テキスト・ボタンの横位置 */
+    heroTextAlign?: "left" | "center" | "right";
+    /** ヒーロー内テキスト・ボタンの縦位置（PC/横画面） */
+    heroVerticalAlign?: "bottom" | "center";
+    /** ヒーロー写真を毎回ランダム表示するか */
+    heroRandomize?: boolean;
+    /** ヒーロー写真の切替間隔（秒） */
+    heroIntervalSec?: number;
+    /** ヒーローの部章透かし表示 */
+    showCrestWatermark?: boolean;
+    /** ヒーローの100周年ロゴ透かし表示 */
+    show100thWatermark?: boolean;
+    /** ヒーロー下部のSCROLL表示 */
+    showScrollIndicator?: boolean;
+    /** 初回訪問時のオープニング演出 */
+    splashEnabled?: boolean;
+    splashDurationSec?: number;
+    /** 「千葉大学漕艇部とは」セクションの左右配置と写真 */
+    aboutLayout?: "image-left" | "image-right";
+    aboutImage?: HeroSlide;
+    showAboutBadge?: boolean;
+    /** 表示件数 */
+    newsCount?: number;
+    highlightsCount?: number;
+    /** 応援・ご支援カードの左右配置と写真 */
+    supportLayout?: "giving-left" | "fund-left";
+    supportFundImage?: HeroSlide;
+  };
+  about?: {
+    /** 部紹介（文章＋横流れ写真）と CLUB PROFILE の左右配置 */
+    introLayout?: "profile-right" | "profile-left";
+    /** CLUB PROFILE 上部の横流れフォトスライド写真一覧 */
+    introStripPhotos?: HeroSlide[];
+    /** 横流れフォトスライドのスピード */
+    introStripSpeed?: "slow" | "normal" | "fast";
+    /** 部員紹介グリッドのPC表示列数 */
+    memberColumns?: 3 | 4;
+  };
+  /** 各下層ページのヘッダー背景写真（空欄ならデフォルトの臙脂グラデーション） */
+  pageHeroes?: {
+    about?: string;
+    history?: string;
+    results?: string;
+    news?: string;
+    recruit?: string;
+    contact?: string;
+  };
+};
+
 export type SiteData = {
   site: SiteConfig;
   clubProfile: ClubProfile;
@@ -241,6 +304,7 @@ export type SiteData = {
   faqs: FAQ[];
   support: SupportConfig;
   news: NewsArticle[];
+  layout?: SiteLayoutConfig;
 };
 
 /* ---------- データ本体（content/site-data.json から読み込み） ---------- */
@@ -262,6 +326,7 @@ export const recruitSteps = data.recruitSteps;
 export const faqs: FAQ[] = data.faqs;
 export const support: SupportConfig = data.support;
 export const news: NewsArticle[] = data.news;
+export const layout: SiteLayoutConfig | undefined = data.layout;
 
 export const navItems = [
   { href: "/", label: "ホーム" },
@@ -343,6 +408,24 @@ export function getArticleGallery(article: NewsArticle): NewsPhoto[] {
     return [{ src: article.image.src, alt: article.image.alt }];
   }
   return [];
+}
+
+/** 部員一覧から「主将（Captain）」の役職を持つ部員のインデックスを返します */
+export function findCaptainMemberIndex(memberList: Member[]): number {
+  const exact = memberList.findIndex(
+    (m) => m.role.trim() === "主将" || /^captain$/i.test(m.role.trim()),
+  );
+  if (exact >= 0) return exact;
+  return memberList.findIndex((m) => m.role.includes("主将"));
+}
+
+/** 部員一覧から自動で現在の主将名を解決（該当者がいない場合はフォールバック値を返す） */
+export function resolveCaptainName(memberList: Member[], fallback: string): string {
+  const idx = findCaptainMemberIndex(memberList);
+  if (idx >= 0 && memberList[idx]?.name.trim()) {
+    return memberList[idx].name.trim();
+  }
+  return fallback;
 }
 
 /** 記事に含まれる写真枚数（トップギャラリー＋本文内の写真ブロック） */

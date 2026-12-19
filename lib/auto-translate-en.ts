@@ -1,21 +1,23 @@
-import type {
-  Competition,
-  FAQ,
-  HeroSlide,
-  Highlight,
-  HistoryChapter,
-  HistoryItem,
-  HistoryPhoto,
-  ImageSlot,
-  Member,
-  NewsArticle,
-  NewsBlock,
-  NewsPhoto,
-  RecruitPhoto,
-  ResultEntry,
-  ScheduleItem,
-  SeasonResults,
-  SiteData,
+import {
+  findCaptainMemberIndex,
+  type Competition,
+  type FAQ,
+  type HeroSlide,
+  type Highlight,
+  type HistoryChapter,
+  type HistoryItem,
+  type HistoryPhoto,
+  type ImageSlot,
+  type Member,
+  type NewsArticle,
+  type NewsBlock,
+  type NewsPhoto,
+  type RecruitPhoto,
+  type ResultEntry,
+  type ScheduleItem,
+  type SeasonResults,
+  type SiteData,
+  type SiteLayoutConfig,
 } from "@/lib/data";
 
 export type TranslationProvider = "gemini" | "deepl" | "mymemory" | "dictionary" | "none";
@@ -792,12 +794,18 @@ export async function syncEnglishSiteData(
     intro: [...nextJa.clubProfile.intro],
     mottos: nextJa.clubProfile.mottos.map((m) => ({ ...m })),
   };
-  const captainMemberIdx = nextJa.members.findIndex((m) => m.name.replace(/\s+/g, "") === nextJa.clubProfile.captain.replace(/\s+/g, ""));
-  if (captainMemberIdx >= 0 && nextJa.clubProfile.captain !== prevJa.clubProfile.captain) {
+  const roleCaptainIdx = findCaptainMemberIndex(nextJa.members);
+  const nameCaptainIdx = nextJa.members.findIndex(
+    (m) => m.name.replace(/\s+/g, "") === nextJa.clubProfile.captain.replace(/\s+/g, ""),
+  );
+  const captainMemberIdx = roleCaptainIdx >= 0 ? roleCaptainIdx : nameCaptainIdx;
+  const effectiveJaCaptain =
+    roleCaptainIdx >= 0 ? nextJa.members[roleCaptainIdx].name : nextJa.clubProfile.captain;
+  if (captainMemberIdx >= 0 && effectiveJaCaptain !== prevJa.clubProfile.captain) {
     // キャプテン名が部員一覧に一致する場合は同じローマ字名を使用（後段で反映）
     const matchedMember = nextJa.members[captainMemberIdx];
     syncText(
-      nextJa.clubProfile.captain,
+      effectiveJaCaptain,
       prevJa.clubProfile.captain,
       prevEn.clubProfile.captain,
       "club captain full name (Given Surname Romaji)",
@@ -808,7 +816,7 @@ export async function syncEnglishSiteData(
     );
   } else {
     syncText(
-      nextJa.clubProfile.captain,
+      effectiveJaCaptain,
       prevJa.clubProfile.captain,
       prevEn.clubProfile.captain,
       "club captain full name (Given Surname Romaji)",
@@ -1365,6 +1373,46 @@ export async function syncEnglishSiteData(
     return out;
   });
 
+  /* ----- 12. layout（サイト構成・配置設定の同期＋alt自動英訳） ----- */
+  let nextLayout: SiteLayoutConfig | undefined;
+  if (nextJa.layout) {
+    nextLayout = structuredClone(nextJa.layout);
+    const syncSlideAlt = (
+      slide: HeroSlide | undefined,
+      prevSlide: HeroSlide | undefined,
+      prevEnSlide: HeroSlide | undefined,
+      ctx: string,
+    ) => {
+      if (!slide) return;
+      syncText(slide.alt, prevSlide?.alt, prevEnSlide?.alt, ctx, (v) => {
+        slide.alt = v;
+      });
+    };
+    syncSlideAlt(
+      nextLayout.home?.aboutImage,
+      prevJa.layout?.home?.aboutImage,
+      prevEn.layout?.home?.aboutImage,
+      "home about section photo alt text",
+    );
+    syncSlideAlt(
+      nextLayout.home?.supportFundImage,
+      prevJa.layout?.home?.supportFundImage,
+      prevEn.layout?.home?.supportFundImage,
+      "support donation card photo alt text",
+    );
+    if (nextLayout.about?.introStripPhotos) {
+      nextLayout.about.introStripPhotos.forEach((p, idx) => {
+        const pIdx = prevJa.layout?.about?.introStripPhotos?.findIndex((x) => x.src === p.src) ?? -1;
+        syncSlideAlt(
+          p,
+          pIdx >= 0 ? prevJa.layout?.about?.introStripPhotos?.[pIdx] : prevJa.layout?.about?.introStripPhotos?.[idx],
+          pIdx >= 0 ? prevEn.layout?.about?.introStripPhotos?.[pIdx] : prevEn.layout?.about?.introStripPhotos?.[idx],
+          "club intro photo strip alt text",
+        );
+      });
+    }
+  }
+
   /* ----- キューに積まれた新規・変更テキストのみ一括翻訳 ----- */
   let provider: TranslationProvider = dictCount > 0 ? "dictionary" : "none";
   let warning: string | undefined;
@@ -1445,6 +1493,7 @@ export async function syncEnglishSiteData(
     faqs: nextFaqs,
     support: nextSupport,
     news: nextNews,
+    ...(nextLayout ? { layout: nextLayout } : {}),
   };
 
   return {

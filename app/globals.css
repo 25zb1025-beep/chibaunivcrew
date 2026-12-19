@@ -125,6 +125,22 @@
   }
 }
 
+/* 部紹介セクションの横流れフォトスライド */
+.intro-photo-track {
+  animation: marquee var(--intro-strip-duration, 36s) linear infinite;
+  will-change: transform;
+}
+.group\/strip:hover .intro-photo-track,
+.intro-photo-track.intro-photo-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-photo-track {
+    animation: none !important;
+  }
+}
+
 /* 同一セッション内の再読み込み・遷移時はハイドレーション前から即座に非表示 */
 html[data-splash-done="1"] .opening-splash {
   display: none !important;

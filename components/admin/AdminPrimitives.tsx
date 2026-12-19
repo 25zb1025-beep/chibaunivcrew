@@ -13,16 +13,24 @@ export function Field({
   label,
   hint,
   required,
+  guide,
   children,
 }: {
   label: string;
   hint?: string;
   required?: boolean;
+  /** プレビュー画面の対応番号バッジ（例: "①", "②"） */
+  guide?: string;
   children: ReactNode;
 }) {
   return (
     <label className="block">
-      <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+      <span className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink">
+        {guide && (
+          <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-enji px-1 text-[10px] font-bold leading-none text-white shadow-2xs">
+            {guide}
+          </span>
+        )}
         {label}
         {required && <span className="rounded bg-enji/10 px-1.5 py-0.5 text-[10px] text-enji">必須</span>}
       </span>

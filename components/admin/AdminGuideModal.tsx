@@ -86,8 +86,8 @@ export default function AdminGuideModal({
               {[
                 {
                   step: "STEP 1",
-                  title: "タブを選んで編集",
-                  body: "「お知らせ」「部員紹介」「戦績」など編集したいタブを開いて文章や写真を変更します。",
+                  title: "プレビューを見ながら編集",
+                  body: "各タブの右側プレビューと①②③対応ガイドを見ながら、文章・写真・サイト構成を直感的に編集できます。",
                 },
                 {
                   step: "STEP 2",
@@ -154,12 +154,12 @@ export default function AdminGuideModal({
             <div className="grid gap-2.5 sm:grid-cols-2">
               {[
                 {
-                  title: "① 部員紹介タブ",
-                  desc: "卒業生を削除 → 在校生の学年を1つ上げる → 新入部員を追加 → 上部の「部員数に反映」ボタンで人数を同期。",
+                  title: "① 部員紹介タブ（主将も自動連動）",
+                  desc: "卒業生を削除 → 学年繰り上げ → 新入部員追加 → 新主将の役職を「主将」にすると基本情報の主将も自動で切り替わります。",
                 },
                 {
-                  title: "② 基本情報・SNSタブ",
-                  desc: "新主将名・部員数・新歓Instagramアカウント（例：@chibarowing_shinkan20XX）を更新。",
+                  title: "② 基本情報・SNS／サイト構成タブ",
+                  desc: "部員数・新歓Instagram（例：@chibarowing_shinkan20XX）や、サイト全体のセクション順番・横流れスライド写真を更新。",
                 },
                 {
                   title: "③ 戦績タブ",

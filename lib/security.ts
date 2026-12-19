@@ -262,6 +262,20 @@ export function validateSiteDataSafety(data: SiteData): string | null {
   for (const slide of data.site.hero.slides ?? []) {
     if (!isSafeImageSrc(slide.src)) return `スライド画像パスが不正です: ${slide.src}`;
   }
+  if (data.layout) {
+    if (!isSafeImageSrc(data.layout.home?.aboutImage?.src)) {
+      return "トップページ「部について」画像のパスが不正です。";
+    }
+    if (!isSafeImageSrc(data.layout.home?.supportFundImage?.src)) {
+      return "ご支援カード画像のパスが不正です。";
+    }
+    for (const p of data.layout.about?.introStripPhotos ?? []) {
+      if (!isSafeImageSrc(p.src)) return `部紹介スライド画像のパスが不正です: ${p.src}`;
+    }
+    for (const [k, src] of Object.entries(data.layout.pageHeroes ?? {})) {
+      if (!isSafeImageSrc(src)) return `ページヘッダー画像(${k})のパスが不正です。`;
+    }
+  }
   for (const link of data.support?.eight?.links ?? []) {
     if (!isSafeLinkUrl(link.href)) return `ご支援リンクのURL形式が不正です: ${link.href}`;
   }

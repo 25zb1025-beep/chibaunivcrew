@@ -8,6 +8,7 @@ import ResultsTabs from "@/components/ResultsTabs";
 import { RecruitCta } from "@/components/Blocks";
 import { Container, SectionHeading } from "@/components/ui";
 import { seasonResults as canonicalSeasons, type Competition, type SeasonResults } from "@/lib/data";
+import { resolveLayoutConfig } from "@/lib/layout-config";
 import { useLocalizedArchiveResults, useLocalizedSiteData } from "@/lib/localized-data";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,8 @@ function getLatestRaceResult(
 
 export default function ResultsPageClient() {
   const { isEn } = useLang();
-  const { seasonResults } = useLocalizedSiteData();
+  const { seasonResults, layout } = useLocalizedSiteData();
+  const pageHeroes = resolveLayoutConfig(layout, isEn).pageHeroes;
   const archiveResults = useLocalizedArchiveResults();
   const latest = getLatestRaceResult(canonicalSeasons, seasonResults);
 
@@ -68,6 +70,7 @@ export default function ResultsPageClient() {
             : "最新のレース結果から、100年余の歴代大会記録まで掲載しています。"
         }
         crumbs={[{ label: isEn ? "Results" : "戦績" }]}
+        bgImage={pageHeroes.results}
       />
 
       {/* ===== 1. 最新のレース結果 ===== */}

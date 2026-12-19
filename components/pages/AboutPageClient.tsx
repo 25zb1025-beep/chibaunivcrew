@@ -1,20 +1,23 @@
 "use client";
 
 import { CalendarDays, Flag, MapPin, Sparkles, Trophy, Users } from "lucide-react";
+import IntroPhotoStrip from "@/components/IntroPhotoStrip";
 import { useLang } from "@/components/LanguageProvider";
 import MembersSection from "@/components/MembersSection";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ScheduleGallery from "@/components/ScheduleGallery";
-import SmartImage from "@/components/SmartImage";
 import { RecruitCta } from "@/components/Blocks";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { resolveLayoutConfig } from "@/lib/layout-config";
 import { useLocalizedMemberRaceResults, useLocalizedSiteData } from "@/lib/localized-data";
-import { external } from "@/lib/utils";
+import { cn, external } from "@/lib/utils";
 
 export default function AboutPageClient() {
   const { isEn } = useLang();
-  const { clubProfile, members, schedule, site } = useLocalizedSiteData();
+  const { clubProfile, members, schedule, site, layout: rawLayout } = useLocalizedSiteData();
+  const resolvedLayout = resolveLayoutConfig(rawLayout, isEn);
+  const aboutLayout = resolvedLayout.about;
   const memberRaceResults = useLocalizedMemberRaceResults();
 
   const info = [
@@ -63,43 +66,37 @@ export default function AboutPageClient() {
             : "1924年創部。江戸川の水面から、全国の舞台へ。"
         }
         crumbs={[{ label: isEn ? "About Us" : "部について" }]}
+        bgImage={resolvedLayout.pageHeroes.about}
       />
 
       {/* ===== 部紹介 ===== */}
       <section id="intro" className="scroll-mt-20 py-20 md:py-28">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-7">
+          <Reveal
+            className={cn(
+              "min-w-0 lg:col-span-7",
+              aboutLayout.introLayout === "profile-left" && "lg:order-2",
+            )}
+          >
             <SectionHeading en="INTRODUCTION" ja={isEn ? "Club Introduction" : "部紹介"} />
             <div className="mt-8 space-y-5 leading-loose text-ink/85">
               {clubProfile.intro.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              <SmartImage
-                image={{
-                  src: "/images/events/intercollege/02.jpg",
-                  alt: isEn
-                    ? "Men's Double Sculls racing at Toda Rowing Course"
-                    : "戸田ボートコースで力漕するダブルスカル",
-                }}
-                ratio="4/3"
-                className="rounded-2xl"
-                compact
-              />
-              <SmartImage
-                image={{
-                  src: "/images/events/ichikawa-cup/09.jpg",
-                  alt: isEn ? "Men's Eight rowing on the Edogawa River" : "江戸川を漕ぐエイト艇",
-                }}
-                ratio="4/3"
-                className="rounded-2xl"
-                compact
-              />
-            </div>
+            <IntroPhotoStrip
+              photos={aboutLayout.introStripPhotos}
+              speed={aboutLayout.introStripSpeed}
+            />
           </Reveal>
 
-          <Reveal delay={150} className="lg:col-span-5">
+          <Reveal
+            delay={150}
+            className={cn(
+              "lg:col-span-5",
+              aboutLayout.introLayout === "profile-left" && "lg:order-1",
+            )}
+          >
             <div className="rounded-3xl bg-paper p-6 md:p-8 lg:sticky lg:top-28">
               <p className="font-display text-sm tracking-[0.25em] text-enji">CLUB PROFILE</p>
               <dl className="mt-4 divide-y divide-black/5">
@@ -150,7 +147,11 @@ export default function AboutPageClient() {
               }
             />
           </Reveal>
-          <MembersSection members={members} memberRaceResults={memberRaceResults} />
+          <MembersSection
+            members={members}
+            memberRaceResults={memberRaceResults}
+            columns={aboutLayout.memberColumns}
+          />
           <div className="mt-12 flex justify-center">
             <ButtonLink href="/history" variant="secondary">
               {isEn ? "Explore Our History" : "部の歴史を見る"}

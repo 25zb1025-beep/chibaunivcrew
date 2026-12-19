@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { syncEnglishSiteData, type AutoTranslateSummary } from "@/lib/auto-translate-en";
-import type { SiteData } from "@/lib/data";
+import { resolveCaptainName, type SiteData } from "@/lib/data";
 import {
   loadLatestEnglishSiteData,
   loadLatestSiteData,
@@ -71,6 +71,15 @@ export async function POST(req: Request) {
       { status: 400, headers: NO_STORE_HEADERS },
     );
   }
+
+  // 主将名は部員紹介の「主将」役職メンバーから常に自動同期
+  body.data = {
+    ...body.data,
+    clubProfile: {
+      ...body.data.clubProfile,
+      captain: resolveCaptainName(body.data.members, body.data.clubProfile.captain),
+    },
+  };
 
   const images = Array.isArray(body.images) ? body.images : [];
   if (images.length > 20) {
