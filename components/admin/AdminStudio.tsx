@@ -60,7 +60,7 @@ const tabs: { id: TabId; label: string; Icon: typeof FileText; desc: string }[] 
   { id: "history", label: "部の歴史", Icon: BookOpen, desc: "1924年からの年表とアーカイブ写真の追加・編集" },
   { id: "recruit", label: "新歓・FAQ", Icon: Sparkles, desc: "入部ページの写真3枚・魅力・見学の流れ・よくある質問" },
   { id: "settings", label: "基本情報・SNS", Icon: Settings, desc: "部員数・新歓Instagram・トップ背景・千葉大学基金などのご支援情報（主将は部員紹介から自動連動）" },
-  { id: "layout", label: "サイト構成・配置", Icon: LayoutGrid, desc: "ページ全体のセクション順番・写真差し替え・左右配置・ロゴ透かし・横流れスライドを編集" },
+  { id: "layout", label: "サイト構成・配置", Icon: LayoutGrid, desc: "ページ全体のセクション順番・写真差し替え・左右配置・ロゴ透かし・部紹介フェード写真を編集" },
 ];
 
 export default function AdminStudio() {

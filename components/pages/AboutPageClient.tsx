@@ -71,23 +71,27 @@ export default function AboutPageClient() {
 
       {/* ===== 部紹介 ===== */}
       <section id="intro" className="scroll-mt-20 py-20 md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <Container className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal
             className={cn(
               "min-w-0 lg:col-span-7",
               aboutLayout.introLayout === "profile-left" && "lg:order-2",
             )}
           >
-            <SectionHeading en="INTRODUCTION" ja={isEn ? "Club Introduction" : "部紹介"} />
-            <div className="mt-8 space-y-5 leading-loose text-ink/85">
+            {/* 大きなフェード式スライドショー写真に「INTRODUCTION / 部紹介」を透明背景で重ねる */}
+            <IntroPhotoStrip
+              photos={aboutLayout.introStripPhotos}
+              speed={aboutLayout.introStripSpeed}
+              eyebrow="INTRODUCTION"
+              heading={isEn ? "Club Introduction" : "部紹介"}
+            />
+
+            {/* その下に通常のサイト背景で部紹介の文章を配置 */}
+            <div className="mt-8 space-y-5 leading-loose text-ink/85 md:mt-9">
               {clubProfile.intro.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
-            <IntroPhotoStrip
-              photos={aboutLayout.introStripPhotos}
-              speed={aboutLayout.introStripSpeed}
-            />
           </Reveal>
 
           <Reveal

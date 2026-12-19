@@ -1,201 +1,222 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type TouchEvent,
+} from "react";
 import type { HeroSlide } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useLang } from "./LanguageProvider";
 
-const SPEED_SECONDS: Record<"slow" | "normal" | "fast", number> = {
-  slow: 54,
-  normal: 36,
-  fast: 22,
+const FADE_INTERVAL_MS: Record<"slow" | "normal" | "fast", number> = {
+  slow: 8500,
+  normal: 6800,
+  fast: 4800,
 };
 
 /**
- * 部紹介（CLUB PROFILE上部）用の横流れフォトスライド。
- * - 複数枚の活動・レース写真が途切れなく滑らかに横へ流れます。
- * - ホバー／タップで一時停止でき、写真をクリックすると拡大ライトボックスで確認できます。
+ * 部紹介トップ用の大きなゆっくりフェード式スライドショー。
+ * - 写真の上に透明背景のまま「INTRODUCTION / 部紹介」を大きく重ねて印象的に見せます。
+ * - 下部インジケーター・左右端クリック・スマホのスワイプで手動切替も可能。
  */
 export default function IntroPhotoStrip({
   photos,
   speed = "normal",
+  eyebrow = "INTRODUCTION",
+  heading,
   className,
 }: {
   photos: HeroSlide[];
   speed?: "slow" | "normal" | "fast";
+  eyebrow?: string;
+  heading?: string;
   className?: string;
 }) {
   const { isEn } = useLang();
-  const [paused, setPaused] = useState(false);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
   const validPhotos = photos.filter((p) => Boolean(p.src));
+  const count = validPhotos.length;
+
+  const [active, setActive] = useState(0);
+  const [manualFade, setManualFade] = useState(false);
+  const [timerSeed, setTimerSeed] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const intervalMs = FADE_INTERVAL_MS[speed] ?? FADE_INTERVAL_MS.normal;
 
   useEffect(() => {
-    if (lightboxIdx === null || validPhotos.length === 0) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      if (e.key === "ArrowRight")
-        setLightboxIdx((i) => (i === null ? null : (i + 1) % validPhotos.length));
-      if (e.key === "ArrowLeft")
-        setLightboxIdx((i) => (i === null ? null : (i - 1 + validPhotos.length) % validPhotos.length));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [lightboxIdx, validPhotos.length]);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
-  if (validPhotos.length === 0) return null;
+  useEffect(() => {
+    if (count <= 1 || reducedMotion) return;
+    const id = window.setInterval(() => {
+      setManualFade(false);
+      setActive((prev) => (prev + 1) % count);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [count, intervalMs, reducedMotion, timerSeed]);
 
-  const durationSec = Math.max(
-    14,
-    Math.round((SPEED_SECONDS[speed] * validPhotos.length) / 8),
+  const goTo = useCallback(
+    (index: number) => {
+      if (count <= 1) return;
+      setManualFade(true);
+      setActive(((index % count) + count) % count);
+      setTimerSeed((s) => s + 1);
+    },
+    [count],
   );
 
-  const renderCard = (photo: HeroSlide, idx: number, keyPrefix: string) => (
-    <button
-      key={`${keyPrefix}-${photo.src}-${idx}`}
-      type="button"
-      onClick={() => setLightboxIdx(idx)}
-      aria-label={isEn ? `Enlarge photo: ${photo.alt}` : `写真を拡大表示：${photo.alt}`}
-      className="group/card relative aspect-[4/3] w-[210px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-paper shadow-[0_6px_20px_-8px_rgba(31,41,55,0.22)] ring-1 ring-black/8 transition-transform duration-500 hover:-translate-y-0.5 hover:ring-enji/45 focus-visible:outline-2 focus-visible:outline-enji sm:w-[248px] md:w-[268px]"
-    >
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes="(min-width: 768px) 268px, 220px"
-        style={{ objectPosition: photo.position ?? "center center" }}
-        className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover/card:opacity-100"
-      >
-        <Expand className="h-3.5 w-3.5" />
-      </span>
-    </button>
-  );
+  const goPrev = useCallback(() => goTo(active - 1), [active, goTo]);
+  const goNext = useCallback(() => goTo(active + 1), [active, goTo]);
+
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (count <= 1 || e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const onTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || count <= 1 || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  };
+
+  if (count === 0) return null;
 
   return (
-    <div className={cn("mt-9", className)}>
-      <div className="mb-2.5 flex items-center justify-between gap-2 text-[11px] text-nezumi">
-        <span className="font-display tracking-[0.22em] text-enji">CLUB GALLERY</span>
-        <button
-          type="button"
-          onClick={() => setPaused((v) => !v)}
-          aria-pressed={paused}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/10 bg-white/80 px-2.5 py-1 text-[10px] font-bold text-nezumi-dark transition hover:border-enji hover:text-enji dark:border-white/15 dark:bg-white/10"
-        >
-          {paused ? (
-            <>
-              <Play className="h-3 w-3" aria-hidden />
-              {isEn ? "Resume" : "再生"}
-            </>
-          ) : (
-            <>
-              <Pause className="h-3 w-3" aria-hidden />
-              {isEn ? "Pause" : "一時停止"}
-            </>
-          )}
-        </button>
-      </div>
-
-      {/* 無限横スクロール・フィルムストリップ（左右端をふんわりフェード） */}
-      <div
-        className="group/strip relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent_0%,black_4%,black_96%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_4%,black_96%,transparent_100%)]"
-      >
-        <div
-          className={cn(
-            "intro-photo-track flex w-max gap-3.5 sm:gap-4",
-            paused && "intro-photo-paused",
-          )}
-          style={{ ["--intro-strip-duration" as string]: `${durationSec}s` }}
-        >
-          <div className="flex shrink-0 gap-3.5 sm:gap-4">
-            {validPhotos.map((p, i) => renderCard(p, i, "a"))}
-          </div>
-          <div className="flex shrink-0 gap-3.5 sm:gap-4" aria-hidden="true">
-            {validPhotos.map((p, i) => renderCard(p, i, "b"))}
-          </div>
-        </div>
-      </div>
-
-      {/* 拡大ライトボックス */}
-      {lightboxIdx !== null && validPhotos[lightboxIdx] && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={isEn ? "Club photo viewer" : "部活動写真の拡大表示"}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm sm:p-6"
-          onClick={() => setLightboxIdx(null)}
-        >
+    <div
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      aria-roledescription="carousel"
+      aria-label={isEn ? "Club Introduction Photo Slideshow" : "部紹介フォトスライドショー"}
+      className={cn(
+        "relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-ink shadow-[0_14px_38px_-14px_rgba(20,33,61,0.28)] ring-1 ring-black/8 select-none sm:aspect-[16/9]",
+        className,
+      )}
+    >
+      {/* ゆっくり切り替わるクロスフェード写真レイヤー */}
+      {validPhotos.map((photo, idx) => {
+        const isCurrent = idx === active;
+        return (
           <div
-            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#111317] text-white shadow-2xl ring-1 ring-white/15"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
-              <p className="font-display text-xs tracking-[0.26em] text-[#f5dfa8]">
-                GALLERY · {lightboxIdx + 1} / {validPhotos.length}
-              </p>
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(null)}
-                aria-label={isEn ? "Close" : "閉じる"}
-                className="grid h-9 w-9 cursor-pointer place-items-center rounded-full bg-white/10 text-white transition hover:bg-enji"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black p-3 sm:p-6">
-              <img
-                src={validPhotos[lightboxIdx].src}
-                alt={validPhotos[lightboxIdx].alt}
-                className="max-h-[70vh] w-auto max-w-full rounded-lg object-contain"
-              />
-              {validPhotos.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIdx((i) =>
-                        i === null ? 0 : (i - 1 + validPhotos.length) % validPhotos.length,
-                      )
-                    }
-                    aria-label={isEn ? "Previous photo" : "前の写真"}
-                    className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/20 transition hover:bg-enji"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIdx((i) => (i === null ? 0 : (i + 1) % validPhotos.length))
-                    }
-                    aria-label={isEn ? "Next photo" : "次の写真"}
-                    className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/20 transition hover:bg-enji"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </>
-              )}
-            </div>
-            {validPhotos[lightboxIdx].alt && (
-              <div className="border-t border-white/10 px-5 py-3 text-center text-xs text-white/85 sm:text-sm">
-                {validPhotos[lightboxIdx].alt}
-              </div>
+            key={`${photo.src}-${idx}`}
+            aria-hidden={!isCurrent}
+            className={cn(
+              "pointer-events-none absolute inset-0 transition-opacity ease-in-out will-change-[opacity]",
+              manualFade ? "duration-700" : "duration-[2000ms]",
+              isCurrent ? "opacity-100" : "opacity-0",
             )}
+          >
+            <div
+              className={cn(
+                "relative h-full w-full will-change-transform",
+                !reducedMotion && "transition-transform duration-[8500ms] ease-out",
+                isCurrent && !reducedMotion ? "scale-[1.06]" : "scale-100",
+              )}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                priority={idx === 0}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                quality={88}
+                draggable={false}
+                style={{ objectPosition: photo.position ?? "center center" }}
+                className="object-cover"
+              />
+            </div>
           </div>
+        );
+      })}
+
+      {/* 写真は鮮明に見せつつ、左下の白文字を自然にくっきり浮かせる透明グラデーション */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/68 via-black/18 to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/42 via-transparent to-transparent"
+      />
+
+      {/* 左右端の目立たないクリック切替ゾーン */}
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label={isEn ? "Previous photo" : "前の写真"}
+            className="absolute inset-y-0 left-0 z-10 w-[22%] cursor-pointer bg-transparent focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label={isEn ? "Next photo" : "次の写真"}
+            className="absolute inset-y-0 right-0 z-10 w-[22%] cursor-pointer bg-transparent focus:outline-none"
+          />
+        </>
+      )}
+
+      {/* 写真上に透明背景でドーンと重ねる「INTRODUCTION / 部紹介」見出し */}
+      {heading && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 sm:p-8 md:p-10">
+          <div className="flex items-center gap-2.5">
+            <span className="h-[2px] w-7 bg-[#f3dc8b] shadow-xs sm:w-9" aria-hidden />
+            <p className="font-display text-xs font-medium tracking-[0.34em] text-[#f7e5b0] [text-shadow:0_2px_10px_rgba(0,0,0,0.8)] sm:text-sm">
+              {eyebrow}
+            </p>
+          </div>
+          <h2 className="mt-2 font-serif text-3xl font-bold tracking-wider text-white [text-shadow:0_4px_18px_rgba(0,0,0,0.75),0_1px_4px_rgba(0,0,0,0.65)] sm:text-4xl md:text-5xl">
+            {heading}
+          </h2>
+        </div>
+      )}
+
+      {/* 右下のさりげないインジケーター */}
+      {count > 1 && (
+        <div
+          role="tablist"
+          aria-label={isEn ? "Select introduction photo" : "部紹介写真の切り替え"}
+          className="absolute bottom-4 right-5 z-20 flex items-center gap-1.5 sm:bottom-6 sm:right-7"
+        >
+          {validPhotos.map((photo, idx) => {
+            const isCurrent = idx === active;
+            return (
+              <button
+                key={`${photo.src}-dot-${idx}`}
+                type="button"
+                role="tab"
+                aria-selected={isCurrent}
+                aria-label={isEn ? `Photo ${idx + 1}` : `写真 ${idx + 1}`}
+                onClick={() => goTo(idx)}
+                className="group cursor-pointer py-1 focus:outline-none"
+              >
+                <span
+                  className={cn(
+                    "block h-1 rounded-full transition-all duration-500",
+                    isCurrent
+                      ? "w-5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] sm:w-6"
+                      : "w-1.5 bg-white/45 group-hover:bg-white/80",
+                  )}
+                />
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

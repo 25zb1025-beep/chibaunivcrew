@@ -560,10 +560,10 @@ export default function LayoutEditor({
             </span>
             <div>
               <h3 className="font-serif text-base font-bold text-ink sm:text-lg">
-                「部について」ページ構成・横流れフォトスライド
+                「部について」ページ構成・部紹介フェードスライドショー
               </h3>
               <p className="text-[11px] text-nezumi">
-                CLUB PROFILE の左右配置、部員紹介の列数、部紹介で横に流れるスライド写真を編集できます。
+                CLUB PROFILE の左右配置、部員紹介の列数、部紹介トップでゆっくりフェード切替される写真を編集できます。
               </p>
             </div>
           </div>
@@ -581,16 +581,16 @@ export default function LayoutEditor({
                 ]}
               />
             </Field>
-            <Field label="横流れスライドの速度">
+            <Field label="フェード切替の速さ">
               <SelectInput
                 value={resolved.about.introStripSpeed}
                 onChange={(v) =>
                   patchAbout({ introStripSpeed: v as "slow" | "normal" | "fast" })
                 }
                 options={[
-                  { value: "slow", label: "ゆっくり" },
-                  { value: "normal", label: "標準" },
-                  { value: "fast", label: "速め" },
+                  { value: "slow", label: "とてもゆっくり（約8.5秒）" },
+                  { value: "normal", label: "ゆっくり標準（約6.8秒）" },
+                  { value: "fast", label: "やや速め（約4.8秒）" },
                 ]}
               />
             </Field>
@@ -609,7 +609,7 @@ export default function LayoutEditor({
           <div className="space-y-3 rounded-2xl bg-paper p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold text-ink">
-                横流れスライド写真（現在 {resolved.about.introStripPhotos.length}枚）
+                部紹介フェード写真（現在 {resolved.about.introStripPhotos.length}枚）
               </p>
               <div>
                 <input
@@ -741,7 +741,7 @@ export default function LayoutEditor({
             { num: "①", label: "セクション順番・ON/OFF" },
             { num: "②", label: "ヒーロー配置・透かし" },
             { num: "③", label: "写真・左右配置" },
-            { num: "④", label: "部紹介横流れスライド" },
+            { num: "④", label: "部紹介フェード写真" },
             { num: "⑤", label: "各ページヘッダー背景" },
           ]}
         >
@@ -891,33 +891,39 @@ export default function LayoutEditor({
                 </div>
               </div>
 
-              {/* 部紹介 横流れフォトスライド プレビュー */}
+              {/* 部紹介フェードバナー プレビュー */}
               <div className="space-y-2 rounded-2xl bg-white p-3 ring-1 ring-black/8">
                 <div className="flex items-center justify-between gap-2">
                   <p className="flex items-center gap-1.5 text-[11px] font-bold text-ink">
                     <ImageIcon className="h-3.5 w-3.5 text-enji" aria-hidden />
-                    部紹介 横流れスライド（{resolved.about.introStripPhotos.length}枚）
+                    部紹介フェードバナー（{resolved.about.introStripPhotos.length}枚）
                   </p>
                   <PreviewPin num="④" show={showGuides} />
                 </div>
-                <div className="flex gap-1.5 overflow-hidden">
-                  {resolved.about.introStripPhotos.slice(0, 5).map((p, i) => (
+                <div className="relative overflow-hidden rounded-xl bg-ink text-white">
+                  {resolved.about.introStripPhotos[0]?.src && (
                     <img
-                      key={`${p.src}-${i}`}
-                      src={resolvePreviewSrc(p.src, stagedPreviews)}
+                      src={resolvePreviewSrc(resolved.about.introStripPhotos[0].src, stagedPreviews)}
                       alt=""
-                      className="aspect-[4/3] w-16 shrink-0 rounded-lg object-cover ring-1 ring-black/10"
+                      className="aspect-[16/9] w-full object-cover opacity-80"
                     />
-                  ))}
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-3">
+                    <p className="font-display text-[8px] tracking-[0.28em] text-[#f7e5b0]">
+                      INTRODUCTION
+                    </p>
+                    <p className="font-serif text-base font-bold">部紹介</p>
+                  </div>
                 </div>
                 <p className="text-[10px] text-nezumi">
                   CLUB PROFILE：{resolved.about.introLayout === "profile-right" ? "右側" : "左側"} ／ 部員一覧：PC{" "}
-                  {resolved.about.memberColumns}列 ／ 速度：
+                  {resolved.about.memberColumns}列 ／ フェード速度：
                   {resolved.about.introStripSpeed === "slow"
-                    ? "ゆっくり"
+                    ? "とてもゆっくり"
                     : resolved.about.introStripSpeed === "fast"
-                      ? "速め"
-                      : "標準"}
+                      ? "やや速め"
+                      : "ゆっくり標準"}
                 </p>
               </div>
             </div>

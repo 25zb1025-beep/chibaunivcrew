@@ -159,7 +159,7 @@ export default function AdminGuideModal({
                 },
                 {
                   title: "② 基本情報・SNS／サイト構成タブ",
-                  desc: "部員数・新歓Instagram（例：@chibarowing_shinkan20XX）や、サイト全体のセクション順番・横流れスライド写真を更新。",
+                  desc: "部員数・新歓Instagram（例：@chibarowing_shinkan20XX）や、サイト全体のセクション順番・部紹介フェード写真を更新。",
                 },
                 {
                   title: "③ 戦績タブ",
