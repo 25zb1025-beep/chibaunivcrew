@@ -233,17 +233,17 @@ body {
   }
 }
 
-/* 管理画面 (/admin) は常に明るく編集しやすいライトトークンを維持 */
+/* 管理画面 (/admin) は公開サイトと同じ温かみのあるアイボリー×臙脂トーンで統一 */
 .admin-shell {
   color-scheme: light;
-  --surface-base: #f8f9fa;
-  --surface-paper: #f3f4f6;
-  --surface-card: #ffffff;
+  --surface-base: #f5f0e6;
+  --surface-paper: #efe8dc;
+  --surface-card: #fdfbf7;
   --fg-main: #1f2937;
   --fg-muted: #4b5563;
   --fg-subtle: #6b7280;
   --fg-enji: #7a2332;
-  background-color: #f8f9fa;
+  background-color: #f5f0e6;
   color: #1f2937;
 }
 

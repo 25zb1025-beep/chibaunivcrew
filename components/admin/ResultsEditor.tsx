@@ -146,7 +146,7 @@ export default function ResultsEditor({
       {subTab === "seasons" ? (
         <div className="space-y-5">
           {/* 年度タブ */}
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-black/8 bg-white p-3.5">
+          <div className="flex flex-wrap items-center gap-2 rounded-3xl border border-black/8 bg-[#fdfbf7] p-3.5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)]">
             {seasonResults.map((s, idx) => (
               <button
                 key={s.year}
@@ -198,7 +198,7 @@ export default function ResultsEditor({
                   onFocus={() => setPreviewCompIdx(cIdx)}
                   onClick={() => setPreviewCompIdx(cIdx)}
                   className={cn(
-                    "space-y-4 rounded-3xl border bg-white p-5 shadow-xs transition",
+                    "space-y-4 rounded-3xl border bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] transition",
                     cIdx === previewCompIdx
                       ? "border-enji/45 ring-2 ring-enji/15"
                       : "border-black/8",
@@ -343,6 +343,7 @@ export default function ResultsEditor({
                   <AdminPreviewPanel
                     title="大会結果カード ライブプレビュー"
                     subtitle="クリックした大会カードの実際の表示を確認できます"
+                    previewUrl="chibaunivcrew.vercel.app/results"
                     legend={[
                       { num: "①", label: "大会名" },
                       { num: "②", label: "日程・会場" },
@@ -462,7 +463,7 @@ export default function ResultsEditor({
                 onFocus={() => setPreviewHighlightIdx(idx)}
                 onClick={() => setPreviewHighlightIdx(idx)}
                 className={cn(
-                  "space-y-3 rounded-2xl border bg-white p-4 shadow-xs transition",
+                  "space-y-3 rounded-2xl border bg-[#fdfbf7] p-4 shadow-xs transition",
                   idx === previewHighlightIdx
                     ? "border-enji/45 ring-2 ring-enji/15"
                     : "border-black/8",
@@ -586,6 +587,7 @@ export default function ResultsEditor({
               <AdminPreviewPanel
                 title="主な実績カード ライブプレビュー"
                 subtitle="トップページの濃紺セクションでの見え方"
+                previewUrl="chibaunivcrew.vercel.app"
                 legend={[
                   { num: "①", label: "年度" },
                   { num: "②", label: "メダル色" },

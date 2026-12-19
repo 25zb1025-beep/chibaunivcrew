@@ -79,36 +79,49 @@ export function ScheduleEditor({
   const coverSrc = resolvePreviewSrc(current?.photos?.[0]?.src, stagedPreviews);
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-12">
-      {/* 左：イベント一覧 */}
-      <div className="max-h-[75vh] space-y-2 overflow-y-auto pr-0.5 xl:col-span-3">
-        {items.map((ev, idx) => (
-          <button
-            key={`${ev.month}-${ev.title}-${idx}`}
-            type="button"
-            onClick={() => setSelectedIdx(idx)}
-            className={cn(
-              "flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition",
-              idx === selectedIdx
-                ? "border-enji bg-enji-light/40 shadow-xs"
-                : "border-black/8 bg-white hover:border-enji/30",
-            )}
-          >
-            <div className="min-w-0">
-              <span className="text-[11px] font-bold text-enji">{ev.month}</span>
-              <p className="truncate text-xs font-bold text-ink">{ev.title}</p>
-            </div>
-            <span className="shrink-0 rounded-full bg-paper px-2 py-0.5 text-[10px] font-bold text-nezumi-dark">
-              {ev.photos?.length ?? 0}枚
+    <div className="space-y-5">
+      {/* 上部：横スクロール 年間イベントセレクター */}
+      <div className="rounded-3xl border border-black/8 bg-[#fdfbf7] p-4 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)]">
+        <div className="flex items-center gap-2">
+          <span className="inline-block h-4 w-1 rounded-full bg-enji" />
+          <p className="text-xs font-bold text-ink">
+            編集する年間イベントを選ぶ
+            <span className="ml-1.5 rounded-full bg-[#efe8dc] px-2 py-0.5 font-display text-[11px] font-semibold text-enji">
+              {items.length}件
             </span>
-          </button>
-        ))}
+          </p>
+        </div>
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1.5 [scrollbar-width:thin]">
+          {items.map((ev, idx) => (
+            <button
+              key={`${ev.month}-${ev.title}-${idx}`}
+              type="button"
+              onClick={() => setSelectedIdx(idx)}
+              className={cn(
+                "flex w-[178px] shrink-0 cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition",
+                idx === selectedIdx
+                  ? "border-enji bg-enji-light/45 shadow-sm ring-2 ring-enji/20"
+                  : "border-black/8 bg-white hover:border-enji/35",
+              )}
+            >
+              <div className="min-w-0">
+                <span className="text-[10.5px] font-bold text-enji">{ev.month}</span>
+                <p className="truncate text-xs font-bold text-ink">{ev.title}</p>
+              </div>
+              <span className="shrink-0 rounded-full bg-[#efe8dc] px-2 py-0.5 text-[10px] font-bold text-nezumi-dark">
+                {ev.photos?.length ?? 0}枚
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* 中央：編集フォーム */}
-      <div className="xl:col-span-5">
-        {current && (
-          <div className="space-y-5 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+      {/* 下部：広々2ペイン（左7列編集 ＋ 右5列プレビュー） */}
+      <div className="grid items-start gap-6 xl:grid-cols-12">
+        {/* 左：編集フォーム */}
+        <div className="xl:col-span-7">
+          {current && (
+            <div className="space-y-5 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_28px_-18px_rgba(20,33,61,0.18)] sm:p-6">
             <div className="grid gap-4 sm:grid-cols-3">
               <Field guide="①" label="時期">
                 <TextInput
@@ -261,11 +274,12 @@ export function ScheduleEditor({
       </div>
 
       {/* 右：年間スケジュール ライブプレビュー */}
-      <div className="xl:col-span-4">
+      <div className="xl:col-span-5">
         {current && (
           <AdminPreviewPanel
             title="年間スケジュール ライブプレビュー"
             subtitle="一覧カードとクリック時の詳細モーダルを確認できます"
+            previewUrl="chibaunivcrew.vercel.app/about#schedule"
             modes={[
               { id: "modal", label: "詳細モーダル" },
               { id: "card", label: "一覧カード" },
@@ -381,6 +395,7 @@ export function ScheduleEditor({
         )}
       </div>
     </div>
+    </div>
   );
 }
 
@@ -434,53 +449,64 @@ export function HistoryEditor({
   const previewPhotoSrc = resolvePreviewSrc(previewPhoto?.src, stagedPreviews);
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-12">
-      {/* 左：年表一覧 */}
-      <div className="space-y-2.5 xl:col-span-3">
-        <button
-          type="button"
-          onClick={addHistory}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-enji px-4 py-3 text-sm font-bold text-white shadow-xs hover:bg-enji-dark"
-        >
-          <Plus className="h-4 w-4" />
-          新しい年を追加
-        </button>
+    <div className="space-y-5">
+      {/* 上部：横スクロール 年表タイムラインセレクター＋追加バー */}
+      <div className="rounded-3xl border border-black/8 bg-[#fdfbf7] p-4 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-4 w-1 rounded-full bg-enji" />
+            <p className="text-xs font-bold text-ink">
+              編集する歴史の年を選ぶ
+              <span className="ml-1.5 rounded-full bg-[#efe8dc] px-2 py-0.5 font-display text-[11px] font-semibold text-enji">
+                {items.length}件
+              </span>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={addHistory}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-enji px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-enji-dark"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden />
+            新しい年を追加
+          </button>
+        </div>
 
-        <div className="max-h-[70vh] space-y-1.5 overflow-y-auto pr-1">
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1.5 [scrollbar-width:thin]">
           {items.map((h, idx) => (
             <button
               key={`${h.year}-${idx}`}
               type="button"
               onClick={() => setSelectedIdx(idx)}
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition",
+                "w-[168px] shrink-0 cursor-pointer rounded-2xl border px-3 py-2 text-left transition",
                 idx === selectedIdx
-                  ? "border-enji bg-enji-light/40"
-                  : "border-black/8 bg-white hover:border-enji/30",
+                  ? "border-enji bg-enji-light/45 shadow-sm ring-2 ring-enji/20"
+                  : "border-black/8 bg-white hover:border-enji/35",
               )}
             >
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display text-sm font-semibold text-enji">
-                    {h.yearLabel ?? h.year}
+              <div className="flex items-center gap-1.5">
+                <span className="font-display text-sm font-semibold text-enji">
+                  {h.yearLabel ?? h.year}
+                </span>
+                {h.major && (
+                  <span className="rounded bg-enji px-1.5 py-0.5 text-[9px] font-bold text-white">
+                    メイン
                   </span>
-                  {h.major && (
-                    <span className="rounded bg-enji px-1.5 py-0.5 text-[9px] font-bold text-white">
-                      メイン
-                    </span>
-                  )}
-                </div>
-                <p className="truncate text-xs font-bold text-ink">{h.title}</p>
+                )}
               </div>
+              <p className="mt-0.5 truncate text-[11.5px] font-bold text-ink">{h.title}</p>
             </button>
           ))}
         </div>
       </div>
 
-      {/* 中央：編集フォーム */}
-      <div className="xl:col-span-5">
-        {current && (
-          <div className="space-y-5 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+      {/* 下部：広々2ペイン（左7列編集 ＋ 右5列プレビュー） */}
+      <div className="grid items-start gap-6 xl:grid-cols-12">
+        {/* 左：編集フォーム */}
+        <div className="xl:col-span-7">
+          {current && (
+            <div className="space-y-5 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_28px_-18px_rgba(20,33,61,0.18)] sm:p-6">
             <div className="flex items-center justify-between border-b border-black/5 pb-4">
               <p className="font-serif text-base font-bold text-ink sm:text-lg">
                 {current.yearLabel ?? current.year}年：{current.title}
@@ -590,7 +616,7 @@ export function HistoryEditor({
       </div>
 
       {/* 右：年表タイムライン ライブプレビュー */}
-      <div className="xl:col-span-4">
+      <div className="xl:col-span-5">
         {current && (
           <AdminPreviewPanel
             title="部の歴史 ライブプレビュー"
@@ -599,6 +625,7 @@ export function HistoryEditor({
                 ? "大きな節目（常時展開）としての見え方"
                 : "サブの年（クリック展開カード）としての見え方"
             }
+            previewUrl="chibaunivcrew.vercel.app/history"
             legend={[
               { num: "①", label: "西暦・表示年" },
               { num: "②", label: "所属する章" },
@@ -686,6 +713,7 @@ export function HistoryEditor({
         )}
       </div>
     </div>
+    </div>
   );
 }
 
@@ -726,7 +754,7 @@ export function RecruitEditor({
         {/* 新歓写真3枚 */}
         <section
           onClick={() => setPreviewSection("photos")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs text-white">
@@ -787,7 +815,7 @@ export function RecruitEditor({
         {/* 漕艇部の魅力4カード */}
         <section
           onClick={() => setPreviewSection("points")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs text-white">
@@ -824,7 +852,7 @@ export function RecruitEditor({
         {/* 見学の流れ */}
         <section
           onClick={() => setPreviewSection("steps")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs text-white">
@@ -863,7 +891,7 @@ export function RecruitEditor({
         {/* よくある質問（FAQ） */}
         <section
           onClick={() => setPreviewSection("faqs")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
@@ -924,6 +952,7 @@ export function RecruitEditor({
         <AdminPreviewPanel
           title="新歓・FAQ ライブプレビュー"
           subtitle="各セクションの実際の表示を切り替えて確認できます"
+          previewUrl="chibaunivcrew.vercel.app/recruit"
           modes={[
             { id: "photos", label: "①写真" },
             { id: "points", label: "②魅力" },
@@ -1114,7 +1143,7 @@ export function SettingsEditor({
         {/* 部プロフィール */}
         <section
           onClick={() => setPreviewMode("profile")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs text-white">
@@ -1187,7 +1216,7 @@ export function SettingsEditor({
         {/* SNS・連絡先 */}
         <section
           onClick={() => setPreviewMode("sns")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs text-white">
@@ -1270,7 +1299,7 @@ export function SettingsEditor({
         {/* トップ画面スライドショー */}
         <section
           onClick={() => setPreviewMode("hero")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1377,7 +1406,7 @@ export function SettingsEditor({
         {/* ご支援セクション（Giving Campaign & 千葉大学基金） */}
         <section
           onClick={() => setPreviewMode("support")}
-          className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6"
+          className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6"
         >
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs text-white">
@@ -1497,6 +1526,7 @@ export function SettingsEditor({
         <AdminPreviewPanel
           title="基本情報・SNS ライブプレビュー"
           subtitle="各ブロックの本番表示をリアルタイムで確認できます"
+          previewUrl="chibaunivcrew.vercel.app/about"
           modes={[
             { id: "profile", label: "①基本情報" },
             { id: "sns", label: "②SNS" },

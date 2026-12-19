@@ -23,12 +23,20 @@ import type { MemberRaceRecord } from "@/lib/member-results";
 import { cn } from "@/lib/utils";
 import { useLang } from "./LanguageProvider";
 
-type FilterKey = "all" | "officer" | "3" | "2" | "1";
+type FilterKey = "all" | "officer" | "rower" | "manager" | "4" | "3" | "2" | "1";
 
 const INITIAL_VISIBLE_RESULTS = 4;
 
-function matchesGrade(grade: string, yearDigit: "3" | "2" | "1"): boolean {
+function matchesGrade(grade: string, yearDigit: "4" | "3" | "2" | "1"): boolean {
   return grade.trim().startsWith(yearDigit);
+}
+
+function gradeRank(grade: string): number {
+  const g = grade.trim();
+  if (/院2|M2|Master'?s?\s*2/i.test(g)) return 6;
+  if (/院1|M1|Master'?s?\s*1/i.test(g)) return 5;
+  const m = g.match(/(\d)/);
+  return m ? Number(m[1]) : 0;
 }
 
 function isManagerRole(role: string): boolean {
@@ -66,11 +74,38 @@ export default function MembersSection({
     [members],
   );
 
+  /** 幹部は登録順のまま、漕手・マネージャーはそれぞれ学年順（上級生→下級生）に自動整列 */
+  const grouped = useMemo(() => {
+    const officers = indexedMembers.filter(({ member }) => member.officer);
+    const rowers = indexedMembers
+      .filter(({ member }) => !member.officer && !isManagerRole(member.role))
+      .sort(
+        (a, b) =>
+          gradeRank(b.member.grade) - gradeRank(a.member.grade) ||
+          a.originalIndex - b.originalIndex,
+      );
+    const managers = indexedMembers
+      .filter(({ member }) => !member.officer && isManagerRole(member.role))
+      .sort(
+        (a, b) =>
+          gradeRank(b.member.grade) - gradeRank(a.member.grade) ||
+          a.originalIndex - b.originalIndex,
+      );
+    return { officers, rowers, managers };
+  }, [indexedMembers]);
+
+  const orderedAll = useMemo(
+    () => [...grouped.officers, ...grouped.rowers, ...grouped.managers],
+    [grouped],
+  );
+
   const filtered = useMemo(() => {
-    if (filter === "all") return indexedMembers;
-    if (filter === "officer") return indexedMembers.filter(({ member }) => member.officer);
-    return indexedMembers.filter(({ member }) => matchesGrade(member.grade, filter));
-  }, [filter, indexedMembers]);
+    if (filter === "all") return orderedAll;
+    if (filter === "officer") return grouped.officers;
+    if (filter === "rower") return grouped.rowers;
+    if (filter === "manager") return grouped.managers;
+    return orderedAll.filter(({ member }) => matchesGrade(member.grade, filter));
+  }, [filter, grouped, orderedAll]);
 
   const activeEntry = activeIndex !== null ? filtered[activeIndex] ?? null : null;
   const activeMember = activeEntry?.member ?? null;
@@ -100,13 +135,140 @@ export default function MembersSection({
     };
   }, [activeIndex, filtered.length]);
 
+  const hasGrade4 = members.some((m) => matchesGrade(m.grade, "4"));
+
   const tabs: { key: FilterKey; label: string; count: number }[] = [
     { key: "all", label: isEn ? "All" : "全員", count: members.length },
-    { key: "officer", label: isEn ? "Officers" : "幹部", count: members.filter((m) => m.officer).length },
+    { key: "officer", label: isEn ? "Officers" : "幹部", count: grouped.officers.length },
+    { key: "rower", label: isEn ? "Rowers" : "漕手", count: grouped.rowers.length },
+    { key: "manager", label: isEn ? "Managers" : "マネージャー", count: grouped.managers.length },
+    ...(hasGrade4
+      ? [
+          {
+            key: "4" as const,
+            label: isEn ? "4th Year" : "4年",
+            count: members.filter((m) => matchesGrade(m.grade, "4")).length,
+          },
+        ]
+      : []),
     { key: "3", label: isEn ? "3rd Year" : "3年", count: members.filter((m) => matchesGrade(m.grade, "3")).length },
     { key: "2", label: isEn ? "2nd Year" : "2年", count: members.filter((m) => matchesGrade(m.grade, "2")).length },
     { key: "1", label: isEn ? "1st Year" : "1年", count: members.filter((m) => matchesGrade(m.grade, "1")).length },
   ];
+
+  const gridClass = cn(
+    "grid grid-cols-2 gap-4 md:gap-6",
+    columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
+  );
+
+  const renderMemberCard = (
+    { member: m, originalIndex }: { member: Member; originalIndex: number },
+    flatIndex: number,
+  ) => (
+    <button
+      key={`${m.name}-${originalIndex}`}
+      type="button"
+      onClick={() => setActiveIndex(flatIndex)}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white text-left shadow-[0_2px_16px_rgba(31,41,55,0.06)] ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-enji/30 focus-visible:outline-2 focus-visible:outline-enji"
+    >
+      {/* 1:1 写真枠（各写真に合わせて顔が見えやすい object-position を設定） */}
+      <div className="relative aspect-square w-full overflow-hidden bg-paper">
+        {m.image.src ? (
+          <div className="relative h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
+            <div
+              className="relative h-full w-full"
+              style={
+                m.image.cardScale
+                  ? {
+                      transform: `scale(${m.image.cardScale})`,
+                      transformOrigin: m.image.position ?? "50% 50%",
+                    }
+                  : undefined
+              }
+            >
+              <Image
+                src={m.image.src}
+                alt={m.image.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover"
+                style={{ objectPosition: m.image.position ?? "50% 35%" }}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-nezumi">
+            <UserRound className="h-10 w-10" aria-hidden />
+          </div>
+        )}
+
+        {/* 役職バッジ */}
+        <span
+          className={cn(
+            "absolute left-3 top-3 rounded-full px-3 py-0.5 text-[11px] font-bold shadow",
+            roleBadgeClass(m, true),
+          )}
+        >
+          {m.role}
+        </span>
+
+        {/* ホバー時の「詳細を見る」ピル */}
+        <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold text-white opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
+          {isEn ? "View Profile →" : "詳しく見る →"}
+        </span>
+      </div>
+
+      {/* 情報欄（役職・名前・学年・所属学部） */}
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <p className={cn("text-[11px] font-bold tracking-wider", roleLabelTextClass(m))}>
+          {m.role}
+        </p>
+        <p className="mt-0.5 font-serif text-base font-bold text-ink transition-colors group-hover:text-enji md:text-lg">
+          {m.name}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-nezumi-dark">
+          <span className="rounded-md bg-paper px-2 py-0.5 font-bold text-ink/80 ring-1 ring-black/5">
+            {m.grade}
+          </span>
+          <span>{m.faculty}</span>
+        </div>
+      </div>
+    </button>
+  );
+
+  const sectionGroups: {
+    key: string;
+    en: string;
+    ja: string;
+    accent: string;
+    items: { member: Member; originalIndex: number }[];
+    offset: number;
+  }[] = [
+    {
+      key: "officers",
+      en: "OFFICERS",
+      ja: isEn ? "Officers" : "幹部",
+      accent: "bg-enji",
+      items: grouped.officers,
+      offset: 0,
+    },
+    {
+      key: "rowers",
+      en: "ROWERS",
+      ja: isEn ? "Rowers" : "漕手",
+      accent: "bg-ink dark:bg-white/60",
+      items: grouped.rowers,
+      offset: grouped.officers.length,
+    },
+    {
+      key: "managers",
+      en: "MANAGERS",
+      ja: isEn ? "Managers" : "マネージャー",
+      accent: "bg-[#8c6b28]",
+      items: grouped.managers,
+      offset: grouped.officers.length + grouped.rowers.length,
+    },
+  ].filter((g) => g.items.length > 0);
 
   return (
     <>
@@ -131,92 +293,42 @@ export default function MembersSection({
             <span className="ml-1 font-display opacity-75">({tab.count})</span>
           </button>
         ))}
-        <span className="ml-auto hidden text-xs text-nezumi sm:inline">
+        <span className="ml-auto hidden text-xs text-nezumi xl:inline">
           {isEn
             ? "Click any member to view their profile & race results"
             : "各部員をクリックするとプロフィール・大会実績を表示します"}
         </span>
       </div>
 
-      {/* 部員カードグリッド */}
-      <div
-        className={cn(
-          "mt-8 grid grid-cols-2 gap-4 md:gap-6",
-          columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
-        )}
-      >
-        {filtered.map(({ member: m, originalIndex }, idx) => (
-          <button
-            key={`${m.name}-${originalIndex}`}
-            type="button"
-            onClick={() => setActiveIndex(idx)}
-            className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white text-left shadow-[0_2px_16px_rgba(31,41,55,0.06)] ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-enji/30 focus-visible:outline-2 focus-visible:outline-enji"
-          >
-            {/* 1:1 写真枠（各写真に合わせて顔が見えやすい object-position を設定） */}
-            <div className="relative aspect-square w-full overflow-hidden bg-paper">
-              {m.image.src ? (
-                <div className="relative h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
-                  <div
-                    className="relative h-full w-full"
-                    style={
-                      m.image.cardScale
-                        ? {
-                            transform: `scale(${m.image.cardScale})`,
-                            transformOrigin: m.image.position ?? "50% 50%",
-                          }
-                        : undefined
-                    }
-                  >
-                    <Image
-                      src={m.image.src}
-                      alt={m.image.alt}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, 50vw"
-                      className="object-cover"
-                      style={{ objectPosition: m.image.position ?? "50% 35%" }}
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-nezumi">
-                  <UserRound className="h-10 w-10" aria-hidden />
-                </div>
-              )}
-
-              {/* 役職バッジ */}
-              <span
-                className={cn(
-                  "absolute left-3 top-3 rounded-full px-3 py-0.5 text-[11px] font-bold shadow",
-                  roleBadgeClass(m, true),
-                )}
-              >
-                {m.role}
-              </span>
-
-              {/* ホバー時の「詳細を見る」ピル */}
-              <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold text-white opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
-                {isEn ? "View Profile →" : "詳しく見る →"}
-              </span>
-            </div>
-
-            {/* 情報欄（役職・名前・学年・所属学部） */}
-            <div className="flex flex-1 flex-col p-4 md:p-5">
-              <p className={cn("text-[11px] font-bold tracking-wider", roleLabelTextClass(m))}>
-                {m.role}
-              </p>
-              <p className="mt-0.5 font-serif text-base font-bold text-ink transition-colors group-hover:text-enji md:text-lg">
-                {m.name}
-              </p>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-nezumi-dark">
-                <span className="rounded-md bg-paper px-2 py-0.5 font-bold text-ink/80 ring-1 ring-black/5">
-                  {m.grade}
+      {/* 部員カード一覧（「全員」表示時は 幹部 → 漕手(学年順) → マネージャー(学年順) の3グループ表示） */}
+      {filter === "all" ? (
+        <div className="mt-10 space-y-12">
+          {sectionGroups.map((group) => (
+            <div key={group.key}>
+              <div className="mb-5 flex items-center gap-3">
+                <span className={cn("h-5 w-1 shrink-0 rounded-full", group.accent)} aria-hidden />
+                <h3 className="font-serif text-lg font-bold text-ink md:text-xl">{group.ja}</h3>
+                <span className="font-display text-[11px] tracking-[0.24em] text-nezumi">
+                  {group.en}
                 </span>
-                <span>{m.faculty}</span>
+                <span className="rounded-full bg-paper px-2.5 py-0.5 font-display text-[11px] font-semibold text-nezumi-dark ring-1 ring-black/5">
+                  {group.items.length}
+                </span>
+                <span className="h-px flex-1 bg-black/8 dark:bg-white/10" aria-hidden />
+              </div>
+              <div className={gridClass}>
+                {group.items.map((entry, localIdx) =>
+                  renderMemberCard(entry, group.offset + localIdx),
+                )}
               </div>
             </div>
-          </button>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div className={cn("mt-8", gridClass)}>
+          {filtered.map((entry, idx) => renderMemberCard(entry, idx))}
+        </div>
+      )}
 
       {/* ===== 部員詳細モーダル ===== */}
       {activeMember && activeIndex !== null && (

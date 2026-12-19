@@ -2334,22 +2334,6 @@
       "highSchool": "船橋東高校"
     },
     {
-      "name": "藤井 心遥",
-      "kana": "ふじい こはる",
-      "role": "マネージャー",
-      "grade": "3年",
-      "faculty": "文学部",
-      "department": "文学部 人文学科 日本・ユーラシア文化コース",
-      "highSchool": "福岡県立小倉南高等学校",
-      "sportsHistory": "バレー部（中・高）",
-      "bio": "中高バレー部でポテンシャルはピカイチ！愛嬌全開の愛されキャラで、その場にいるだけでみんなが明るくなります。やる気なら誰にも負けません！",
-      "image": {
-        "src": "/images/members/fujii.jpg",
-        "alt": "藤井 心遥",
-        "position": "50% 42%"
-      }
-    },
-    {
       "name": "工藤 楓雅",
       "kana": "くどう ふうが",
       "role": "漕手",
@@ -2364,21 +2348,6 @@
         "alt": "工藤 楓雅",
         "position": "50% 59%",
         "cardScale": 1.5
-      }
-    },
-    {
-      "name": "石井 朝陽",
-      "kana": "いしい あさひ",
-      "role": "マネージャー",
-      "grade": "3年",
-      "faculty": "理学部",
-      "department": "理学部 生物学科",
-      "highSchool": "成田高校",
-      "bio": "元漕手　現マネージャー(?)\n成田が生んでしまった変わり者。石井朝陽を“石井朝陽”以外の言葉で形容するのは不可能に等しい。\n通常の練習では激レアキャラクターと化しているが、合宿やイベント事には必ず駆けつける。",
-      "image": {
-        "src": "/images/members/ishii.jpg",
-        "alt": "石井 朝陽",
-        "position": "50% 35%"
       }
     },
     {
@@ -2432,22 +2401,6 @@
       }
     },
     {
-      "name": "渡邊 結衣",
-      "kana": "わたなべ ゆい",
-      "role": "マネージャー",
-      "grade": "1年",
-      "faculty": "園芸学部",
-      "department": "園芸学部 緑地環境学科",
-      "highSchool": "新潟高等学校",
-      "hobbies": "平日の朝極限まで寝るためのお弁当の作り置き",
-      "bio": "趣味は平日の朝極限まで寝るためのお弁当の作り置きです。ボート部でもいっぱいご飯作ります！",
-      "image": {
-        "src": "/images/members/photo-mxkp8t01.jpg",
-        "alt": "渡邊 結衣",
-        "position": "36% 26%"
-      }
-    },
-    {
       "name": "鈴木 陽莉",
       "kana": "すずき ひまり",
       "role": "漕手",
@@ -2462,21 +2415,6 @@
         "src": "/images/members/suzuki.jpg",
         "alt": "鈴木 陽莉",
         "position": "50% 45%"
-      }
-    },
-    {
-      "name": "本間 太陽",
-      "kana": "ほんま たいよう",
-      "role": "マネージャー",
-      "grade": "1年",
-      "faculty": "教育学部",
-      "department": "教育学部 中学校コース 数学科",
-      "highSchool": "新潟高校",
-      "bio": "4年間よろしくお願いします！",
-      "image": {
-        "src": "/images/members/honma.jpg",
-        "alt": "本間 太陽",
-        "position": "52% 48%"
       }
     },
     {
@@ -2508,6 +2446,68 @@
         "src": "/images/members/nakamura.jpg",
         "alt": "中村 健太郎",
         "position": "50% 42%"
+      }
+    },
+    {
+      "name": "藤井 心遥",
+      "kana": "ふじい こはる",
+      "role": "マネージャー",
+      "grade": "3年",
+      "faculty": "文学部",
+      "department": "文学部 人文学科 日本・ユーラシア文化コース",
+      "highSchool": "福岡県立小倉南高等学校",
+      "sportsHistory": "バレー部（中・高）",
+      "bio": "中高バレー部でポテンシャルはピカイチ！愛嬌全開の愛されキャラで、その場にいるだけでみんなが明るくなります。やる気なら誰にも負けません！",
+      "image": {
+        "src": "/images/members/fujii.jpg",
+        "alt": "藤井 心遥",
+        "position": "50% 42%"
+      }
+    },
+    {
+      "name": "石井 朝陽",
+      "kana": "いしい あさひ",
+      "role": "マネージャー",
+      "grade": "3年",
+      "faculty": "理学部",
+      "department": "理学部 生物学科",
+      "highSchool": "成田高校",
+      "bio": "元漕手　現マネージャー(?)\n成田が生んでしまった変わり者。石井朝陽を“石井朝陽”以外の言葉で形容するのは不可能に等しい。\n通常の練習では激レアキャラクターと化しているが、合宿やイベント事には必ず駆けつける。",
+      "image": {
+        "src": "/images/members/ishii.jpg",
+        "alt": "石井 朝陽",
+        "position": "50% 35%"
+      }
+    },
+    {
+      "name": "渡邊 結衣",
+      "kana": "わたなべ ゆい",
+      "role": "マネージャー",
+      "grade": "1年",
+      "faculty": "園芸学部",
+      "department": "園芸学部 緑地環境学科",
+      "highSchool": "新潟高等学校",
+      "hobbies": "平日の朝極限まで寝るためのお弁当の作り置き",
+      "bio": "趣味は平日の朝極限まで寝るためのお弁当の作り置きです。ボート部でもいっぱいご飯作ります！",
+      "image": {
+        "src": "/images/members/photo-mxkp8t01.jpg",
+        "alt": "渡邊 結衣",
+        "position": "36% 26%"
+      }
+    },
+    {
+      "name": "本間 太陽",
+      "kana": "ほんま たいよう",
+      "role": "マネージャー",
+      "grade": "1年",
+      "faculty": "教育学部",
+      "department": "教育学部 中学校コース 数学科",
+      "highSchool": "新潟高校",
+      "bio": "4年間よろしくお願いします！",
+      "image": {
+        "src": "/images/members/honma.jpg",
+        "alt": "本間 太陽",
+        "position": "52% 48%"
       }
     }
   ],

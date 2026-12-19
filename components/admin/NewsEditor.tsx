@@ -344,19 +344,30 @@ export default function NewsEditor({
   const coverPreview = current ? resolvePreviewSrc(current.image.src, stagedPreviews) : undefined;
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-12">
-      {/* 左：記事一覧 */}
-      <div className="space-y-3 xl:col-span-3">
-        <button
-          type="button"
-          onClick={addArticle}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-enji px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-enji-dark"
-        >
-          <Plus className="h-4 w-4" aria-hidden />
-          新しいお知らせを書く
-        </button>
+    <div className="space-y-5">
+      {/* 上部：横スクロール記事セレクター＋新規作成バー */}
+      <div className="rounded-3xl border border-black/8 bg-[#fdfbf7] p-4 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-4 w-1 rounded-full bg-enji" />
+            <p className="text-xs font-bold text-ink">
+              編集する記事を選ぶ
+              <span className="ml-1.5 rounded-full bg-[#efe8dc] px-2 py-0.5 font-display text-[11px] font-semibold text-enji">
+                {items.length}件
+              </span>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={addArticle}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-enji px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-enji-dark"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden />
+            新しいお知らせを書く
+          </button>
+        </div>
 
-        <div className="max-h-[72vh] space-y-2 overflow-y-auto pr-0.5">
+        <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1.5 [scrollbar-width:thin]">
           {items.map((article, idx) => {
             const thumb = resolvePreviewSrc(article.image.src, stagedPreviews);
             const active = idx === selectedIdx;
@@ -367,17 +378,17 @@ export default function NewsEditor({
                 type="button"
                 onClick={() => setSelectedIdx(idx)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-3 rounded-2xl border p-3 text-left transition",
+                  "flex w-[240px] shrink-0 cursor-pointer items-center gap-3 rounded-2xl border p-2.5 text-left transition",
                   active
-                    ? "border-enji bg-enji-light/40 shadow-xs"
-                    : "border-black/8 bg-white hover:border-enji/30",
+                    ? "border-enji bg-enji-light/45 shadow-sm ring-2 ring-enji/20"
+                    : "border-black/8 bg-white hover:border-enji/35",
                 )}
               >
-                <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl bg-paper">
+                <div className="relative h-12 w-14 shrink-0 overflow-hidden rounded-xl bg-paper">
                   {thumb && <img src={thumb} alt="" className="h-full w-full object-cover" />}
                   {photoCount >= 2 && (
-                    <span className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 rounded bg-black/70 px-1 py-0.5 text-[9px] font-bold text-white">
-                      <Camera className="h-2.5 w-2.5" aria-hidden />
+                    <span className="absolute bottom-0.5 right-0.5 inline-flex items-center gap-0.5 rounded bg-black/70 px-1 py-0.5 text-[8.5px] font-bold text-white">
+                      <Camera className="h-2 w-2" aria-hidden />
                       {photoCount}
                     </span>
                   )}
@@ -387,9 +398,11 @@ export default function NewsEditor({
                     <span className="rounded bg-enji/10 px-1.5 py-0.5 font-bold text-enji">
                       {article.category}
                     </span>
-                    <span className="text-nezumi">{article.date}</span>
+                    <span className="truncate font-display text-nezumi">{article.date}</span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-xs font-bold text-ink">{article.title}</p>
+                  <p className="mt-1 line-clamp-2 text-[11.5px] font-bold leading-snug text-ink">
+                    {article.title}
+                  </p>
                 </div>
               </button>
             );
@@ -397,10 +410,12 @@ export default function NewsEditor({
         </div>
       </div>
 
-      {/* 中央：記事エディター */}
-      <div className="xl:col-span-5">
-        {current ? (
-          <div className="space-y-6 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+      {/* 下部：広々2ペイン（左7列エディター ＋ 右5列ブラウザプレビュー） */}
+      <div className="grid items-start gap-6 xl:grid-cols-12">
+        {/* 左：記事エディター */}
+        <div className="xl:col-span-7">
+          {current ? (
+            <div className="space-y-6 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_28px_-18px_rgba(20,33,61,0.18)] sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 pb-4">
               <div>
                 <p className="text-xs font-bold text-enji">お知らせ記事を編集</p>
@@ -700,18 +715,23 @@ export default function NewsEditor({
             </div>
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-black/15 bg-white p-10 text-center text-sm text-nezumi">
+          <div className="rounded-3xl border border-dashed border-black/15 bg-[#fdfbf7] p-10 text-center text-sm text-nezumi">
             「新しいお知らせを書く」を押して記事を作成してください。
           </div>
         )}
       </div>
 
       {/* 右：リアルタイムプレビュー＋番号対応ガイド */}
-      <div className="xl:col-span-4">
+      <div className="xl:col-span-5">
         {current && (
           <AdminPreviewPanel
             title="お知らせ ライブプレビュー"
             subtitle="一覧カードと記事ページ両方の見た目を確認できます"
+            previewUrl={
+              previewMode === "card"
+                ? "chibaunivcrew.vercel.app/news"
+                : `chibaunivcrew.vercel.app/news/${current.id}`
+            }
             modes={[
               { id: "detail", label: "記事詳細ページ" },
               { id: "card", label: "一覧カード（トップ等）" },
@@ -922,6 +942,7 @@ export default function NewsEditor({
             }
           </AdminPreviewPanel>
         )}
+      </div>
       </div>
     </div>
   );

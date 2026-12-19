@@ -155,7 +155,7 @@ export default function LayoutEditor({
       {/* 左：サイト構成・オブジェクト配置コントロール */}
       <div className="space-y-6 xl:col-span-7">
         {/* 上部リセットバー */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-enji/15 bg-white p-4 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-enji/15 bg-[#fdfbf7] p-4 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)]">
           <div className="flex items-center gap-2.5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-enji-light text-enji">
               <LayoutGrid className="h-4 w-4" aria-hidden />
@@ -180,7 +180,7 @@ export default function LayoutEditor({
         </div>
 
         {/* 1. トップページのセクション順番・表示ON/OFF */}
-        <section className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+        <section className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6">
           <div className="flex items-center gap-2">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs font-bold text-white">
               ①
@@ -267,7 +267,7 @@ export default function LayoutEditor({
         </section>
 
         {/* 2. トップ画面（ヒーロー）のオブジェクト配置・演出 */}
-        <section className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+        <section className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6">
           <div className="flex items-center gap-2">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs font-bold text-white">
               ②
@@ -411,7 +411,7 @@ export default function LayoutEditor({
         </section>
 
         {/* 3. トップ各セクションの写真・左右配置・件数 */}
-        <section className="space-y-5 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+        <section className="space-y-5 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6">
           <div className="flex items-center gap-2">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs font-bold text-white">
               ③
@@ -553,7 +553,7 @@ export default function LayoutEditor({
         </section>
 
         {/* 4. 「部について」ページ（CLUB PROFILE上の横流れフォトスライド＆配置） */}
-        <section className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+        <section className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6">
           <div className="flex items-center gap-2">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs font-bold text-white">
               ④
@@ -682,7 +682,7 @@ export default function LayoutEditor({
         </section>
 
         {/* 5. 各下層ページのヘッダー背景写真 */}
-        <section className="space-y-4 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+        <section className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)] sm:p-6">
           <div className="flex items-center gap-2">
             <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-enji text-xs font-bold text-white">
               ⑤
@@ -737,6 +737,7 @@ export default function LayoutEditor({
         <AdminPreviewPanel
           title="サイト構成 ライブプレビュー"
           subtitle="配置・順番・写真変更が即座に反映されます"
+          previewUrl="chibaunivcrew.vercel.app"
           legend={[
             { num: "①", label: "セクション順番・ON/OFF" },
             { num: "②", label: "ヒーロー配置・透かし" },

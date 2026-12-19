@@ -2335,22 +2335,6 @@
       "highSchool": "Funabashi Higashi High School"
     },
     {
-      "name": "Koharu Fujii",
-      "kana": "",
-      "role": "Manager",
-      "grade": "3rd Year",
-      "faculty": "Faculty of Letters",
-      "department": "Faculty of Letters, Department of Humanities (Japanese and Eurasian Culture)",
-      "highSchool": "Fukuoka Prefectural Kokura Minami High School",
-      "sportsHistory": "Volleyball (junior high & high school)",
-      "bio": "A former junior high and high school volleyball player with top-tier athletic potential! Full of charm and universally loved, she brightens the entire boathouse just by being there. When it comes to drive and enthusiasm, nobody can beat her!",
-      "image": {
-        "src": "/images/members/fujii.jpg",
-        "alt": "Koharu Fujii",
-        "position": "50% 42%"
-      }
-    },
-    {
       "name": "Fuga Kudo",
       "kana": "",
       "role": "Rower",
@@ -2365,21 +2349,6 @@
         "alt": "Fuga Kudo",
         "position": "50% 59%",
         "cardScale": 1.5
-      }
-    },
-    {
-      "name": "Asahi Ishii",
-      "kana": "",
-      "role": "Manager",
-      "grade": "3rd Year",
-      "faculty": "Faculty of Science",
-      "department": "Faculty of Science, Department of Biology",
-      "highSchool": "Narita High School",
-      "bio": "Former rower, current manager (?)\nAn eccentric legend born of Narita. Describing Asahi Ishii in any words other than \"Asahi Ishii\" is next to impossible.\nHe has become an ultra-rare sighting at regular practices, yet he always shows up without fail for training camps and team events.",
-      "image": {
-        "src": "/images/members/ishii.jpg",
-        "alt": "Asahi Ishii",
-        "position": "50% 35%"
       }
     },
     {
@@ -2434,22 +2403,6 @@
       "kana": ""
     },
     {
-      "name": "Yui Watanabe",
-      "kana": "",
-      "role": "Manager",
-      "grade": "1st Year",
-      "faculty": "Faculty of Horticulture",
-      "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
-      "highSchool": "Niigata High School",
-      "hobbies": "Meal-prepping bento boxes so I can sleep until the absolute last minute on weekday mornings",
-      "bio": "My hobby is meal-prepping bento lunches in advance so I can squeeze every last minute of sleep out of weekday mornings. I'm excited to cook tons of meals for the rowing club too!",
-      "image": {
-        "src": "/images/members/photo-mxkp8t01.jpg",
-        "alt": "Yui Watanabe",
-        "position": "36% 26%"
-      }
-    },
-    {
       "name": "Himari Suzuki",
       "kana": "",
       "role": "Rower",
@@ -2464,21 +2417,6 @@
         "src": "/images/members/suzuki.jpg",
         "alt": "Himari Suzuki",
         "position": "50% 45%"
-      }
-    },
-    {
-      "name": "Taiyo Honma",
-      "kana": "",
-      "role": "Manager",
-      "grade": "1st Year",
-      "faculty": "Faculty of Education",
-      "department": "Faculty of Education, Junior High School Teacher Training Course (Mathematics)",
-      "highSchool": "Niigata High School",
-      "bio": "Looking forward to an awesome four years together!",
-      "image": {
-        "src": "/images/members/honma.jpg",
-        "alt": "Taiyo Honma",
-        "position": "52% 48%"
       }
     },
     {
@@ -2510,6 +2448,68 @@
         "src": "/images/members/nakamura.jpg",
         "alt": "Kentaro Nakamura",
         "position": "50% 42%"
+      }
+    },
+    {
+      "name": "Koharu Fujii",
+      "kana": "",
+      "role": "Manager",
+      "grade": "3rd Year",
+      "faculty": "Faculty of Letters",
+      "department": "Faculty of Letters, Department of Humanities (Japanese and Eurasian Culture)",
+      "highSchool": "Fukuoka Prefectural Kokura Minami High School",
+      "sportsHistory": "Volleyball (junior high & high school)",
+      "bio": "A former junior high and high school volleyball player with top-tier athletic potential! Full of charm and universally loved, she brightens the entire boathouse just by being there. When it comes to drive and enthusiasm, nobody can beat her!",
+      "image": {
+        "src": "/images/members/fujii.jpg",
+        "alt": "Koharu Fujii",
+        "position": "50% 42%"
+      }
+    },
+    {
+      "name": "Asahi Ishii",
+      "kana": "",
+      "role": "Manager",
+      "grade": "3rd Year",
+      "faculty": "Faculty of Science",
+      "department": "Faculty of Science, Department of Biology",
+      "highSchool": "Narita High School",
+      "bio": "Former rower, current manager (?)\nAn eccentric legend born of Narita. Describing Asahi Ishii in any words other than \"Asahi Ishii\" is next to impossible.\nHe has become an ultra-rare sighting at regular practices, yet he always shows up without fail for training camps and team events.",
+      "image": {
+        "src": "/images/members/ishii.jpg",
+        "alt": "Asahi Ishii",
+        "position": "50% 35%"
+      }
+    },
+    {
+      "name": "Yui Watanabe",
+      "kana": "",
+      "role": "Manager",
+      "grade": "1st Year",
+      "faculty": "Faculty of Horticulture",
+      "department": "Faculty of Horticulture, Department of Environmental Science and Landscape Architecture",
+      "highSchool": "Niigata High School",
+      "hobbies": "Meal-prepping bento boxes so I can sleep until the absolute last minute on weekday mornings",
+      "bio": "My hobby is meal-prepping bento lunches in advance so I can squeeze every last minute of sleep out of weekday mornings. I'm excited to cook tons of meals for the rowing club too!",
+      "image": {
+        "src": "/images/members/photo-mxkp8t01.jpg",
+        "alt": "Yui Watanabe",
+        "position": "36% 26%"
+      }
+    },
+    {
+      "name": "Taiyo Honma",
+      "kana": "",
+      "role": "Manager",
+      "grade": "1st Year",
+      "faculty": "Faculty of Education",
+      "department": "Faculty of Education, Junior High School Teacher Training Course (Mathematics)",
+      "highSchool": "Niigata High School",
+      "bio": "Looking forward to an awesome four years together!",
+      "image": {
+        "src": "/images/members/honma.jpg",
+        "alt": "Taiyo Honma",
+        "position": "52% 48%"
       }
     }
   ],

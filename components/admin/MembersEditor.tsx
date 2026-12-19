@@ -152,103 +152,114 @@ export default function MembersEditor({
 
   const [posX, posY] = parsePosition(current?.image.position);
   const scale = current?.image.cardScale ?? 1;
+  const officerCount = members.filter((m) => m.officer).length;
+  const managerCount = members.filter((m) => !m.officer && isManagerRole(m.role)).length;
+  const rowerCount = members.length - officerCount - managerCount;
 
   return (
     <div className="space-y-5">
-      {/* 上部アクションバー */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/8 bg-white p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={addMember}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-enji px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-enji-dark"
-          >
-            <Plus className="h-4 w-4" aria-hidden />
-            新入部員を追加
-          </button>
-          <button
-            type="button"
-            onClick={promoteAllGrades}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-black/15 bg-paper px-3.5 py-2 text-xs font-bold text-ink transition hover:border-enji hover:text-enji"
-          >
-            <GraduationCap className="h-4 w-4 text-enji" aria-hidden />
-            新年度：全員の学年を1つ上げる
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-nezumi-dark">
-            登録部員：<strong className="text-ink">{members.length}名</strong>
-            （トップ表記：{profileMemberCount}名）
-          </span>
-          {members.length !== profileMemberCount && (
+      {/* 上部アクションバー ＋ 横スクロール部員セレクター */}
+      <div className="space-y-4 rounded-3xl border border-black/8 bg-[#fdfbf7] p-4 shadow-[0_8px_24px_-18px_rgba(20,33,61,0.18)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => onSyncMemberCount(members.length)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-enji-light px-2.5 py-1 font-bold text-enji hover:bg-enji hover:text-white"
+              onClick={addMember}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-enji px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-enji-dark"
             >
-              <Users className="h-3.5 w-3.5" aria-hidden />
-              トップ表記も{members.length}名に揃える
+              <Plus className="h-3.5 w-3.5" aria-hidden />
+              新入部員を追加
             </button>
-          )}
+            <button
+              type="button"
+              onClick={promoteAllGrades}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/12 bg-white px-3.5 py-2 text-xs font-bold text-ink transition hover:border-enji hover:text-enji"
+            >
+              <GraduationCap className="h-3.5 w-3.5 text-enji" aria-hidden />
+              新年度：全員の学年を1つ上げる
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="rounded-full bg-[#efe8dc] px-3 py-1 text-[11px] text-nezumi-dark">
+              登録 <strong className="text-ink">{members.length}名</strong>（幹部{officerCount} / 漕手
+              {rowerCount} / マネ{managerCount}）
+            </span>
+            {members.length !== profileMemberCount && (
+              <button
+                type="button"
+                onClick={() => onSyncMemberCount(members.length)}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-enji-light px-3 py-1 text-[11px] font-bold text-enji transition hover:bg-enji hover:text-white"
+              >
+                <Users className="h-3.5 w-3.5" aria-hidden />
+                基本情報の部員数も{members.length}名に揃える
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* 横スクロール部員チップ一覧 */}
+        <div className="space-y-1.5">
+          <p className="text-[11px] text-nezumi">
+            編集したい部員を選択してください（公開ページでは自動で「幹部 → 漕手（学年順）→ マネージャー（学年順）」に整理表示されます）
+          </p>
+          <div className="flex gap-2.5 overflow-x-auto pb-1.5 [scrollbar-width:thin]">
+            {members.map((m, idx) => {
+              const thumb = resolvePreviewSrc(m.image.src, stagedPreviews);
+              const active = idx === selectedIdx;
+              return (
+                <button
+                  key={`${m.name}-${idx}`}
+                  type="button"
+                  onClick={() => setSelectedIdx(idx)}
+                  className={cn(
+                    "flex w-[190px] shrink-0 cursor-pointer items-center gap-2.5 rounded-2xl border p-2 text-left transition",
+                    active
+                      ? "border-enji bg-enji-light/45 shadow-sm ring-2 ring-enji/20"
+                      : "border-black/8 bg-white hover:border-enji/35",
+                  )}
+                >
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-paper">
+                    {thumb && (
+                      <img
+                        src={thumb}
+                        alt={m.name}
+                        className="h-full w-full object-cover"
+                        style={{
+                          objectPosition: m.image.position ?? "50% 35%",
+                          transform: m.image.cardScale ? `scale(${m.image.cardScale})` : undefined,
+                          transformOrigin: m.image.position ?? "50% 35%",
+                        }}
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span
+                      className={cn(
+                        "inline-block rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none text-white",
+                        memberBadgeClass(m),
+                      )}
+                    >
+                      {m.role}
+                    </span>
+                    <p className="mt-0.5 truncate text-xs font-bold text-ink">{m.name}</p>
+                    <p className="truncate text-[10px] text-nezumi">
+                      {m.grade}・{m.faculty}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
+      {/* 下部：広々2ペイン（左7列フォーム ＋ 右5列ライブプレビュー） */}
       <div className="grid items-start gap-6 xl:grid-cols-12">
-        {/* 左：部員カード一覧 */}
-        <div className="grid max-h-[75vh] grid-cols-2 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-3 xl:col-span-3 xl:grid-cols-2">
-          {members.map((m, idx) => {
-            const thumb = resolvePreviewSrc(m.image.src, stagedPreviews);
-            const active = idx === selectedIdx;
-            return (
-              <button
-                key={`${m.name}-${idx}`}
-                type="button"
-                onClick={() => setSelectedIdx(idx)}
-                className={cn(
-                  "flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white text-left transition",
-                  active
-                    ? "border-enji ring-2 ring-enji/25 shadow-sm"
-                    : "border-black/8 hover:border-enji/35",
-                )}
-              >
-                <div className="relative aspect-square w-full overflow-hidden bg-paper">
-                  {thumb && (
-                    <img
-                      src={thumb}
-                      alt={m.name}
-                      className="h-full w-full object-cover"
-                      style={{
-                        objectPosition: m.image.position ?? "50% 35%",
-                        transform: m.image.cardScale ? `scale(${m.image.cardScale})` : undefined,
-                        transformOrigin: m.image.position ?? "50% 35%",
-                      }}
-                    />
-                  )}
-                  <span
-                    className={cn(
-                      "absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold text-white",
-                      memberBadgeClass(m),
-                    )}
-                  >
-                    {m.role}
-                  </span>
-                </div>
-                <div className="p-2.5">
-                  <p className="truncate text-xs font-bold text-ink">{m.name}</p>
-                  <p className="truncate text-[11px] text-nezumi">
-                    {m.grade}・{m.faculty}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 中央：選択中メンバーの編集フォーム */}
-        <div className="xl:col-span-5">
+        {/* 左：選択中メンバーの編集フォーム */}
+        <div className="xl:col-span-7">
           {current ? (
-            <div className="space-y-5 rounded-3xl border border-black/8 bg-white p-5 shadow-xs sm:p-6">
+            <div className="space-y-5 rounded-3xl border border-black/8 bg-[#fdfbf7] p-5 shadow-[0_8px_28px_-18px_rgba(20,33,61,0.18)] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/5 pb-4">
                 <div>
                   <p className="text-xs font-bold text-enji">
@@ -514,11 +525,12 @@ export default function MembersEditor({
         </div>
 
         {/* 右：リアルタイムプレビュー（カード／クリック時の詳細モーダル＋自動連動実績） */}
-        <div className="xl:col-span-4">
+        <div className="xl:col-span-5">
           {current && (
             <AdminPreviewPanel
               title="部員紹介 ライブプレビュー"
               subtitle="一覧カードとクリック時の詳細画面をリアルタイム確認"
+              previewUrl="chibaunivcrew.vercel.app/about#members"
               modes={[
                 { id: "modal", label: "詳細モーダル" },
                 { id: "card", label: "一覧カード" },
