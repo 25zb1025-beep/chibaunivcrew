@@ -143,12 +143,12 @@ export function resolveLayoutConfig(
       memberColumns: a?.memberColumns === 3 ? 3 : 4,
     },
     pageHeroes: {
-      about: p?.about || undefined,
+      about: p?.about !== undefined ? p.about || undefined : "/images/events/ichikawa-cup/09.jpg",
       history: p?.history !== undefined ? p.history || undefined : "/images/history/1924.jpg",
-      results: p?.results || undefined,
-      news: p?.news || undefined,
-      recruit: p?.recruit || undefined,
-      contact: p?.contact || undefined,
+      results: p?.results !== undefined ? p.results || undefined : "/images/events/intercollege/01.jpg",
+      news: p?.news !== undefined ? p.news || undefined : "/images/events/intercollege/02.jpg",
+      recruit: p?.recruit !== undefined ? p.recruit || undefined : "/images/events/rikokei/02.jpg",
+      contact: p?.contact !== undefined ? p.contact || undefined : "/images/events/hatsukogi/03.jpg",
     },
   };
 }

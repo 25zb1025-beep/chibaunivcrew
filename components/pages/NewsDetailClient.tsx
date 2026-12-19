@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, ExternalLink } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
@@ -10,7 +11,8 @@ import ShareBar from "@/components/ShareBar";
 import Wave from "@/components/Wave";
 import { Container } from "@/components/ui";
 import { getArticleGallery, type NewsBlock } from "@/lib/data";
-import { useLocalizedNewsById, useLocalizedSortedNews } from "@/lib/localized-data";
+import { resolveLayoutConfig } from "@/lib/layout-config";
+import { useLocalizedNewsById, useLocalizedSiteData, useLocalizedSortedNews } from "@/lib/localized-data";
 import { external, formatDate } from "@/lib/utils";
 
 function Block({ block }: { block: NewsBlock }) {
@@ -73,6 +75,7 @@ function Block({ block }: { block: NewsBlock }) {
 
 export default function NewsDetailClient({ id, siteUrl }: { id: string; siteUrl: string }) {
   const { isEn } = useLang();
+  const { layout } = useLocalizedSiteData();
   const article = useLocalizedNewsById(id);
   const allNews = useLocalizedSortedNews();
 
@@ -80,10 +83,32 @@ export default function NewsDetailClient({ id, siteUrl }: { id: string; siteUrl:
 
   const others = allNews.filter((n) => n.id !== article.id).slice(0, 3);
   const articleUrl = `${siteUrl}/news/${article.id}`;
+  const heroBg = article.image.src || resolveLayoutConfig(layout, isEn).pageHeroes.news;
 
   return (
     <>
       <section className="hero-gradient relative overflow-hidden pb-40 pt-28 text-white md:pb-56 md:pt-36">
+        {heroBg && (
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            <Image
+              src={heroBg}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-[0.16] grayscale mix-blend-luminosity"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#5e1b29]/75 via-[#7a2332]/40 to-[#5e1b29]/55" />
+          </div>
+        )}
+        <Image
+          src="/images/logo-mono.png"
+          alt=""
+          width={600}
+          height={600}
+          className="pointer-events-none absolute -right-14 top-8 w-72 opacity-[0.15] invert drop-shadow-[0_4px_16px_rgba(40,8,14,0.22)] md:right-8 md:top-10 md:w-[400px]"
+          aria-hidden
+        />
         <Container className="relative max-w-4xl">
           <Link href="/news" className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white">
             <ArrowLeft className="h-4 w-4" aria-hidden />
