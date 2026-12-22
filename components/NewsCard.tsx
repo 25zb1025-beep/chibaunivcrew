@@ -5,14 +5,13 @@ import { ArrowUpRight, Camera } from "lucide-react";
 import { countArticlePhotos, type NewsArticle, type NewsCategory } from "@/lib/data";
 import { cn, formatDate } from "@/lib/utils";
 import { useLang } from "./LanguageProvider";
-import { NewsCardLikeBadge } from "./NewsLikeButton";
 import SmartImage from "./SmartImage";
 
 export const categoryStyle: Record<NewsCategory, string> = {
   大会: "bg-enji text-white",
-  新歓: "bg-[#c9a961] text-ink",
-  活動報告: "bg-nezumi-dark text-white",
-  ご支援: "bg-enji-light text-enji",
+  新歓: "bg-[#c9a961] text-[#1f2937] keep-ink",
+  活動報告: "bg-[#374151] text-white",
+  ご支援: "bg-[#fdfbf7]/95 text-[#7a2332] keep-light dark:bg-[#3a1822]/95 dark:text-[#ffd6de]",
 };
 
 export const categoryLabelEn: Record<NewsCategory, string> = {
@@ -56,8 +55,7 @@ export default function NewsCard({ article }: { article: NewsArticle }) {
         </time>
         <h3 className="mt-2 line-clamp-2 font-bold leading-snug text-ink transition-colors group-hover:text-enji">{article.title}</h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-nezumi-dark">{article.excerpt}</p>
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <NewsCardLikeBadge articleId={article.id} />
+        <div className="mt-auto flex items-center justify-end pt-4">
           <span className="inline-flex items-center text-enji">
             <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </span>
