@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type TouchEvent,
@@ -13,14 +14,30 @@ import { cn } from "@/lib/utils";
 import { useLang } from "./LanguageProvider";
 
 const FADE_INTERVAL_MS: Record<"slow" | "normal" | "fast", number> = {
-  slow: 8500,
-  normal: 6800,
-  fast: 4800,
+  slow: 7500,
+  normal: 5500,
+  fast: 4000,
 };
 
+const LAST_INTRO_KEY = "chiba_rowing_last_intro_src";
+
+function shufflePhotos(list: HeroSlide[], avoidFirstSrc?: string | null): HeroSlide[] {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (avoidFirstSrc && arr.length > 1 && arr[0].src === avoidFirstSrc) {
+    const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+    [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+  }
+  return arr;
+}
+
 /**
- * 部紹介トップ用の大きなゆっくりフェード式スライドショー。
- * - 写真の上に透明背景のまま「INTRODUCTION / 部紹介」を大きく重ねて印象的に見せます。
+ * 部紹介トップ用のランダム選出・自動フェードスライドショー。
+ * - 開くたびに写真順をランダムにシャッフル（前回と異なる1枚目からスタート）して自動で切り替わります。
+ * - 写真は暗くせずクリアに表示しつつ、左下テキストの背面だけ最小限の繊細なグラデーションで視認性を保ちます。
  * - 下部インジケーター・左右端クリック・スマホのスワイプで手動切替も可能。
  */
 export default function IntroPhotoStrip({
@@ -37,16 +54,57 @@ export default function IntroPhotoStrip({
   className?: string;
 }) {
   const { isEn } = useLang();
-  const validPhotos = photos.filter((p) => Boolean(p.src));
-  const count = validPhotos.length;
+  const validPhotos = useMemo(() => photos.filter((p) => Boolean(p.src)), [photos]);
 
+  const [orderedPhotos, setOrderedPhotos] = useState<HeroSlide[]>(validPhotos);
+  const [ready, setReady] = useState(validPhotos.length <= 1);
   const [active, setActive] = useState(0);
   const [manualFade, setManualFade] = useState(false);
   const [timerSeed, setTimerSeed] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const initializedRef = useRef(false);
+
+  const count = orderedPhotos.length;
   const intervalMs = FADE_INTERVAL_MS[speed] ?? FADE_INTERVAL_MS.normal;
+
+  // 開くたびにランダムな写真・順番へシャッフル（言語切替時は現在の順番を維持して alt だけ同期）
+  useEffect(() => {
+    if (validPhotos.length === 0) return;
+
+    if (initializedRef.current) {
+      const bySrc = new Map(validPhotos.map((p) => [p.src, p]));
+      setOrderedPhotos((prev) => {
+        const sameSet =
+          prev.length === validPhotos.length && prev.every((item) => bySrc.has(item.src));
+        if (sameSet) {
+          return prev.map((item) => bySrc.get(item.src) ?? item);
+        }
+        return shufflePhotos(validPhotos);
+      });
+      return;
+    }
+
+    initializedRef.current = true;
+    let lastSrc: string | null = null;
+    try {
+      lastSrc = window.sessionStorage.getItem(LAST_INTRO_KEY);
+    } catch {
+      // sessionStorage 不可時は無視
+    }
+    const shuffled = shufflePhotos(validPhotos, lastSrc);
+    if (shuffled[0]?.src) {
+      try {
+        window.sessionStorage.setItem(LAST_INTRO_KEY, shuffled[0].src);
+      } catch {
+        // ignore
+      }
+    }
+    setOrderedPhotos(shuffled);
+    setActive(0);
+    setReady(true);
+  }, [validPhotos]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -56,14 +114,15 @@ export default function IntroPhotoStrip({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // 自動スライド（OSのモーション低減設定でもスライド自体は自動で切り替わる）
   useEffect(() => {
-    if (count <= 1 || reducedMotion) return;
+    if (count <= 1 || !ready) return;
     const id = window.setInterval(() => {
       setManualFade(false);
       setActive((prev) => (prev + 1) % count);
     }, intervalMs);
     return () => window.clearInterval(id);
-  }, [count, intervalMs, reducedMotion, timerSeed]);
+  }, [count, intervalMs, ready, timerSeed]);
 
   const goTo = useCallback(
     (index: number) => {
@@ -108,24 +167,24 @@ export default function IntroPhotoStrip({
         className,
       )}
     >
-      {/* ゆっくり切り替わるクロスフェード写真レイヤー */}
-      {validPhotos.map((photo, idx) => {
-        const isCurrent = idx === active;
+      {/* ランダム選出・クリア表示の自動クロスフェード写真レイヤー */}
+      {orderedPhotos.map((photo, idx) => {
+        const isCurrent = ready && idx === active;
         return (
           <div
             key={`${photo.src}-${idx}`}
             aria-hidden={!isCurrent}
             className={cn(
               "pointer-events-none absolute inset-0 transition-opacity ease-in-out will-change-[opacity]",
-              manualFade ? "duration-700" : "duration-[2000ms]",
+              reducedMotion ? "duration-300" : manualFade ? "duration-700" : "duration-[1600ms]",
               isCurrent ? "opacity-100" : "opacity-0",
             )}
           >
             <div
               className={cn(
                 "relative h-full w-full will-change-transform",
-                !reducedMotion && "transition-transform duration-[8500ms] ease-out",
-                isCurrent && !reducedMotion ? "scale-[1.06]" : "scale-100",
+                !reducedMotion && "transition-transform duration-[7000ms] ease-out",
+                isCurrent && !reducedMotion ? "scale-[1.04]" : "scale-100",
               )}
             >
               <Image
@@ -134,7 +193,7 @@ export default function IntroPhotoStrip({
                 fill
                 priority={idx === 0}
                 sizes="(min-width: 1024px) 58vw, 100vw"
-                quality={88}
+                quality={90}
                 draggable={false}
                 style={{ objectPosition: photo.position ?? "center center" }}
                 className="object-cover"
@@ -144,14 +203,10 @@ export default function IntroPhotoStrip({
         );
       })}
 
-      {/* 写真は鮮明に見せつつ、左下の白文字を自然にくっきり浮かせる透明グラデーション */}
+      {/* 写真はクリアなまま、左下見出しの背後だけごく薄く支えるボトムグラデーション */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/68 via-black/18 to-transparent"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/42 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-black/40 via-black/10 to-transparent"
       />
 
       {/* 左右端の目立たないクリック切替ゾーン */}
@@ -177,11 +232,11 @@ export default function IntroPhotoStrip({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 sm:p-8 md:p-10">
           <div className="flex items-center gap-2.5">
             <span className="h-[2px] w-7 bg-[#f3dc8b] shadow-xs sm:w-9" aria-hidden />
-            <p className="font-display text-xs font-medium tracking-[0.34em] text-[#f7e5b0] [text-shadow:0_2px_10px_rgba(0,0,0,0.8)] sm:text-sm">
+            <p className="font-display text-xs font-medium tracking-[0.34em] text-[#f7e5b0] [text-shadow:0_2px_10px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.75)] sm:text-sm">
               {eyebrow}
             </p>
           </div>
-          <h2 className="mt-2 font-serif text-3xl font-bold tracking-wider text-white [text-shadow:0_4px_18px_rgba(0,0,0,0.75),0_1px_4px_rgba(0,0,0,0.65)] sm:text-4xl md:text-5xl">
+          <h2 className="mt-2 font-serif text-3xl font-bold tracking-wider text-white [text-shadow:0_3px_18px_rgba(0,0,0,0.82),0_1px_4px_rgba(0,0,0,0.72)] sm:text-4xl md:text-5xl">
             {heading}
           </h2>
         </div>
@@ -194,7 +249,7 @@ export default function IntroPhotoStrip({
           aria-label={isEn ? "Select introduction photo" : "部紹介写真の切り替え"}
           className="absolute bottom-4 right-5 z-20 flex items-center gap-1.5 sm:bottom-6 sm:right-7"
         >
-          {validPhotos.map((photo, idx) => {
+          {orderedPhotos.map((photo, idx) => {
             const isCurrent = idx === active;
             return (
               <button
@@ -210,8 +265,8 @@ export default function IntroPhotoStrip({
                   className={cn(
                     "block h-1 rounded-full transition-all duration-500",
                     isCurrent
-                      ? "w-5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] sm:w-6"
-                      : "w-1.5 bg-white/45 group-hover:bg-white/80",
+                      ? "w-5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.55)] sm:w-6"
+                      : "w-1.5 bg-white/55 shadow-[0_1px_4px_rgba(0,0,0,0.45)] group-hover:bg-white/90",
                   )}
                 />
               </button>

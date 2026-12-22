@@ -588,9 +588,9 @@ export default function LayoutEditor({
                   patchAbout({ introStripSpeed: v as "slow" | "normal" | "fast" })
                 }
                 options={[
-                  { value: "slow", label: "とてもゆっくり（約8.5秒）" },
-                  { value: "normal", label: "ゆっくり標準（約6.8秒）" },
-                  { value: "fast", label: "やや速め（約4.8秒）" },
+                  { value: "slow", label: "とてもゆっくり（約7.5秒）" },
+                  { value: "normal", label: "ゆっくり標準（約5.5秒）" },
+                  { value: "fast", label: "やや速め（約4.0秒）" },
                 ]}
               />
             </Field>
