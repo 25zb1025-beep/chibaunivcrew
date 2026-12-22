@@ -313,7 +313,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                       sizes="(min-width: 1024px) 960px, 100vw"
                       className="object-cover object-center opacity-[0.14] grayscale contrast-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#f8f9fa] via-[#f8f9fa]/88 to-[#f8f9fa]/40" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#ece4d6] via-[#ece4d6]/90 to-[#ece4d6]/45 dark:from-[#1b1e27] dark:via-[#1b1e27]/90 dark:to-[#1b1e27]/45" />
                   </div>
                 )}
                 <div className="relative flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -435,7 +435,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                                 className={cn(
                                   "group relative overflow-hidden transition",
                                   photo.archival
-                                    ? "rounded-xl bg-[#faf8f4] p-2 shadow-md ring-1 ring-black/10"
+                                    ? "rounded-xl bg-[#faf8f4] p-2 shadow-md ring-1 ring-black/10 dark:bg-[#222632] dark:ring-white/10"
                                     : "rounded-2xl bg-white p-1.5 shadow-lg ring-1 ring-black/5",
                                 )}
                               >
@@ -478,7 +478,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                               right ? "md:col-start-1 md:row-start-1" : "md:col-start-2",
                             )}
                           >
-                            <div className="relative overflow-hidden rounded-2xl border border-enji/15 bg-gradient-to-br from-white via-paper to-enji-light/40 p-6 shadow-sm">
+                            <div className="relative overflow-hidden rounded-2xl border border-enji/15 bg-gradient-to-br from-[#fdfbf7] via-[#ece4d6] to-enji-light/40 p-6 shadow-sm dark:border-white/10 dark:from-[#222632] dark:via-[#1b1e27] dark:to-enji/20">
                               <span
                                 className="pointer-events-none absolute -bottom-4 -right-2 select-none font-display text-7xl font-bold leading-none text-enji/[0.07]"
                                 aria-hidden
@@ -602,7 +602,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                               )}
                               {/* モバイルではカード内に写真も表示 */}
                               {item.image?.src && (
-                                <figure className="mt-4 overflow-hidden rounded-xl bg-[#faf8f4] p-1.5 ring-1 ring-black/10 md:hidden">
+                                <figure className="mt-4 overflow-hidden rounded-xl bg-[#faf8f4] p-1.5 ring-1 ring-black/10 dark:bg-[#222632] dark:ring-white/10 md:hidden">
                                   <button
                                     type="button"
                                     onClick={() => openLightboxBySrc(item.image!.src!)}
@@ -636,7 +636,7 @@ export default function HistoryTimeline({ chapters, items }: Props) {
                             right ? "md:col-start-1 md:row-start-1" : "md:col-start-2",
                           )}
                         >
-                          <figure className="group overflow-hidden rounded-xl bg-[#faf8f4] p-2 shadow-md ring-1 ring-black/10">
+                          <figure className="group overflow-hidden rounded-xl bg-[#faf8f4] p-2 shadow-md ring-1 ring-black/10 dark:bg-[#222632] dark:ring-white/10">
                             <button
                               type="button"
                               onClick={() => openLightboxBySrc(item.image!.src!)}

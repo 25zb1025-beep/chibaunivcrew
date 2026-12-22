@@ -42,7 +42,7 @@ export default function CopyButton({ text, label, labelEn, className, variant = 
   const styles = {
     primary: "bg-enji text-white shadow-lg shadow-enji/20 hover:bg-enji-dark",
     light: "bg-white text-ink hover:bg-paper",
-    dark: "bg-ink text-white hover:bg-nezumi-dark",
+    dark: "bg-ink text-white hover:bg-nezumi-dark dark:bg-white/12 dark:ring-1 dark:ring-white/20 dark:hover:bg-white/20",
     outline: "border border-nezumi/40 bg-white text-ink hover:border-enji hover:text-enji",
   }[variant];
 
@@ -54,7 +54,7 @@ export default function CopyButton({ text, label, labelEn, className, variant = 
       className={cn(
         "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors",
         styles,
-        copied && (variant === "primary" ? "!bg-emerald-600 !text-white" : "!border-emerald-600 !text-emerald-700"),
+        copied && (variant === "primary" ? "!bg-emerald-600 !text-white" : "!border-emerald-600 !text-emerald-700 dark:!border-emerald-400 dark:!text-emerald-300"),
         className,
       )}
     >

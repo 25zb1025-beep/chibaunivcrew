@@ -177,7 +177,7 @@ export default function NewsLikeButton({
             "group inline-flex min-w-[168px] shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-6 py-3.5 text-sm font-bold transition-all active:scale-95",
             liked
               ? "border-enji bg-enji text-white shadow-lg shadow-enji/25 hover:bg-enji-dark"
-              : "border-enji/30 bg-enji-light/70 text-enji hover:border-enji hover:bg-enji hover:text-white",
+              : "border-enji/30 bg-enji-light text-enji hover:border-enji hover:bg-enji hover:text-white dark:border-[#e67e90]/40",
           )}
         >
           <Heart

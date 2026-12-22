@@ -908,29 +908,48 @@ export default function NewsEditor({
                       }
                       if (b.type === "table") {
                         return (
-                          <div key={i} className="overflow-x-auto rounded-lg ring-1 ring-black/10">
-                            <table className="w-full text-[10px]">
-                              <thead className="bg-ink text-white">
-                                <tr>
-                                  {b.head.map((h, j) => (
-                                    <th key={j} className="px-2 py-1 text-left font-medium">
-                                      {h}
-                                    </th>
-                                  ))}
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {b.rows.map((r, ri) => (
-                                  <tr key={ri} className="border-t border-black/5 odd:bg-white">
-                                    {r.map((c, ci) => (
-                                      <td key={ci} className="px-2 py-1">
-                                        {c}
-                                      </td>
+                          <div key={i} className="overflow-hidden rounded-xl border border-black/8 bg-[#fdfbf7]">
+                            <div className="h-0.5 w-full bg-gradient-to-r from-enji via-[#b44358] to-[#c9a961]" />
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-[10px]">
+                                <thead className="border-b border-black/8 bg-[#efe8dc] text-nezumi-dark">
+                                  <tr>
+                                    {b.head.map((h, j) => (
+                                      <th
+                                        key={j}
+                                        className={
+                                          b.head.length === 3 && j === 2
+                                            ? "px-2.5 py-1.5 text-right font-bold"
+                                            : "px-2.5 py-1.5 text-left font-bold"
+                                        }
+                                      >
+                                        {h}
+                                      </th>
                                     ))}
                                   </tr>
-                                ))}
-                              </tbody>
-                            </table>
+                                </thead>
+                                <tbody className="divide-y divide-black/6">
+                                  {b.rows.map((r, ri) => (
+                                    <tr key={ri}>
+                                      {r.map((c, ci) => (
+                                        <td
+                                          key={ci}
+                                          className={
+                                            ci === 0
+                                              ? "px-2.5 py-1.5 font-bold text-ink"
+                                              : b.head.length === 3 && ci === 2
+                                                ? "whitespace-nowrap px-2.5 py-1.5 text-right font-bold text-enji"
+                                                : "px-2.5 py-1.5 text-nezumi-dark"
+                                          }
+                                        >
+                                          {c}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
                           </div>
                         );
                       }

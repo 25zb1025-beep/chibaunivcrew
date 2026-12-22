@@ -32,33 +32,109 @@ function Block({ block }: { block: NewsBlock }) {
           ))}
         </ul>
       );
-    case "table":
+    case "table": {
+      const colCount = block.head.length;
+      const isThreeCol = colCount === 3;
       return (
-        <div className="my-8 overflow-x-auto rounded-2xl ring-1 ring-black/10">
-          <table className="w-full min-w-[520px] text-sm">
-            <thead className="bg-ink text-left text-white">
-              <tr>
-                {block.head.map((h) => (
-                  <th key={h} scope="col" className="px-4 py-3 font-medium">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, i) => (
-                <tr key={i} className="border-t border-black/5 odd:bg-white even:bg-paper">
-                  {row.map((cell, j) => (
-                    <td key={j} className={j === 0 ? "px-4 py-3 font-medium" : "px-4 py-3 text-nezumi-dark"}>
-                      {cell}
-                    </td>
+        <div className="my-8 overflow-hidden rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-card)] shadow-[0_8px_28px_-14px_rgba(31,41,55,0.16)] dark:shadow-[0_14px_34px_-14px_rgba(0,0,0,0.65)]">
+          {/* 上部アクセントライン */}
+          <div className="h-1 w-full bg-gradient-to-r from-enji via-[#b44358] to-[#c9a961]" aria-hidden />
+
+          {/* PC・タブレット表示：縞々を排した統一トーンのすっきりテーブル */}
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-[var(--line-subtle)] bg-[var(--surface-paper)] text-left text-xs font-bold tracking-wider text-[var(--fg-muted)]">
+                  {block.head.map((h, idx) => (
+                    <th
+                      key={`${h}-${idx}`}
+                      scope="col"
+                      className={
+                        isThreeCol && idx === 2
+                          ? "px-6 py-3.5 text-right font-bold"
+                          : "px-6 py-3.5 font-bold"
+                      }
+                    >
+                      {h}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[var(--line-subtle)]">
+                {block.rows.map((row, i) => (
+                  <tr
+                    key={i}
+                    className="transition-colors hover:bg-enji/[0.04] dark:hover:bg-white/[0.035]"
+                  >
+                    {row.map((cell, j) => (
+                      <td
+                        key={j}
+                        className={
+                          j === 0
+                            ? "px-6 py-4 align-top font-bold text-[var(--fg-main)]"
+                            : isThreeCol && j === 2
+                              ? "whitespace-nowrap px-6 py-4 text-right align-top font-bold text-[var(--fg-enji)]"
+                              : "px-6 py-4 align-top leading-relaxed text-[var(--fg-muted)]"
+                        }
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* スマホ表示：横スクロール不要のカード一覧（ダーク・ライト両対応） */}
+          <ul className="divide-y divide-[var(--line-subtle)] md:hidden">
+            {block.rows.map((row, i) => (
+              <li key={i} className="px-4 py-4">
+                {isThreeCol ? (
+                  <>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-sm font-bold leading-snug text-[var(--fg-main)]">
+                        {row[0]}
+                      </p>
+                      <span className="shrink-0 rounded-full bg-enji-light px-2.5 py-0.5 text-xs font-bold text-[var(--fg-enji)]">
+                        {row[2]}
+                      </span>
+                    </div>
+                    {row[1] && (
+                      <p className="mt-2 flex items-baseline gap-2 text-xs leading-relaxed text-[var(--fg-muted)]">
+                        <span className="shrink-0 font-bold text-[var(--fg-subtle)]">
+                          {block.head[1]}
+                        </span>
+                        <span>{row[1]}</span>
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <dl className="space-y-1.5 text-xs">
+                    {row.map((cell, j) => (
+                      <div key={j} className="flex items-baseline justify-between gap-3">
+                        <dt className="shrink-0 font-bold text-[var(--fg-subtle)]">
+                          {block.head[j] ?? ""}
+                        </dt>
+                        <dd
+                          className={
+                            j === 0
+                              ? "text-right font-bold text-[var(--fg-main)]"
+                              : "text-right text-[var(--fg-muted)]"
+                          }
+                        >
+                          {cell}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       );
+    }
     case "link":
       return (
         <p>

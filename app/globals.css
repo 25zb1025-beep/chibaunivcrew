@@ -26,6 +26,7 @@
     --fg-muted: #c8c3ba;
     --fg-subtle: #9d988f;
     --fg-enji: #e67e90;
+    --color-enji-light: #5c1e2c;
     --surface-enji-tint: rgba(168, 56, 76, 0.24);
     --line-subtle: rgba(255, 255, 255, 0.11);
   }
@@ -191,7 +192,7 @@ body {
 }
 
 /* 公開サイトのカード・背景の柔らかなアイボリー調整（ライトモード） */
-.public-site :is(article, div, a, button).bg-white:not(.keep-light) {
+.public-site :is(article, div, a, button, p, figure, table, li, tr).bg-white:not(.keep-light) {
   background-color: var(--surface-card);
 }
 
@@ -203,7 +204,7 @@ body {
   .public-site .bg-\[\#c9a961\] {
     color: #1f2937;
   }
-  .public-site .text-enji:not(.keep-light):not(.bg-white) {
+  .public-site .text-enji:not(.keep-light) {
     color: var(--fg-enji);
   }
   .public-site .bg-enji-light {
@@ -216,13 +217,13 @@ body {
     background-color: rgba(24, 27, 36, 0.88);
     color: var(--fg-main);
   }
-  .public-site :is(.ring-black\/5, .ring-black\/10) {
+  .public-site :is(.ring-black\/5, .ring-black\/8, .ring-black\/10, .ring-black\/15) {
     --tw-ring-color: var(--line-subtle);
   }
-  .public-site :is(.border-black\/5, .border-black\/10, .border-black\/8) {
+  .public-site :is(.border-black\/5, .border-black\/8, .border-black\/10, .border-black\/15) {
     border-color: var(--line-subtle);
   }
-  .public-site .divide-black\/5 > :not(:last-child) {
+  .public-site :is(.divide-black\/5, .divide-black\/8, .divide-black\/10) > :not(:last-child) {
     border-color: var(--line-subtle);
   }
   .public-site :is(a, button).keep-light,
