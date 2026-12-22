@@ -135,8 +135,8 @@ export default function ResultsPageClient() {
                       <tbody>
                         {latest.competition.entries.map((e, i) => (
                           <tr key={i} className={cn("border-t border-black/5", e.highlight && "bg-enji-light/40")}>
-                            <td className="px-7 py-4 align-top font-medium">{e.event}</td>
-                            <td className="px-7 py-4 align-top text-nezumi-dark">{e.crew ?? "—"}</td>
+                            <td className="px-7 py-4 align-top font-bold text-ink">{e.event}</td>
+                            <td className="px-7 py-4 align-top text-nezumi-dark dark:text-white/95">{e.crew ?? "—"}</td>
                             <td className="px-7 py-4 text-right align-top">
                               <span
                                 className={cn(
@@ -167,7 +167,7 @@ export default function ResultsPageClient() {
                               {e.time && <span className="block font-display text-xs font-normal text-nezumi">{e.time}</span>}
                             </p>
                           </div>
-                          {e.crew && <p className="mt-1.5 text-xs leading-relaxed text-nezumi-dark">{e.crew}</p>}
+                          {e.crew && <p className="mt-1.5 text-xs leading-relaxed text-nezumi-dark dark:text-white/95">{e.crew}</p>}
                         </li>
                       ))}
                     </ul>

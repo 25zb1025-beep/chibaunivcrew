@@ -74,7 +74,7 @@ function Block({ block }: { block: NewsBlock }) {
                             ? "px-6 py-4 align-top font-bold text-[var(--fg-main)]"
                             : isThreeCol && j === 2
                               ? "whitespace-nowrap px-6 py-4 text-right align-top font-bold text-[var(--fg-enji)]"
-                              : "px-6 py-4 align-top leading-relaxed text-[var(--fg-muted)]"
+                              : "px-6 py-4 align-top leading-relaxed text-[var(--fg-muted)] dark:text-white/95"
                         }
                       >
                         {cell}
@@ -101,7 +101,7 @@ function Block({ block }: { block: NewsBlock }) {
                       </span>
                     </div>
                     {row[1] && (
-                      <p className="mt-2 flex items-baseline gap-2 text-xs leading-relaxed text-[var(--fg-muted)]">
+                      <p className="mt-2 flex items-baseline gap-2 text-xs leading-relaxed text-[var(--fg-muted)] dark:text-white/95">
                         <span className="shrink-0 font-bold text-[var(--fg-subtle)]">
                           {block.head[1]}
                         </span>

@@ -18,18 +18,18 @@
 
 html.dark {
   color-scheme: dark;
-  /* ダークモード：端末設定またはブラウザ切替に連動する落ち着いたチャコール基調 */
+  /* ダークモード：高コントラストで視認性抜群の落ち着いたチャコール×ホワイト基調 */
   --surface-base: #13151b;
   --surface-paper: #1b1e27;
   --surface-card: #222632;
   --surface-wave-back: #262b38;
-  --fg-main: #f2ede5;
-  --fg-muted: #c8c3ba;
-  --fg-subtle: #9d988f;
-  --fg-enji: #e67e90;
+  --fg-main: #ffffff;
+  --fg-muted: #eceae4;
+  --fg-subtle: #d2d6df;
+  --fg-enji: #ff94a8;
   --color-enji-light: #5c1e2c;
   --surface-enji-tint: rgba(168, 56, 76, 0.24);
-  --line-subtle: rgba(255, 255, 255, 0.11);
+  --line-subtle: rgba(255, 255, 255, 0.13);
 }
 
 @theme {
@@ -187,7 +187,7 @@ body {
 }
 .prose-article p {
   color: var(--fg-main);
-  opacity: 0.9;
+  opacity: 0.94;
   @apply my-5 leading-loose;
 }
 
