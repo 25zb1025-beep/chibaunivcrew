@@ -104,13 +104,13 @@ export const viewport: Viewport = {
   ],
 };
 
-const splashGuardScript = `(function(){try{if(sessionStorage.getItem("chiba_rowing_splash_shown")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.splashDone="1";}}catch(e){}})();`;
+const initScript = `(function(){try{var r=document.documentElement;if(sessionStorage.getItem("chiba_rowing_splash_shown")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches){r.dataset.splashDone="1";}var s=localStorage.getItem("chiba_rowing_theme");var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);r.classList.toggle("dark",d);r.classList.toggle("light",!d);r.dataset.theme=d?"dark":"light";}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: splashGuardScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
         <noscript>
           <style>{`.opening-splash{display:none!important}`}</style>
         </noscript>

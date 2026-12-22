@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Globe, Mail, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Globe, Mail, Menu, Moon, Sun, X } from "lucide-react";
 import { site } from "@/lib/data";
 import { cn, external } from "@/lib/utils";
 import CopyButton from "./CopyButton";
 import InstagramIcon from "./InstagramIcon";
 import { useLang } from "./LanguageProvider";
+import { useTheme } from "./ThemeProvider";
 
 type DrawerSubLink = {
   href: string;
@@ -132,6 +133,9 @@ const sectionByHref = Object.fromEntries(drawerSections.map((s) => [s.href, s]))
 export default function Header() {
   const pathname = usePathname();
   const { isEn, setLang } = useLang();
+  const { theme, mounted: themeMounted, setTheme } = useTheme();
+  const isDark = themeMounted && theme === "dark";
+  const isLight = themeMounted && theme === "light";
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -464,6 +468,113 @@ export default function Header() {
     </div>
   );
 
+  /** 太陽・月アイコンでライト／ダークを直感的に切り替えるテーマトグル */
+  const renderThemeToggle = (
+    tone: "hero" | "scrolled" | "mobileBar" | "menu",
+    tabIndex?: number,
+  ) => {
+    if (tone === "menu") {
+      return (
+        <div
+          role="group"
+          aria-label={isEn ? "Color theme" : "カラーテーマ切り替え"}
+          className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-black/12 bg-paper/85 p-0.5 text-[11px] font-bold dark:border-white/15 dark:bg-white/[0.06]"
+        >
+          <button
+            type="button"
+            tabIndex={tabIndex}
+            onClick={() => setTheme("light")}
+            aria-pressed={isLight}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 transition-all",
+              isLight
+                ? "bg-white text-enji shadow-xs"
+                : "text-nezumi hover:text-ink dark:text-white/65 dark:hover:text-white",
+            )}
+          >
+            <Sun className="h-3.5 w-3.5" aria-hidden />
+            <span>{isEn ? "Light" : "ライト"}</span>
+          </button>
+          <button
+            type="button"
+            tabIndex={tabIndex}
+            onClick={() => setTheme("dark")}
+            aria-pressed={isDark}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 transition-all",
+              isDark
+                ? "bg-enji text-[#ffe6a8] shadow-xs"
+                : "text-nezumi hover:text-ink dark:text-white/65 dark:hover:text-white",
+            )}
+          >
+            <Moon className="h-3.5 w-3.5" aria-hidden />
+            <span>{isEn ? "Dark" : "ダーク"}</span>
+          </button>
+        </div>
+      );
+    }
+
+    const isHeroStyle = tone === "hero" || (tone === "mobileBar" && !solid && !open);
+
+    return (
+      <div
+        role="group"
+        aria-label={isEn ? "Color theme" : "ライト・ダーク切り替え"}
+        className={cn(
+          "inline-flex shrink-0 items-center gap-0.5 rounded-full p-0.5 transition-all",
+          tone === "hero" && "ml-2 border border-white/25 bg-black/18 backdrop-blur-xs",
+          tone === "scrolled" &&
+            "ml-1.5 border border-black/12 bg-paper/80 dark:border-white/15 dark:bg-white/[0.08]",
+          tone === "mobileBar" &&
+            (isHeroStyle
+              ? "border border-white/25 bg-black/18 backdrop-blur-xs"
+              : "bg-white/75 shadow-xs ring-1 ring-black/5 backdrop-blur-sm dark:bg-white/15 dark:ring-white/15"),
+        )}
+      >
+        <button
+          type="button"
+          tabIndex={tabIndex}
+          onClick={() => setTheme("light")}
+          aria-pressed={isLight}
+          aria-label={isEn ? "Switch to light mode" : "ライトモードにする"}
+          title={isEn ? "Light mode" : "ライトモード"}
+          className={cn(
+            "grid h-7 w-7 cursor-pointer place-items-center rounded-full transition-all",
+            isHeroStyle
+              ? isLight
+                ? "bg-white/25 text-[#ffe6a8] shadow-xs"
+                : "text-white/65 hover:text-white"
+              : isLight
+                ? "bg-white text-enji shadow-xs ring-1 ring-enji/20 dark:bg-white/20 dark:text-[#ffe6a8] dark:ring-0"
+                : "text-[#14213d]/60 hover:text-enji dark:text-white/65 dark:hover:text-white",
+          )}
+        >
+          <Sun className="h-3.5 w-3.5" aria-hidden />
+        </button>
+        <button
+          type="button"
+          tabIndex={tabIndex}
+          onClick={() => setTheme("dark")}
+          aria-pressed={isDark}
+          aria-label={isEn ? "Switch to dark mode" : "ダークモードにする"}
+          title={isEn ? "Dark mode" : "ダークモード"}
+          className={cn(
+            "grid h-7 w-7 cursor-pointer place-items-center rounded-full transition-all",
+            isHeroStyle
+              ? isDark
+                ? "bg-white/25 text-[#ffe6a8] shadow-xs"
+                : "text-white/65 hover:text-white"
+              : isDark
+                ? "bg-enji text-[#ffe6a8] shadow-xs"
+                : "text-[#14213d]/60 hover:text-enji dark:text-white/65 dark:hover:text-white",
+          )}
+        >
+          <Moon className="h-3.5 w-3.5" aria-hidden />
+        </button>
+      </div>
+    );
+  };
+
   return (
     <>
       <header
@@ -600,6 +711,7 @@ export default function Header() {
                     );
                   })}
                   {renderLangToggle("scrolled", scrolledNavOpen ? undefined : -1)}
+                  {renderThemeToggle("scrolled", scrolledNavOpen ? undefined : -1)}
                 </div>
               </nav>
             )}
@@ -664,8 +776,9 @@ export default function Header() {
                 );
               })}
 
-              {/* PCトップメニュー右端の小さな言語切り替え（JP / EN） */}
+              {/* PCトップメニュー右端の小さな言語切り替え（JP / EN）＆ライト／ダーク切替 */}
               {renderLangToggle("hero", scrolled || open ? -1 : undefined)}
+              {renderThemeToggle("hero", scrolled || open ? -1 : undefined)}
             </nav>
 
             {/* タブレット・横画面5項目バー（540px〜1023px） */}
@@ -724,6 +837,9 @@ export default function Header() {
                 );
               })}
             </nav>
+
+            {/* スマホ・タブレット右上のワンタップ太陽／月テーマ切替（メニュー開放時はメニュー内に表示） */}
+            {!open && <div className="lg:hidden">{renderThemeToggle("mobileBar")}</div>}
 
             <button
               type="button"
@@ -816,11 +932,14 @@ export default function Header() {
           className="mx-auto flex h-full max-w-xl flex-col overflow-y-auto px-5 pb-12 pt-20 sm:px-6 md:pt-24"
           aria-label={isEn ? "Site Navigation" : "サイトナビゲーション"}
         >
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
             <p className="text-xs tracking-wider text-nezumi">
               {isEn ? "Tap any section to jump directly." : "各項目をタップすると、ページ内の移動先を選べます。"}
             </p>
-            {renderLangToggle("menu", open ? undefined : -1)}
+            <div className="flex flex-wrap items-center gap-2.5">
+              {renderThemeToggle("menu", open ? undefined : -1)}
+              {renderLangToggle("menu", open ? undefined : -1)}
+            </div>
           </div>
 
           <ul className="border-t border-enji/35 dark:border-white/15">

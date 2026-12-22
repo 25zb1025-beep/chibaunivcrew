@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { LanguageProvider, useLang } from "@/components/LanguageProvider";
 import OpeningSplash from "@/components/OpeningSplash";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 function PublicSiteShell({
   header,
@@ -48,10 +49,12 @@ export default function PublicChrome({
     return <div className="admin-shell min-h-screen">{children}</div>;
   }
   return (
-    <LanguageProvider>
-      <PublicSiteShell header={header} footer={footer}>
-        {children}
-      </PublicSiteShell>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <PublicSiteShell header={header} footer={footer}>
+          {children}
+        </PublicSiteShell>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

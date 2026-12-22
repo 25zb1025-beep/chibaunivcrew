@@ -1,7 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /* 日常モード（ライト）：上品で温かみのある薄いベージュ基調 */
   --surface-base: #f5f0e6;
   --surface-paper: #ece4d6;
@@ -15,21 +16,20 @@
   --line-subtle: rgba(31, 41, 55, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* ダークモード：端末設定に連動して自動で切り替わる落ち着いたチャコール基調 */
-    --surface-base: #13151b;
-    --surface-paper: #1b1e27;
-    --surface-card: #222632;
-    --surface-wave-back: #262b38;
-    --fg-main: #f2ede5;
-    --fg-muted: #c8c3ba;
-    --fg-subtle: #9d988f;
-    --fg-enji: #e67e90;
-    --color-enji-light: #5c1e2c;
-    --surface-enji-tint: rgba(168, 56, 76, 0.24);
-    --line-subtle: rgba(255, 255, 255, 0.11);
-  }
+html.dark {
+  color-scheme: dark;
+  /* ダークモード：端末設定またはブラウザ切替に連動する落ち着いたチャコール基調 */
+  --surface-base: #13151b;
+  --surface-paper: #1b1e27;
+  --surface-card: #222632;
+  --surface-wave-back: #262b38;
+  --fg-main: #f2ede5;
+  --fg-muted: #c8c3ba;
+  --fg-subtle: #9d988f;
+  --fg-enji: #e67e90;
+  --color-enji-light: #5c1e2c;
+  --surface-enji-tint: rgba(168, 56, 76, 0.24);
+  --line-subtle: rgba(255, 255, 255, 0.11);
 }
 
 @theme {
@@ -143,7 +143,7 @@ html {
 body {
   background-color: var(--surface-base);
   color: var(--fg-main);
-  @apply font-sans antialiased;
+  @apply font-sans antialiased transition-colors duration-300;
   font-feature-settings: "palt";
   line-height: 1.8;
 }
@@ -197,41 +197,39 @@ body {
 }
 
 /* ダークモード自動最適化（公開サイト全体・白ボタン等の意図的な明色要素は保護） */
-@media (prefers-color-scheme: dark) {
-  .public-site :is(.text-ink, .text-ink\/90, .text-ink\/85, .text-ink\/80):not(.keep-ink) {
-    color: var(--fg-main);
-  }
-  .public-site .bg-\[\#c9a961\] {
-    color: #1f2937;
-  }
-  .public-site .text-enji:not(.keep-light) {
-    color: var(--fg-enji);
-  }
-  .public-site .bg-enji-light {
-    background-color: var(--surface-enji-tint);
-  }
-  .public-site section.bg-ink {
-    background-color: #0e1015;
-  }
-  .public-site .bg-white\/90 {
-    background-color: rgba(24, 27, 36, 0.88);
-    color: var(--fg-main);
-  }
-  .public-site :is(.ring-black\/5, .ring-black\/8, .ring-black\/10, .ring-black\/15) {
-    --tw-ring-color: var(--line-subtle);
-  }
-  .public-site :is(.border-black\/5, .border-black\/8, .border-black\/10, .border-black\/15) {
-    border-color: var(--line-subtle);
-  }
-  .public-site :is(.divide-black\/5, .divide-black\/8, .divide-black\/10) > :not(:last-child) {
-    border-color: var(--line-subtle);
-  }
-  .public-site :is(a, button).keep-light,
-  .public-site .bg-enji :is(a, button).bg-white,
-  .public-site [class*="from-enji"] :is(a, button).bg-white {
-    background-color: #ffffff;
-    color: #7a2332;
-  }
+html.dark .public-site :is(.text-ink, .text-ink\/90, .text-ink\/85, .text-ink\/80):not(.keep-ink) {
+  color: var(--fg-main);
+}
+html.dark .public-site .bg-\[\#c9a961\] {
+  color: #1f2937;
+}
+html.dark .public-site .text-enji:not(.keep-light) {
+  color: var(--fg-enji);
+}
+html.dark .public-site .bg-enji-light {
+  background-color: var(--surface-enji-tint);
+}
+html.dark .public-site section.bg-ink {
+  background-color: #0e1015;
+}
+html.dark .public-site .bg-white\/90 {
+  background-color: rgba(24, 27, 36, 0.88);
+  color: var(--fg-main);
+}
+html.dark .public-site :is(.ring-black\/5, .ring-black\/8, .ring-black\/10, .ring-black\/15) {
+  --tw-ring-color: var(--line-subtle);
+}
+html.dark .public-site :is(.border-black\/5, .border-black\/8, .border-black\/10, .border-black\/15) {
+  border-color: var(--line-subtle);
+}
+html.dark .public-site :is(.divide-black\/5, .divide-black\/8, .divide-black\/10) > :not(:last-child) {
+  border-color: var(--line-subtle);
+}
+html.dark .public-site :is(a, button).keep-light,
+html.dark .public-site .bg-enji :is(a, button).bg-white,
+html.dark .public-site [class*="from-enji"] :is(a, button).bg-white {
+  background-color: #ffffff;
+  color: #7a2332;
 }
 
 /* 管理画面 (/admin) は公開サイトと同じ温かみのあるアイボリー×臙脂トーンで統一 */
