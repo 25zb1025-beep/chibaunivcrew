@@ -31,6 +31,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   openGraph: {
     title: `${site.name}（ボート部）｜${site.nameEn}`,
     description:
@@ -73,28 +83,46 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SportsOrganization",
-  name: site.name,
-  alternateName: ["千葉大学ボート部", "千葉大学漕艇部", "千葉大ボート部", site.nameEn],
-  sport: "Rowing",
-  foundingDate: String(site.founded),
-  url: siteUrl,
-  logo: `${siteUrl}/images/logo.png`,
-  image: `${siteUrl}/images/ogp-official-v2.png`,
-  email: site.email,
-  sameAs: [site.instagram.main.url, site.instagram.shinkan.url],
-  location: {
-    "@type": "Place",
-    name: site.boathouse.name,
-    address: {
-      "@type": "PostalAddress",
-      postalCode: "271-0061",
-      addressRegion: "千葉県",
-      addressLocality: "松戸市",
-      streetAddress: "栄町西5丁目1310",
-      addressCountry: "JP",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: site.name,
+      alternateName: ["千葉大学漕艇部", "千葉大学ボート部", "千葉大ボート部", site.nameEn],
+      url: `${siteUrl}/`,
+      inLanguage: ["ja", "en"],
     },
-  },
+    {
+      "@type": "SportsOrganization",
+      "@id": `${siteUrl}/#organization`,
+      name: site.name,
+      alternateName: ["千葉大学ボート部", "千葉大学漕艇部", "千葉大ボート部", site.nameEn],
+      sport: "Rowing",
+      foundingDate: String(site.founded),
+      url: `${siteUrl}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: `${siteUrl}/images/ogp-official-v2.png`,
+      email: site.email,
+      sameAs: [site.instagram.main.url, site.instagram.shinkan.url],
+      location: {
+        "@type": "Place",
+        name: site.boathouse.name,
+        address: {
+          "@type": "PostalAddress",
+          postalCode: "271-0061",
+          addressRegion: "千葉県",
+          addressLocality: "松戸市",
+          streetAddress: "栄町西5丁目1310",
+          addressCountry: "JP",
+        },
+      },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
