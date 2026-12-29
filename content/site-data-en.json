@@ -2637,6 +2637,29 @@
   },
   "news": [
     {
+      "id": "Year-End-Greetings-2026",
+      "date": "2026-12-29",
+      "category": "ご支援",
+      "title": "Season's Greetings",
+      "excerpt": "Thank you for your warm support and encouragement of the Chiba University Rowing Club this year.\nSeason's greetings from all current members.",
+      "image": {
+        "src": "/images/news/news-2026-12-29-5kbw-my8ocute-3s0i.jpg",
+        "alt": "[Year-End Greetings] Thank you for your support this year."
+      },
+      "images": [
+        {
+          "src": "/images/news/news-2026-12-29-5kbw-my8ocute-3s0i.jpg",
+          "alt": "【Year-End Greetings】 Thank you for your support this year."
+        }
+      ],
+      "body": [
+        {
+          "type": "p",
+          "text": "With the end of the year approaching, I imagine you are very busy.\n\nThanks to your warm support and encouragement this year, we were able to give our all to our regular training and competitions. We, the current team members, would like to express our heartfelt gratitude to everyone who has supported the tournament, including our supervisors and coaches, our alumni, those who have provided us with protein, rice, and other items, and those who have voted for us and donated to our Giving Campaign. Thanks to your support, we received 1,507 votes this year, securing 3rd place in the university federation and earning approximately 180,000 yen in activity funds.\n\nThis year, four crews competed in the All-Japan Intercollegiate Rowing Championships in the summer, with the Men's Double Sculls (M2x) team of former captain Matsuoka and Kawakita finishing first in Final C, and the Men's Quadruple Sculls (M4x) team finishing first in Final E, both concluding with victories. In addition, all four crews that competed in the East Japan Freshman Regatta Championships advanced to the A Final, making it a year in which we could also see the growth of our freshmen. At the Ichikawa Cup in November, I had the opportunity to interact with alumni, and I once again felt the warmth of the connections within the club.\n\nNext year, we will continue to work hard so that each member of the crew can further improve their skills and physical strength and grow as a team as a whole, with the goal of winning the All-Japan Intercollegiate Rowing Championships. We look forward to your continued support and encouragement.\n\nWith that, I wish you a happy new year.\n\nAll Members of the Chiba University Rowing Club"
+        }
+      ]
+    },
+    {
       "id": "shinkan-boat-experience",
       "date": "2026-12-10",
       "category": "新歓",
