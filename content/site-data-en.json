@@ -2639,17 +2639,18 @@
     {
       "id": "Year-End-Greetings-2026",
       "date": "2026-12-29",
-      "category": "活動報告",
+      "category": "ご支援",
       "title": "Season's Greetings",
       "excerpt": "Thank you for your warm support and encouragement of the Chiba University Rowing Club this year.\nSeason's greetings from all current members.",
       "image": {
         "src": "/images/news/news-2026-12-29-5kbw-my8ocute-3s0i.jpg",
-        "alt": "[Year-End Greetings] Thank you for your support this year."
+        "alt": "The Edogawa River at the end of the year"
       },
       "images": [
         {
           "src": "/images/news/news-2026-12-29-5kbw-my8ocute-3s0i.jpg",
-          "alt": "【Year-End Greetings】 Thank you for your support this year."
+          "alt": "The Edogawa River at the end of the year",
+          "caption": "The Edogawa River at the end of the year"
         }
       ],
       "body": [
