@@ -2637,6 +2637,65 @@
   },
   "news": [
     {
+      "id": "news-New-Year-Greeting-2027",
+      "date": "2027-01-01",
+      "category": "ご支援",
+      "title": "New Year Greetings",
+      "excerpt": "Season's greetings.",
+      "image": {
+        "src": "/images/news/news-new-year-greeting-2-mycrhf03-yjzr.jpg",
+        "alt": "New Year Greetings"
+      },
+      "images": [
+        {
+          "src": "/images/news/news-new-year-greeting-2-mycrhf03-yjzr.jpg",
+          "alt": "New Year Greetings"
+        }
+      ],
+      "body": [
+        {
+          "type": "p",
+          "text": "We at TOOT would like to wish you a Happy New Year."
+        },
+        {
+          "type": "p",
+          "text": "I wish you all a happy New Year."
+        },
+        {
+          "type": "p",
+          "text": "We would like to express our sincere gratitude for the tremendous support and encouragement you have given to the Chiba University Rowing Club over the past year."
+        },
+        {
+          "type": "p",
+          "text": "We would like to express our deepest gratitude once again to everyone who supports us on a daily basis, including our coaches, alumni, and everyone else."
+        },
+        {
+          "type": "p",
+          "text": "This year, we will continue to work together as a team to achieve our goal of winning the All-Japan Intercollegiate Rowing Championships."
+        },
+        {
+          "type": "p",
+          "text": "This year, we will once again be holding our first rowing event of the year on the Tsurumi River. We would be delighted if alumni could join us and use this as an opportunity to interact with current members."
+        },
+        {
+          "type": "p",
+          "text": "We will continue to work hard every day to remain a team that is always grateful and deserving of your support."
+        },
+        {
+          "type": "p",
+          "text": "We look forward to your continued support and encouragement this year."
+        },
+        {
+          "type": "p",
+          "text": "We sincerely wish you all good health and happiness."
+        },
+        {
+          "type": "p",
+          "text": "New Year's Day, 2027\nAll Members of the Chiba University Rowing Club"
+        }
+      ]
+    },
+    {
       "id": "Year-End-Greetings-2026",
       "date": "2026-12-29",
       "category": "ご支援",
